@@ -1,0 +1,467 @@
+{
+  "models/blockout/altar.glb": {
+    "file_mtime_utc": "2026-11-15T23:05:44.308749+00:00",
+    "candidates": [
+      {
+        "taskId": 8028988,
+        "taskType": "text-to-3d",
+        "delta_s": 8,
+        "task_finished_utc": "2026-11-15T23:05:36+00:00"
+      },
+      {
+        "taskId": 8028955,
+        "taskType": "text-to-3d",
+        "delta_s": 409,
+        "task_finished_utc": "2026-11-15T22:58:55+00:00"
+      }
+    ]
+  },
+  "models/blockout/baton.glb": {
+    "file_mtime_utc": "2026-11-16T07:59:02.933515+00:00",
+    "candidates": [
+      {
+        "taskId": 8067191,
+        "taskType": "text-to-3d",
+        "delta_s": -290,
+        "task_finished_utc": "2026-11-16T08:03:53+00:00"
+      },
+      {
+        "taskId": 8065611,
+        "taskType": "text-to-3d",
+        "delta_s": 11,
+        "task_finished_utc": "2026-11-16T07:58:51+00:00"
+      },
+      {
+        "taskId": 8061843,
+        "taskType": "animation-retarget",
+        "delta_s": 940,
+        "task_finished_utc": "2026-11-16T07:43:22+00:00"
+      }
+    ]
+  },
+  "models/blockout/bridge_arch_glb.glb": {
+    "file_mtime_utc": "2026-11-16T12:13:43.457189+00:00",
+    "candidates": [
+      {
+        "taskId": 8135225,
+        "taskType": "text-to-3d",
+        "delta_s": 8,
+        "task_finished_utc": "2026-11-16T12:13:35+00:00"
+      },
+      {
+        "taskId": 8102993,
+        "taskType": "animation-retarget",
+        "delta_s": 8384,
+        "task_finished_utc": "2026-11-16T09:53:59+00:00"
+      },
+      {
+        "taskId": 8102246,
+        "taskType": "animation-retarget",
+        "delta_s": 8492,
+        "task_finished_utc": "2026-11-16T09:52:11+00:00"
+      }
+    ]
+  },
+  "models/blockout/metronome.glb": {
+    "file_mtime_utc": "2026-11-16T07:35:03.874680+00:00",
+    "candidates": [
+      {
+        "taskId": 8059182,
+        "taskType": "text-to-3d",
+        "delta_s": -287,
+        "task_finished_utc": "2026-11-16T07:39:51+00:00"
+      },
+      {
+        "taskId": 8057850,
+        "taskType": "image-to-3d",
+        "delta_s": -46,
+        "task_finished_utc": "2026-11-16T07:35:50+00:00"
+      },
+      {
+        "taskId": 8057849,
+        "taskType": "text-to-3d",
+        "delta_s": 7,
+        "task_finished_utc": "2026-11-16T07:34:56+00:00"
+      }
+    ]
+  },
+  "models/blockout/pendant.glb": {
+    "file_mtime_utc": "2026-11-16T07:39:55.685272+00:00",
+    "candidates": [
+      {
+        "taskId": 8061843,
+        "taskType": "animation-retarget",
+        "delta_s": -206,
+        "task_finished_utc": "2026-11-16T07:43:22+00:00"
+      },
+      {
+        "taskId": 8061840,
+        "taskType": "animation-retarget",
+        "delta_s": -202,
+        "task_finished_utc": "2026-11-16T07:43:18+00:00"
+      },
+      {
+        "taskId": 8061836,
+        "taskType": "animation-retarget",
+        "delta_s": -196,
+        "task_finished_utc": "2026-11-16T07:43:12+00:00"
+      }
+    ]
+  },
+  "models/blockout/pillar.glb": {
+    "file_mtime_utc": "2026-11-15T23:11:05.702646+00:00",
+    "candidates": [
+      {
+        "taskId": 8029048,
+        "taskType": "text-to-3d",
+        "delta_s": 8,
+        "task_finished_utc": "2026-11-15T23:10:57+00:00"
+      },
+      {
+        "taskId": 8028988,
+        "taskType": "text-to-3d",
+        "delta_s": 329,
+        "task_finished_utc": "2026-11-15T23:05:36+00:00"
+      },
+      {
+        "taskId": 8028955,
+        "taskType": "text-to-3d",
+        "delta_s": 730,
+        "task_finished_utc": "2026-11-15T22:58:55+00:00"
+      }
+    ]
+  },
+  "models/blockout/windchime.glb": {
+    "file_mtime_utc": "2026-11-16T08:04:05.913513+00:00",
+    "candidates": [
+      {
+        "taskId": 8067191,
+        "taskType": "text-to-3d",
+        "delta_s": 12,
+        "task_finished_utc": "2026-11-16T08:03:53+00:00"
+      },
+      {
+        "taskId": 8065611,
+        "taskType": "text-to-3d",
+        "delta_s": 314,
+        "task_finished_utc": "2026-11-16T07:58:51+00:00"
+      },
+      {
+        "taskId": 8061843,
+        "taskType": "animation-retarget",
+        "delta_s": 1243,
+        "task_finished_utc": "2026-11-16T07:43:22+00:00"
+      }
+    ]
+  },
+  "models/opening/crystal.glb": {
+    "file_mtime_utc": "2026-11-15T22:59:05.587778+00:00",
+    "candidates": [
+      {
+        "taskId": 8028955,
+        "taskType": "text-to-3d",
+        "delta_s": 10,
+        "task_finished_utc": "2026-11-15T22:58:55+00:00"
+      }
+    ]
+  },
+  "models/opening/singer.glb": {
+    "file_mtime_utc": "2026-11-16T07:36:06.108807+00:00",
+    "candidates": [
+      {
+        "taskId": 8059182,
+        "taskType": "text-to-3d",
+        "delta_s": -224,
+        "task_finished_utc": "2026-11-16T07:39:51+00:00"
+      },
+      {
+        "taskId": 8057850,
+        "taskType": "image-to-3d",
+        "delta_s": 16,
+        "task_finished_utc": "2026-11-16T07:35:50+00:00"
+      },
+      {
+        "taskId": 8057849,
+        "taskType": "text-to-3d",
+        "delta_s": 70,
+        "task_finished_utc": "2026-11-16T07:34:56+00:00"
+      }
+    ]
+  },
+  "models/opening/singer_apose.glb": {
+    "file_mtime_utc": "2026-11-16T09:38:40.874112+00:00",
+    "candidates": [
+      {
+        "taskId": 8095563,
+        "taskType": "text-to-3d",
+        "delta_s": 149,
+        "task_finished_utc": "2026-11-16T09:36:11+00:00"
+      },
+      {
+        "taskId": 8094634,
+        "taskType": "animation-retarget",
+        "delta_s": 737,
+        "task_finished_utc": "2026-11-16T09:26:23+00:00"
+      },
+      {
+        "taskId": 8093710,
+        "taskType": "animation-retarget",
+        "delta_s": 923,
+        "task_finished_utc": "2026-11-16T09:23:17+00:00"
+      }
+    ]
+  },
+  "models/opening/lingyue_apose.glb": {
+    "file_mtime_utc": "2026-11-16T09:16:43.075252+00:00",
+    "candidates": [
+      {
+        "taskId": 8091832,
+        "taskType": "auto-rig",
+        "delta_s": -183,
+        "task_finished_utc": "2026-11-16T09:19:47+00:00"
+      },
+      {
+        "taskId": 8089711,
+        "taskType": "text-to-3d",
+        "delta_s": 20,
+        "task_finished_utc": "2026-11-16T09:16:23+00:00"
+      },
+      {
+        "taskId": 8088356,
+        "taskType": "animation-retarget",
+        "delta_s": 590,
+        "task_finished_utc": "2026-11-16T09:06:53+00:00"
+      }
+    ]
+  },
+  "models/rigged/aliu_rigged.glb": {
+    "file_mtime_utc": "2026-11-16T08:59:29.777248+00:00",
+    "candidates": [
+      {
+        "taskId": 8080223,
+        "taskType": "auto-rig",
+        "delta_s": 886,
+        "task_finished_utc": "2026-11-16T08:44:43+00:00"
+      },
+      {
+        "taskId": 8067191,
+        "taskType": "text-to-3d",
+        "delta_s": 3336,
+        "task_finished_utc": "2026-11-16T08:03:53+00:00"
+      },
+      {
+        "taskId": 8065611,
+        "taskType": "text-to-3d",
+        "delta_s": 3638,
+        "task_finished_utc": "2026-11-16T07:58:51+00:00"
+      }
+    ]
+  },
+  "models/rigged/aliu_idle_animation.glb": {
+    "file_mtime_utc": "2026-11-16T09:06:11.540585+00:00",
+    "candidates": [
+      {
+        "taskId": 8088356,
+        "taskType": "animation-retarget",
+        "delta_s": -41,
+        "task_finished_utc": "2026-11-16T09:06:53+00:00"
+      },
+      {
+        "taskId": 8087529,
+        "taskType": "animation-retarget",
+        "delta_s": 101,
+        "task_finished_utc": "2026-11-16T09:04:30+00:00"
+      },
+      {
+        "taskId": 8080223,
+        "taskType": "auto-rig",
+        "delta_s": 1288,
+        "task_finished_utc": "2026-11-16T08:44:43+00:00"
+      }
+    ]
+  },
+  "models/rigged/aliu_talking_animation.glb": {
+    "file_mtime_utc": "2026-11-16T09:08:47.846985+00:00",
+    "candidates": [
+      {
+        "taskId": 8088356,
+        "taskType": "animation-retarget",
+        "delta_s": 114,
+        "task_finished_utc": "2026-11-16T09:06:53+00:00"
+      },
+      {
+        "taskId": 8087529,
+        "taskType": "animation-retarget",
+        "delta_s": 257,
+        "task_finished_utc": "2026-11-16T09:04:30+00:00"
+      },
+      {
+        "taskId": 8080223,
+        "taskType": "auto-rig",
+        "delta_s": 1444,
+        "task_finished_utc": "2026-11-16T08:44:43+00:00"
+      }
+    ]
+  },
+  "models/rigged/aliu_walk_animation.glb": {
+    "file_mtime_utc": "2026-11-16T09:48:58.316612+00:00",
+    "candidates": [
+      {
+        "taskId": 8102246,
+        "taskType": "animation-retarget",
+        "delta_s": -192,
+        "task_finished_utc": "2026-11-16T09:52:11+00:00"
+      },
+      {
+        "taskId": 8102012,
+        "taskType": "animation-retarget",
+        "delta_s": -76,
+        "task_finished_utc": "2026-11-16T09:50:15+00:00"
+      },
+      {
+        "taskId": 8100314,
+        "taskType": "animation-retarget",
+        "delta_s": 204,
+        "task_finished_utc": "2026-11-16T09:45:34+00:00"
+      }
+    ]
+  },
+  "models/rigged/aliu_pickup_animation.glb": {
+    "file_mtime_utc": "2026-11-16T09:53:42.096210+00:00",
+    "candidates": [
+      {
+        "taskId": 8102993,
+        "taskType": "animation-retarget",
+        "delta_s": -16,
+        "task_finished_utc": "2026-11-16T09:53:59+00:00"
+      },
+      {
+        "taskId": 8102246,
+        "taskType": "animation-retarget",
+        "delta_s": 91,
+        "task_finished_utc": "2026-11-16T09:52:11+00:00"
+      },
+      {
+        "taskId": 8102012,
+        "taskType": "animation-retarget",
+        "delta_s": 207,
+        "task_finished_utc": "2026-11-16T09:50:15+00:00"
+      }
+    ]
+  },
+  "models/rigged/lingyue_rigged.glb": {
+    "file_mtime_utc": "2026-11-16T09:22:04.794373+00:00",
+    "candidates": [
+      {
+        "taskId": 8094634,
+        "taskType": "animation-retarget",
+        "delta_s": -258,
+        "task_finished_utc": "2026-11-16T09:26:23+00:00"
+      },
+      {
+        "taskId": 8093710,
+        "taskType": "animation-retarget",
+        "delta_s": -72,
+        "task_finished_utc": "2026-11-16T09:23:17+00:00"
+      },
+      {
+        "taskId": 8091832,
+        "taskType": "auto-rig",
+        "delta_s": 137,
+        "task_finished_utc": "2026-11-16T09:19:47+00:00"
+      }
+    ]
+  },
+  "models/rigged/lingyue_idle_animation.glb": {
+    "file_mtime_utc": "2026-11-16T09:25:33.559077+00:00",
+    "candidates": [
+      {
+        "taskId": 8094634,
+        "taskType": "animation-retarget",
+        "delta_s": -49,
+        "task_finished_utc": "2026-11-16T09:26:23+00:00"
+      },
+      {
+        "taskId": 8093710,
+        "taskType": "animation-retarget",
+        "delta_s": 136,
+        "task_finished_utc": "2026-11-16T09:23:17+00:00"
+      },
+      {
+        "taskId": 8091832,
+        "taskType": "auto-rig",
+        "delta_s": 346,
+        "task_finished_utc": "2026-11-16T09:19:47+00:00"
+      }
+    ]
+  },
+  "models/rigged/lingyue_talking_animation.glb": {
+    "file_mtime_utc": "2026-11-16T09:27:58.926296+00:00",
+    "candidates": [
+      {
+        "taskId": 8094634,
+        "taskType": "animation-retarget",
+        "delta_s": 95,
+        "task_finished_utc": "2026-11-16T09:26:23+00:00"
+      },
+      {
+        "taskId": 8093710,
+        "taskType": "animation-retarget",
+        "delta_s": 281,
+        "task_finished_utc": "2026-11-16T09:23:17+00:00"
+      },
+      {
+        "taskId": 8091832,
+        "taskType": "auto-rig",
+        "delta_s": 491,
+        "task_finished_utc": "2026-11-16T09:19:47+00:00"
+      }
+    ]
+  },
+  "models/rigged/lingyue_walk_animation.glb": {
+    "file_mtime_utc": "2026-11-16T09:51:52.153676+00:00",
+    "candidates": [
+      {
+        "taskId": 8102993,
+        "taskType": "animation-retarget",
+        "delta_s": -126,
+        "task_finished_utc": "2026-11-16T09:53:59+00:00"
+      },
+      {
+        "taskId": 8102246,
+        "taskType": "animation-retarget",
+        "delta_s": -18,
+        "task_finished_utc": "2026-11-16T09:52:11+00:00"
+      },
+      {
+        "taskId": 8102012,
+        "taskType": "animation-retarget",
+        "delta_s": 97,
+        "task_finished_utc": "2026-11-16T09:50:15+00:00"
+      }
+    ]
+  },
+  "models/rigged/lingyue_pickup_animation.glb": {
+    "file_mtime_utc": "2026-11-16T09:55:27.981850+00:00",
+    "candidates": [
+      {
+        "taskId": 8102993,
+        "taskType": "animation-retarget",
+        "delta_s": 88,
+        "task_finished_utc": "2026-11-16T09:53:59+00:00"
+      },
+      {
+        "taskId": 8102246,
+        "taskType": "animation-retarget",
+        "delta_s": 196,
+        "task_finished_utc": "2026-11-16T09:52:11+00:00"
+      },
+      {
+        "taskId": 8102012,
+        "taskType": "animation-retarget",
+        "delta_s": 312,
+        "task_finished_utc": "2026-11-16T09:50:15+00:00"
+      }
+    ]
+  }
+}

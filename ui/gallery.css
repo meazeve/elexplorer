@@ -1,0 +1,468 @@
+/* ============================================================================
+   立绘收集体系 · Gallery（《琉璃留声》Crystalline Gramophone）
+   ----------------------------------------------------------------------------
+   设计意图：
+     · 图鉴是"玩家会放大看"的界面，所以它比其它屏更安静——底更暗、装饰更少，
+       把注意力全部让给立绘本身。
+     · 未解锁卡不画问号，而是"磨砂玻璃后的剪影"：能看出轮廓、看不出细节，
+       既保留期待感又不显得像占位符。
+     · 使用令牌（ui/tokens.css），换主题自动跟着变。
+   结构：
+     #ui-gallery > .g-head（标题 + 收集进度环）
+                 > .g-filters（分类）
+                 > .g-grid > .g-card[data-state=locked|new|owned]
+     #ui-gallery-detail（详情层）
+   ========================================================================== */
+
+/* ───────────────────────── 外层 ───────────────────────── */
+#ui-gallery {
+  position: fixed;
+  inset: 0;
+  z-index: 70;                       /* 高于全屏页栈（--z-screen 60），低于 toast */
+  display: none;
+  flex-direction: column;
+  background:
+    var(--tex-groove),
+    radial-gradient(1200px 700px at 20% -10%, var(--t-amber-glow), transparent 62%),
+    radial-gradient(900px 600px at 92% 108%, var(--t-violet-glow), transparent 60%),
+    var(--c-ink-900);
+  color: var(--c-text);
+  font-family: var(--f-ui);
+  opacity: 0;
+  transition: opacity var(--m-slow) var(--e-out);
+}
+#ui-gallery.is-open { display: flex; }
+#ui-gallery.is-in { opacity: 1; }
+
+/* ───────────────────────── 头部 ───────────────────────── */
+.g-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  padding: var(--s-6) var(--s-8) var(--s-4);
+  border-bottom: 1px solid var(--t-glass-3);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c-text) 3.5%, transparent), transparent);
+}
+.g-head__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-d2);
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text);
+}
+.g-head__title span {
+  margin-left: var(--s-3);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+.g-head__sub {
+  margin-top: var(--s-1);
+  font-size: var(--fs-small);
+  color: var(--c-text-dim);
+  line-height: var(--lh-snug);
+}
+.g-head__spacer { flex: 1; }
+
+/* 收集进度环 + 数字 */
+.g-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-4);
+  border: var(--br-hair);
+  border-radius: var(--r-pill);
+  background: var(--t-glass-1);
+}
+.g-progress__ring { width: 40px; height: 40px; flex: 0 0 auto; }
+.g-progress__ring .track { stroke: var(--t-glass-3); }
+.g-progress__ring .fill {
+  stroke: var(--c-amber-300);
+  transition: stroke-dashoffset var(--m-screen) var(--e-out);
+}
+.g-progress__text {
+  font-family: var(--f-num);
+  font-size: var(--fs-body);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text);
+}
+.g-progress__text i {
+  font-style: normal;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  margin-left: var(--s-2);
+}
+
+.g-close {
+  width: var(--hit-target);
+  height: var(--hit-target);
+  border: var(--br-hair);
+  border-radius: var(--r-md);
+  background: var(--t-glass-1);
+  color: var(--c-text-dim);
+  font-size: var(--fs-h2);
+  line-height: 1;
+  cursor: pointer;
+}
+.g-close:hover { color: var(--c-text); border-color: var(--t-glass-3); }
+
+/* ───────────────────────── 分类筛选 ───────────────────────── */
+.g-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-8) 0;
+}
+.g-chip {
+  min-height: var(--hit-target);          /* 44px：与全局热区门槛一致，不许为了"紧凑"缩小 */
+  padding: 0 var(--s-4);
+  border: var(--br-hair);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-text-dim);
+  font-family: var(--f-ui);
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  cursor: pointer;
+  transition: color var(--m-fast), border-color var(--m-fast), background var(--m-fast);
+}
+.g-chip:hover { color: var(--c-text); border-color: var(--t-glass-3); }
+.g-chip[aria-pressed="true"] {
+  color: var(--c-amber-200);
+  border-color: color-mix(in srgb, var(--c-amber-300) 55%, transparent);
+  background: color-mix(in srgb, var(--c-amber-300) 10%, transparent);
+}
+.g-chip i {
+  font-style: normal;
+  margin-left: var(--s-2);
+  font-size: var(--fs-micro);
+  color: var(--c-text-dim);
+}
+
+/* ───────────────────────── 网格 ───────────────────────── */
+.g-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s-5) var(--s-8) var(--s-9);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  /* ★ 必须是 max-content：.g-grid 是 `flex: 1` 的定高弹性项，
+     若用默认 `auto`，当卡面内容高度依赖 aspect-ratio（而 aspect-ratio 又依赖卡宽）时，
+     行高会被解析成一个"平均分配后的偏小值"（实测 8 行各 85.625px），
+     于是 .g-card 被压到 86px、里面的 4:5 图区只剩 16px 高 —— 立绘变成一条横切条。
+     用 max-content 让行高跟着卡片内容走（实测 320.656px），网格自己纵向滚动。 */
+  grid-auto-rows: max-content;
+  gap: var(--s-4);
+  align-content: start;
+}
+.g-empty {
+  grid-column: 1 / -1;
+  padding: var(--s-9) 0;
+  text-align: center;
+  color: var(--c-text-dim);
+  font-size: var(--fs-body);
+}
+
+/* 卡片 */
+.g-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: var(--br-hair);
+  border-radius: var(--r-md);
+  background: var(--t-glass-1);
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  clip-path: var(--shard-sm);
+  transition: transform var(--m-fast) var(--e-out), border-color var(--m-fast), background var(--m-fast);
+}
+.g-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--c-amber-300) 45%, transparent);
+  background: var(--t-glass-2);
+}
+.g-card:focus-visible {
+  outline: 2px solid var(--c-amber-300);
+  outline-offset: 2px;
+}
+
+/* 图像区：统一 4:5 竖版，立绘与场景都用 object-fit 裁切，保证网格整齐 */
+.g-card__art {
+  position: relative;
+  /* ★ flex: 0 0 auto 不能省：.g-card 是 column flex，默认 flex-shrink:1 会把
+     这个"高度由 aspect-ratio 决定"的项压扁（实测被压到 16px，图区彻底失效）。 */
+  flex: 0 0 auto;
+  aspect-ratio: 4 / 5;
+  background: var(--c-ink-800);
+  overflow: hidden;
+}
+.g-card__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* 竖版立绘（768×1024 = 3:4）放进 4:5 卡面：cover 的垂直溢出只有图高的约 6%，
+     实测可见比例 93.75%（图区 201×251 / 绘制高 268），顶部只裁 0.63% —— 头肩在框内。
+     原值 18% 会把这一点溢出里的近两成从顶部切掉，故改成 10%。 */
+  object-position: 50% 10%;
+  transition: transform var(--m-slow) var(--e-out), filter var(--m-base);
+}
+.g-card:hover .g-card__art img { transform: scale(1.03); }
+
+/* 单条目取景覆盖机制（**不要为了个别图改全局 object-position**，那样会影响全部卡面）。
+   `fit:"top"` → 对齐顶部、溢出全部从底部裁，用于"满幅不透明图"（没有透明边距吸收裁切）。
+   ★ 当前**没有任何条目使用**：`duo_default` v1 曾是满幅图（不透明 96.1%、内容从 y=0 起），
+     当时给它挂了 fit:'top'；art 重出的 v2 已改成透明底抠图（不透明 35.1%、顶留白 9.1%），
+     顶留白足以吸收统一值 50% 10% 带来的 0.63% 裁切 → 已撤掉该字段，回到统一取景。
+     规则保留，将来若有满幅图再挂 fit:"top" 即可。 */
+.g-card__art img[data-fit="top"] { object-position: 50% 0%; }
+
+/* 未解锁：灰度 + 压暗的剪影（不用 blur，保留轮廓但色彩信息归零），
+   再叠一层半透明暗罩 + 居中锁图标，与已解锁卡一眼可辨。 */
+.g-card[data-state="locked"] .g-card__art img {
+  filter: grayscale(1) brightness(0.4);
+}
+.g-card[data-state="locked"] { cursor: default; }
+.g-card[data-state="locked"]:hover { transform: none; border-color: var(--br-hair); }
+/* 解锁卡片的悬停放大不要作用于锁定图（锁定图不应有任何"可交互"暗示） */
+.g-card[data-state="locked"]:hover .g-card__art img { transform: none; }
+
+.g-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  /* 半透明暗罩：用 ink-900 混透明，不硬编码 rgba；
+     覆盖整幅 art，让灰度剪影进一步压暗，衬托居中的锁与解锁条件文字。 */
+  background: color-mix(in srgb, var(--c-ink-900) 55%, transparent);
+}
+.g-lock__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0 var(--s-4);
+  text-align: center;
+}
+.g-lock__icon {
+  font-size: 28px;
+  color: var(--c-text);
+  filter: drop-shadow(0 2px 6px var(--c-ink-900));
+}
+.g-lock__hint {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--c-text);
+  text-shadow: 0 1px 3px var(--c-ink-900);
+  max-width: 160px;
+}
+
+/* 稀有度角标：z-index:2 保证在锁定卡上也压在暗罩之上，
+   与已解锁卡样式完全一致（R/SR/SSR 一眼可辨）。 */
+.g-rarity {
+  position: absolute;
+  top: var(--s-2);
+  left: var(--s-2);
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: var(--r-xs);
+  font-family: var(--f-num);
+  font-size: 10px;
+  letter-spacing: var(--ls-label);
+  background: color-mix(in srgb, var(--c-ink-900) 62%, transparent);
+  border: 1px solid var(--t-glass-3);
+  color: var(--c-text-dim);
+}
+.g-rarity[data-r="R"]   { color: var(--c-mint-200); border-color: color-mix(in srgb, var(--c-mint-300) 45%, transparent); }
+.g-rarity[data-r="SR"]  { color: var(--c-violet-200); border-color: color-mix(in srgb, var(--c-violet-300) 50%, transparent); }
+.g-rarity[data-r="SSR"] { color: var(--c-amber-200); border-color: color-mix(in srgb, var(--c-amber-300) 60%, transparent); background: color-mix(in srgb, var(--c-amber-300) 12%, transparent); }
+
+/* 新获得角标 */
+.g-card[data-state="new"]::after {
+  content: "NEW";
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-2);
+  padding: 2px 6px;
+  border-radius: var(--r-xs);
+  font-family: var(--f-num);
+  font-size: 10px;
+  letter-spacing: var(--ls-label);
+  color: var(--c-ink-900);
+  background: var(--c-amber-300);
+  box-shadow: var(--sh-glow-amber);
+}
+.g-card[data-state="new"] .g-card__art img { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c-amber-300) 70%, transparent); }
+
+/* 底部标题条 */
+.g-card__bar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s-3) var(--s-3) var(--s-3);
+  border-top: 1px solid var(--t-glass-3);
+  background: linear-gradient(180deg, var(--t-glass-1), transparent);
+}
+.g-card__title {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--c-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.g-card__meta {
+  font-size: var(--fs-micro);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.g-card[data-state="locked"] .g-card__title { color: var(--c-text-dim); }
+
+/* ───────────────────────── 详情层 ───────────────────────── */
+#ui-gallery-detail {
+  position: fixed;
+  inset: 0;
+  z-index: 72;
+  display: none;
+  place-items: center;
+  padding: var(--s-6);
+  background: var(--t-scrim-heavy);
+}
+#ui-gallery-detail.is-open { display: grid; }
+
+.g-detail {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.15fr) minmax(300px, 1fr);
+  gap: 0;
+  width: min(1080px, 94vw);
+  max-height: 88vh;
+  border: var(--br-hair);
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, var(--c-ink-600), var(--c-ink-800));
+  box-shadow: var(--sh-4);
+  clip-path: var(--shard);
+  overflow: hidden;
+}
+.g-detail__art {
+  position: relative;
+  background: var(--c-ink-900);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.g-detail__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 88vh;
+  object-fit: contain;
+}
+.g-detail__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  border-left: 1px solid var(--t-glass-3);
+  min-width: 0;
+}
+.g-detail__cat {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-mint-200);
+}
+.g-detail__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  color: var(--c-text);
+}
+.g-detail__sub { font-size: var(--fs-small); color: var(--c-text-dim); }
+.g-detail__quote {
+  margin: var(--s-2) 0 0;
+  padding: var(--s-3) 0 var(--s-3) var(--s-4);
+  border-left: 2px solid var(--c-mint-300);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--c-text);
+}
+.g-detail__unlock {
+  margin-top: auto;
+  padding-top: var(--s-3);
+  border-top: 1px dashed var(--t-glass-3);
+  font-size: var(--fs-small);
+  color: var(--c-text-dim);
+  line-height: 1.7;
+}
+.g-detail__unlock b { color: var(--c-amber-200); font-weight: 600; }
+.g-detail__nav { display: flex; gap: var(--s-2); }
+.g-detail__nav button {
+  min-height: var(--hit-target);
+  min-width: var(--hit-target);
+  padding: 0 var(--s-4);
+  border: var(--br-hair);
+  border-radius: var(--r-md);
+  background: var(--t-glass-1);
+  color: var(--c-text);
+  font-family: var(--f-ui);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+.g-detail__nav button:hover { border-color: color-mix(in srgb, var(--c-amber-300) 50%, transparent); color: var(--c-amber-200); }
+.g-detail__close {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  width: var(--hit-target);
+  height: var(--hit-target);
+  border: var(--br-hair);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--c-ink-900) 55%, transparent);
+  color: var(--c-text-dim);
+  font-size: var(--fs-h2);
+  cursor: pointer;
+  z-index: 2;
+}
+.g-detail__close:hover { color: var(--c-text); }
+
+/* ───────────────────────── 响应式（各种大小的 UI） ───────────────────────── */
+@media (max-width: 1180px) {
+  .g-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); padding: var(--s-4) var(--s-5) var(--s-8); }
+  .g-head { padding: var(--s-5) var(--s-5) var(--s-3); }
+  .g-filters { padding: var(--s-3) var(--s-5) 0; }
+}
+@media (max-width: 900px) {
+  .g-detail { grid-template-columns: 1fr; grid-template-rows: minmax(180px, 42vh) auto; max-height: 92vh; overflow-y: auto; }
+  .g-detail__body { border-left: none; border-top: 1px solid var(--t-glass-3); }
+  .g-head__title { font-size: var(--fs-h1); }
+  .g-head__sub { display: none; }
+}
+@media (max-width: 700px) {
+  .g-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--s-3); }
+  .g-progress__ring { display: none; }
+  .g-card__bar { padding: var(--s-2); }
+}
+@media (max-width: 520px) {
+  .g-grid { grid-template-columns: repeat(2, 1fr); }
+  /* 窄屏也不许缩小热区：只缩字号与内边距，min-height 仍为 44 */
+  .g-filters .g-chip { font-size: 11px; padding: 0 var(--s-3); }
+}
+
+/* 减少动效 */
+@media (prefers-reduced-motion: reduce) {
+  #ui-gallery, .g-card, .g-card__art img, .g-head__title { transition: none; }
+  .g-card:hover { transform: none; }
+  .g-card:hover .g-card__art img { transform: none; }
+}

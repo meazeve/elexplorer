@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<title>UI 选型 · 4 套主题横向比对 | Elexplorer</title>
+<style>
+:root{
+    --ink:#070911; --ink2:#0b0e19; --card:#10131f; --line:#232941;
+    --text:#f2f5ff; --dim:#a8b0cc; --mute:#6a7391;
+    --amber:#ffc46b; --mint:#58e6d9; --bad:#ff5c7c; --ok:#4fe08c; --violet:#a98cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(255,196,107,.08), transparent 60%),
+      radial-gradient(900px 500px at 95% 110%, rgba(88,230,217,.07), transparent 60%),
+      var(--ink);
+    color:var(--text);font-family:"Bahnschrift","Segoe UI","Microsoft YaHei UI",sans-serif;}
+  header{padding:36px 40px 18px;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:26px;letter-spacing:.14em;font-weight:600}
+  h1 span{color:var(--amber)}
+  .sub{margin-top:12px;color:var(--dim);font-size:13px;line-height:1.9;max-width:1100px}
+  .sub code{color:var(--mint);font-size:12px}
+  .warn{margin:18px 40px 0;padding:14px 18px;border:1px solid rgba(255,92,124,.45);
+    background:rgba(255,92,124,.07);border-radius:10px;font-size:13px;line-height:1.85;color:#ffd6de}
+  .warn b{color:#ffb3c4}
+  .warn code{color:var(--amber);font-size:12px}
+  main{padding:26px 40px 20px}
+  section.theme{margin:0 0 34px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+    clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);}
+  .thead{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+  .thead h2{margin:0;font-size:19px;letter-spacing:.04em}
+  .en{font-size:11px;letter-spacing:.18em;color:var(--mute)}
+  .tag{padding:2px 10px;border-radius:999px;font-size:11.5px;border:1px solid var(--line);color:var(--mute)}
+  .tag.base{border-color:rgba(255,196,107,.5);color:var(--amber)}
+  .desc{padding:12px 20px 0;color:var(--dim);font-size:12.5px;line-height:1.85}
+  .desc b{color:var(--text)}
+  .risk{padding:10px 20px 0}
+  .risk h4{margin:8px 0 6px;font-size:12px;color:var(--bad);letter-spacing:.06em;font-weight:600}
+  .risk ul{margin:0;padding-left:20px;color:var(--dim);font-size:12px;line-height:1.9}
+  .risk li{margin:2px 0}
+  .risk li b{color:#ffb3c4}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px 20px 20px}
+  @media (max-width:1100px){.grid{grid-template-columns:1fr}}
+  figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--ink2)}
+  figcaption{padding:10px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .cap{display:flex;align-items:baseline;gap:8px}
+  .cap b{font-size:13.5px}
+  .size{margin-left:auto;font-size:10.5px;color:var(--mute)}
+  .metric{margin-top:6px;font-size:11px;color:var(--mute);line-height:1.7}
+  .metric .ok{color:var(--ok)} .metric .bad{color:var(--bad)}
+  .metric .path{color:var(--violet);font-size:10px;word-break:break-all}
+  figure img{display:block;width:100%;height:auto;background:var(--ink2)}
+  .miss{padding:70px 16px;text-align:center;color:var(--mute);font-size:12.5px;background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 8px,transparent 8px 16px)}
+  footer{padding:22px 40px 60px;color:var(--mute);font-size:11.5px;line-height:1.95;border-top:1px solid var(--line)}
+  footer b{color:var(--dim);font-weight:600}
+  footer code{color:var(--mint);font-size:11px}
+  table{border-collapse:collapse;margin-top:10px;font-size:11.5px}
+  th,td{border:1px solid var(--line);padding:5px 10px;text-align:left;color:var(--dim)}
+  th{color:var(--mute);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+<h1>UI 选型 · <span>4 套主题横向比对</span></h1>
+<div class="sub">
+每一行是一套皮肤，每行内 3 张图依次是 <code>标题页</code> / <code>结算页</code> / <code>调音台</code>，视口 <code>1440×900</code>。<br>
+每张图下面标的是**该屏实测最低对比度**（普通文字门禁 4.5:1、大字 3:1）、图片实际像素尺寸与仓库内路径。<br>
+数据来自 <code>qa/shots/themes/_themes_qa.json</code>（程序化测量）与 <code>qa/shots/themes/&lt;主题&gt;/&lt;屏&gt;.png</code>；
+本页由 <code>tools/build_theme_choice.mjs</code> 生成，可重复运行。
+</div>
+</header>
+<div class="warn">
+<b>⚠ 主题管不到的部分（重要）：</b> 换主题只改 <code>ui/themes/*.css</code> 里的设计变量，
+<b>下面这些不跟随主题</b>：
+<br>① <code>assets/ui2</code> 里的**烘焙贴图**——音符皮肤、判定字（PERFECT/GOOD/MISS）、键帽、评级字母 S/A/B/C 的玻璃底衬、VU 表盘、唱片盘；
+<br>② **3D 场景背景图**与舞台里的角色/浮块（<code>scene3d.js</code> / <code>world_extension.js</code>）；
+<br>③ 冒险模式里用到的旧素材 <code>assets/ui/ui_face_*</code>（头像表情）。
+<br>所以"换主题"后如果觉得音符/判定字/背景跟界面不搭，那是**素材本身**的问题，不是主题没生效。
+</div>
+<main>
+<section class="theme">
+<div class="thead">
+<h2>01 · 琉璃留声（基线） Glass Amber</h2>
+<span class="en">Glass Amber</span>
+<span class="tag base">基线 / 对照组</span>
+<span class="tag">ui/themes/glass-amber.css</span>
+</div>
+<div class="desc"><b>设计定位：</b>墨底 + 玻璃折光 + 琥珀：世界失声的夜，与一点温暖机械的金。四套的对照基准，只做变量别名、零观感改动。</div>
+<div class="risk"><h4>已知风险点 / 选择前请注意</h4><ul>
+<li>基线套：只做变量别名、零观感改动，因此没有主题特有的风险。</li>
+<li>它的价值是&quot;对照组&quot;——另外三套的相对变化都以它为基准。</li>
+</ul></div>
+<div class="grid">
+<figure>
+<figcaption>
+<div class="cap"><b>标题页</b><span class="en">TITLE</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">9.45:1</span>（检查 11 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>#ui-title &gt; div.s-title__left:nth-of-type(1) &gt; div.s-brand.s-brand--ve</code>
+</div>
+<div class="metric path">../qa/shots/themes/glass-amber/title.png</div>
+</figcaption>
+<a href="../qa/shots/themes/glass-amber/title.png" target="_blank"><img src="../qa/shots/themes/glass-amber/title.png" alt="琉璃留声（基线） 标题页" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>
+<div class="cap"><b>结算页</b><span class="en">RESULT</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">5.28:1</span>（检查 70 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>div.s-res &gt; div.s-res__data:nth-of-type(2) &gt; div.s-res__ringrow:nth-of</code>
+</div>
+<div class="metric path">../qa/shots/themes/glass-amber/result.png</div>
+</figcaption>
+<a href="../qa/shots/themes/glass-amber/result.png" target="_blank"><img src="../qa/shots/themes/glass-amber/result.png" alt="琉璃留声（基线） 结算页" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>
+<div class="cap"><b>调音台</b><span class="en">PANEL</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">6.59:1</span>（检查 66 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>#memory &gt; div.paper-row.paper-row--mute:nth-of-type(2)</code>
+</div>
+<div class="metric path">../qa/shots/themes/glass-amber/panel.png</div>
+</figcaption>
+<a href="../qa/shots/themes/glass-amber/panel.png" target="_blank"><img src="../qa/shots/themes/glass-amber/panel.png" alt="琉璃留声（基线） 调音台" loading="lazy"></a>
+</figure>
+</div>
+</section>
+<section class="theme">
+<div class="thead">
+<h2>02 · 黄铜留声机 Brass Gramophone</h2>
+<span class="en">Brass Gramophone</span>
+<span class="tag">ui/themes/brass-gramophone.css</span>
+</div>
+<div class="desc"><b>设计定位：</b>把&quot;留声机&quot;这半边母题放大成整站皮肤：胡桃木箱体、黄铜喇叭、旧纸标签，折光从冷玻璃换成黄铜油光。</div>
+<div class="risk"><h4>已知风险点 / 选择前请注意</h4><ul>
+<li><b>旧纸副色与次要文字太近</b>：纸黄底/暖灰副色与 --c-text-dim 的明度接近，次要文字（12.5px 标签）对比度最先掉线。</li>
+<li>暖黄整体偏低对比，长时间阅读易疲劳；判定字（PERFECT/GOOD/MISS）需要重新确认可读性。</li>
+<li>黄铜金属感依赖渐变与描边，纯色回退（低端设备/强制色模式）时会失去材质。</li>
+</ul></div>
+<div class="grid">
+<figure>
+<figcaption>
+<div class="cap"><b>标题页</b><span class="en">TITLE</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">8.38:1</span>（检查 11 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>#ui-title &gt; nav.s-menu.is-in &gt; button.s-menu__item.s-menu__item--prima</code>
+</div>
+<div class="metric path">../qa/shots/themes/brass-gramophone/title.png</div>
+</figcaption>
+<a href="../qa/shots/themes/brass-gramophone/title.png" target="_blank"><img src="../qa/shots/themes/brass-gramophone/title.png" alt="黄铜留声机 标题页" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>
+<div class="cap"><b>结算页</b><span class="en">RESULT</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">4.9:1</span>（检查 70 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>div.s-res &gt; div.s-res__data:nth-of-type(2) &gt; div.s-res__ringrow:nth-of</code>
+</div>
+<div class="metric path">../qa/shots/themes/brass-gramophone/result.png</div>
+</figcaption>
+<a href="../qa/shots/themes/brass-gramophone/result.png" target="_blank"><img src="../qa/shots/themes/brass-gramophone/result.png" alt="黄铜留声机 结算页" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>
+<div class="cap"><b>调音台</b><span class="en">PANEL</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">5.54:1</span>（检查 66 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>#build-tag</code>
+</div>
+<div class="metric path">../qa/shots/themes/brass-gramophone/panel.png</div>
+</figcaption>
+<a href="../qa/shots/themes/brass-gramophone/panel.png" target="_blank"><img src="../qa/shots/themes/brass-gramophone/panel.png" alt="黄铜留声机 调音台" loading="lazy"></a>
+</figure>
+</div>
+</section>
+<section class="theme">
+<div class="thead">
+<h2>03 · 水墨青瓷 Ink Porcelain</h2>
+<span class="en">Ink Porcelain</span>
+<span class="tag">ui/themes/ink-porcelain.css</span>
+</div>
+<div class="desc"><b>设计定位：</b>把世界推到&quot;宣纸上的青瓷&quot;：冷瓷底、青瓷釉光、朱砂印；16px 凿角收成 2px 细削角，圆角整体收小一档。</div>
+<div class="risk"><h4>已知风险点 / 选择前请注意</h4><ul>
+<li><b>朱砂双语义</b>：朱砂既当强调色又当语义色（危险/失败），同屏出现&quot;可操作&quot;和&quot;出错&quot;时会歧义。</li>
+<li><b>凿角消失</b>：水墨风把硬朗的水晶切角（--shard）软化了，签名的&quot;玻璃折光&quot;识别度下降，容易看成普通圆角卡。</li>
+<li>低对比的雾感是设计意图，但会让 --c-text-dim 一档的文字在 4.5:1 边界附近徘徊。</li>
+</ul></div>
+<div class="grid">
+<figure>
+<figcaption>
+<div class="cap"><b>标题页</b><span class="en">TITLE</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">8.05:1</span>（检查 11 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>#ui-title &gt; div.s-title__left:nth-of-type(1) &gt; div.s-brand.s-brand--ve</code>
+</div>
+<div class="metric path">../qa/shots/themes/ink-porcelain/title.png</div>
+</figcaption>
+<a href="../qa/shots/themes/ink-porcelain/title.png" target="_blank"><img src="../qa/shots/themes/ink-porcelain/title.png" alt="水墨青瓷 标题页" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>
+<div class="cap"><b>结算页</b><span class="en">RESULT</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">5.29:1</span>（检查 70 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>div.s-res &gt; div.s-res__data:nth-of-type(2) &gt; div.s-res__ringrow:nth-of</code>
+</div>
+<div class="metric path">../qa/shots/themes/ink-porcelain/result.png</div>
+</figcaption>
+<a href="../qa/shots/themes/ink-porcelain/result.png" target="_blank"><img src="../qa/shots/themes/ink-porcelain/result.png" alt="水墨青瓷 结算页" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>
+<div class="cap"><b>调音台</b><span class="en">PANEL</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">4.96:1</span>（检查 66 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>#build-tag</code>
+</div>
+<div class="metric path">../qa/shots/themes/ink-porcelain/panel.png</div>
+</figcaption>
+<a href="../qa/shots/themes/ink-porcelain/panel.png" target="_blank"><img src="../qa/shots/themes/ink-porcelain/panel.png" alt="水墨青瓷 调音台" loading="lazy"></a>
+</figure>
+</div>
+</section>
+<section class="theme">
+<div class="thead">
+<h2>04 · 频谱霓虹 Neon Spectrum</h2>
+<span class="en">Neon Spectrum</span>
+<span class="tag">ui/themes/neon-spectrum.css</span>
+</div>
+<div class="desc"><b>设计定位：</b>把&quot;音游&quot;推到最前台：深空紫底、霓虹青为主、品红为辅、电紫第三色；全直角、阴影改发光、纹理改频谱竖条。</div>
+<div class="risk"><h4>已知风险点 / 选择前请注意</h4><ul>
+<li><b>clip-path 会裁掉发光</b>：霓虹的辉光靠多层 box-shadow/text-shadow 扩散，一旦父级有 clip-path（切角面板 --shard 就是这个），扩散到盒外的光会被裁断，边缘出现硬切。</li>
+<li><b>品红改色</b>：整套把强调色改到品红系，与语义色 --c-bad（玫瑰 #ff5c7c）色相接近 → &quot;警告/失败&quot;与&quot;强调&quot;容易分不清。</li>
+<li>高饱和在暗底上容易糊成一片，小字号文字（11px 标签）可读性最先牺牲。</li>
+</ul></div>
+<div class="grid">
+<figure>
+<figcaption>
+<div class="cap"><b>标题页</b><span class="en">TITLE</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">8.5:1</span>（检查 11 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>#ui-title &gt; div.s-title__left:nth-of-type(1) &gt; div.s-brand.s-brand--ve</code>
+</div>
+<div class="metric path">../qa/shots/themes/neon-spectrum/title.png</div>
+</figcaption>
+<a href="../qa/shots/themes/neon-spectrum/title.png" target="_blank"><img src="../qa/shots/themes/neon-spectrum/title.png" alt="频谱霓虹 标题页" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>
+<div class="cap"><b>结算页</b><span class="en">RESULT</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">4.85:1</span>（检查 70 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>div.s-res &gt; div.s-res__data:nth-of-type(2) &gt; div.s-res__ringrow:nth-of</code>
+</div>
+<div class="metric path">../qa/shots/themes/neon-spectrum/result.png</div>
+</figcaption>
+<a href="../qa/shots/themes/neon-spectrum/result.png" target="_blank"><img src="../qa/shots/themes/neon-spectrum/result.png" alt="频谱霓虹 结算页" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>
+<div class="cap"><b>调音台</b><span class="en">PANEL</span><span class="size">1440×900</span></div>
+<div class="metric">最低对比度 <span class="ok">4.79:1</span>（检查 66 段，失败 <span class="ok">0</span>）
+<br>最低处：<code>#build-tag</code>
+</div>
+<div class="metric path">../qa/shots/themes/neon-spectrum/panel.png</div>
+</figcaption>
+<a href="../qa/shots/themes/neon-spectrum/panel.png" target="_blank"><img src="../qa/shots/themes/neon-spectrum/panel.png" alt="频谱霓虹 调音台" loading="lazy"></a>
+</figure>
+</div>
+</section>
+</main>
+<footer>
+<b>一页看全（屏 × 主题 最低对比度）：</b>
+<table><thead><tr><th>屏幕</th><th>琉璃留声（基线）</th><th>黄铜留声机</th><th>水墨青瓷</th><th>频谱霓虹</th></tr></thead><tbody>
+<tr><td>标题页</td>
+<td>9.45:1</td>
+<td>8.38:1</td>
+<td>8.05:1</td>
+<td>8.5:1</td>
+</tr>
+<tr><td>结算页</td>
+<td>5.28:1</td>
+<td>4.9:1</td>
+<td>5.29:1</td>
+<td>4.85:1</td>
+</tr>
+<tr><td>调音台</td>
+<td>6.59:1</td>
+<td>5.54:1</td>
+<td>4.96:1</td>
+<td>4.79:1</td>
+</tr>
+</tbody></table>
+<br><b>说明：</b>对比度门槛按 <code>docs/UI_REDESIGN_SPEC.md §7.1 V5</code>（普通文字 ≥4.5:1、大字 ≥3:1）。
+这四套皮肤在程序判据上都过线，**所以选型不是"哪个合格"，而是"哪个你更想要"** —— 审美判断没有机器替代品，本页只提供客观数据 + 已知风险，最后由人来定。
+<br>本会话 <code>read_image</code> 会被省略：生成本页的 agent **没有看过这些图**，页内所有描述均来自代码/数据，不是观感描述。
+<br>生成时间 2026-11-17T16:33:00.159Z · 截图 12/12 张存在 · 生成器 <code>tools/build_theme_choice.mjs</code>
+</footer>
+</body>
+</html>

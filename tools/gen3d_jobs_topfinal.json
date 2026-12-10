@@ -1,0 +1,36 @@
+[
+ {
+  "name": "island_ai_final",
+  "model": "models/generated/cand_ai_final.glb",
+  "shots": [
+   {
+    "tag": "iso",
+    "az": 135,
+    "el": 26,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "side",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "top",
+    "az": 180,
+    "el": 80,
+    "dist": 1.85,
+    "bg": "dark"
+   },
+   {
+    "tag": "iso_light",
+    "az": 150,
+    "el": 24,
+    "dist": 1.9,
+    "bg": "light"
+   }
+  ]
+ }
+]

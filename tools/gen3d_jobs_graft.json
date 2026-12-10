@@ -1,0 +1,22 @@
+[
+ {
+  "name": "graft",
+  "model": "models/generated/graft_luxi_idle_costume.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 8,
+    "dist": 2.2,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 14,
+    "dist": 2.2,
+    "bg": "dark"
+   }
+  ]
+ }
+]

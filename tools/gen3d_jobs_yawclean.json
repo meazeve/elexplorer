@@ -1,0 +1,278 @@
+[
+ {
+  "name": "stele",
+  "model": "models/blockout/stele.glb",
+  "shots": [
+   {
+    "tag": "y000",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 0,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y030",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 30,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y060",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 60,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y090",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 90,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y120",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 120,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y150",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 150,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y180",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 180,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y210",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 210,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y240",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 240,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y270",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 270,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y300",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 300,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y330",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 330,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   }
+  ]
+ },
+ {
+  "name": "stele_b",
+  "model": "models/blockout/stele_b.glb",
+  "shots": [
+   {
+    "tag": "y000",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 0,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y030",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 30,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y060",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 60,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y090",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 90,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y120",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 120,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y150",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 150,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y180",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 180,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y210",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 210,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y240",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 240,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y270",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 270,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y300",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 300,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   },
+   {
+    "tag": "y330",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "yaw": 330,
+    "grid": false,
+    "neutral": true,
+    "settleMs": 400
+   }
+  ]
+ }
+]

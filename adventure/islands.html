@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ui-theme="glass-amber">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>四岛传送 · 打歌预览 —— 《无事发生》Phase 5</title>
+<meta name="description" content="四座岛 GLB 的浏览器可玩预览：光路传送 / 打歌 / 解密占位。零 CDN、零 npm，复用 vendor/three.module.js。" />
+
+<!--
+  ⚠ <base href="../"> 是刻意的，不是笔误：
+  adventure/rhythm_stage.js 里的连击数字图用的是「站点根相对」路径
+  `assets/ui/ui_digit_N_v2.png`（见该文件 §连击数字）。本页住在 /adventure/ 下，
+  若按文档相对路径解析会变成 /adventure/assets/...（不存在 → 4 个 404 console error）。
+  把 <base> 指到上一级（= 站点根）后：
+    · 本页自己的资源写成「相对站点根」的路径（ui/tokens.css、adventure/islands.css…）
+    · rhythm_stage 的 assets/ui/... 也正好落到 /assets/ui/...（真实文件所在处）
+  与 index.html（住在根目录，两者本来就等价）行为一致，也不依赖写成绝对路径 /xxx。
+-->
+<base href="../" />
+
+<!-- 样式入口顺序与 index.html 一致：tokens → base → components → hud → screens → adventure-ui → 本页 -->
+<link rel="stylesheet" href="ui/tokens.css" />
+<link rel="stylesheet" href="ui/base.css" />
+<link rel="stylesheet" href="ui/components.css" />
+<link rel="stylesheet" href="ui/hud.css" />
+<link rel="stylesheet" href="ui/screens.css" />
+<link rel="stylesheet" href="adventure/adventure-ui.css" />
+<link rel="stylesheet" href="adventure/islands.css" />
+</head>
+<body class="isl-body">
+
+<!--
+  #isl-layer 是整页的宿主层（对应 adventure 里的 #adv-layer）：
+  three.js canvas + HUD + 节奏关覆盖层（#adv-rhythm 由 adventure/rhythm_stage.js 注入到这里）。
+-->
+<div id="isl-layer" class="isl-layer">
+  <canvas id="isl-canvas" class="isl-canvas" aria-label="四岛 3D 预览画布"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <header id="isl-hud" class="isl-hud">
+    <div class="isl-hud__left">
+      <div class="isl-hud__eyebrow">
+        <span class="isl-dot" aria-hidden="true"></span>
+        四岛预览 · ISLANDS PREVIEW
+      </div>
+      <h1 id="isl-hud-island" class="isl-hud__title">正在载入…</h1>
+      <div class="isl-hud__meta">
+        <span id="isl-hud-order" class="isl-hud__order">— / 4</span>
+        <span id="isl-hud-bpm" class="isl-hud__tag">BPM —</span>
+        <span id="isl-hud-glb" class="isl-hud__tag">GLB —</span>
+      </div>
+    </div>
+
+    <div class="isl-hud__right">
+      <div class="isl-goals adv-card" aria-label="本岛目标">
+        <div class="isl-goals__title">本岛目标</div>
+        <ol id="isl-goals" class="isl-goals__list"></ol>
+      </div>
+      <div class="isl-hud__keys">
+        <span class="only-desktop">
+          <span class="adv-keycap">W</span><span class="adv-keycap">A</span><span class="adv-keycap">S</span><span class="adv-keycap">D</span>
+          移动 ・ 拖拽旋转 ・ 滚轮缩放 ・
+          <span class="adv-keycap">E</span> 交互 ・
+          <span class="adv-keycap adv-keycap--wide">Esc</span> 返回
+        </span>
+        <span class="only-touch">
+          左下摇杆 移动 ・ 拖拽 转身 ・ ＋－ 缩放 ・
+          <span class="adv-keycap adv-keycap--e">E</span> 交互 ・
+          <span class="adv-keycap adv-keycap--wide">⌂</span> 返回
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 载入进度（HUD 内的小条，懒加载时可看见单岛进度） -->
+  <div id="isl-progress" class="isl-progress" aria-hidden="true">
+    <div class="isl-progress__bar"><i id="isl-progress-fill" class="isl-progress__fill"></i></div>
+    <span id="isl-progress-text" class="isl-progress__text">待载入</span>
+  </div>
+
+  <!-- 解密面板（每岛一件轻量机关） -->
+  <section id="isl-puzzle" class="isl-puzzle adv-card" aria-live="polite">
+    <div class="isl-puzzle__eyebrow">解密占位</div>
+    <h2 id="isl-puzzle-title" class="isl-puzzle__title">机关</h2>
+    <div id="isl-puzzle-body" class="isl-puzzle__body"></div>
+    <div id="isl-puzzle-seq" class="isl-puzzle__seq" hidden></div>
+    <div id="isl-puzzle-foot" class="isl-puzzle__foot"></div>
+  </section>
+
+  <!-- 节拍指示（市井岛机关用；也在打歌时给出拍点参考） -->
+  <div id="isl-beat" class="isl-beat" aria-hidden="true" hidden>
+    <div class="isl-beat__ring"><i id="isl-beat-dot" class="isl-beat__dot"></i></div>
+    <div id="isl-beat-label" class="isl-beat__label">节拍</div>
+  </div>
+
+  <!-- 交互提示：按 E 做什么 -->
+  <div id="isl-prompt" class="isl-prompt" role="status" aria-live="polite" hidden>
+    <span class="adv-keycap adv-keycap--e">E</span>
+    <span id="isl-prompt-text" class="isl-prompt__text"></span>
+  </div>
+
+  <!-- 轻提示 -->
+  <div id="isl-toast" class="isl-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ============ 懒加载遮罩：进度条 + 失败重试 ============ -->
+  <div id="isl-loading" class="isl-loading">
+    <div class="isl-loading__card adv-card">
+      <div class="isl-loading__eyebrow">GLB ・ 按岛懒加载</div>
+      <h2 id="isl-loading-title" class="isl-loading__title">载入 学者岛</h2>
+      <div class="isl-loading__bar"><i id="isl-loading-fill" class="isl-loading__fill"></i></div>
+      <div id="isl-loading-meta" class="isl-loading__meta">准备中…</div>
+      <p id="isl-loading-err" class="isl-loading__err" hidden></p>
+      <button id="isl-retry" class="adv-btn adv-btn--primary" type="button" hidden>重试载入</button>
+    </div>
+  </div>
+
+  <!-- 传送黑场 -->
+  <div id="isl-fade" class="isl-fade" aria-hidden="true"></div>
+</div>
+
+<noscript>
+  <p style="color:#fff;padding:2rem">本页需要 JavaScript 与 WebGL。</p>
+</noscript>
+<script type="module" src="adventure/islands.js"></script>
+</body>
+</html>

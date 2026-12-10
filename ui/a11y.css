@@ -1,0 +1,425 @@
+/* ============================================================================
+   ui/a11y.css —— 无障碍（a11y）增强层
+   ============================================================================
+   位置：index.html 里最后一个状态层（tokens → base → components → hud → screens
+         → adventure → motion → **a11y**）。因此它能在"同特异性"下压过前面所有层，
+         既不需要 !important，也不需要改别人的文件。
+
+   本层只做 CSS 能独立解决的部分。凡是需要 DOM/JS 的（缺 aria-label、缺 role、
+   焦点陷阱、焦点归还、aria-controls 配对……）一律不进本文件，而是写进
+   `docs/UI_无障碍审计.md` 的「需 owner 修」清单——CSS 改不了 role/aria，硬改只会造成
+   "看起来修了"的假象。
+
+   纪律（与 docs/UI_REDESIGN_SPEC.md §2.1 一致）：
+     · 不写字面色值：颜色只用 ui/tokens.css 的 var(--*)，强制色模式用 CSS 系统色关键字
+       （ButtonBorder / ButtonText / CanvasText / Highlight / GrayText 等，浏览器保证
+       在 forced-colors 下可用，不是"硬编码颜色"）。
+     · 不使用 !important。
+     · 只"追加状态规则"，不改结构、不改布局尺寸（唯一例外在 §6 的 ≤480px 重排块，
+       且都在窄视口媒体查询里，不影响 ≥1440 基线）。
+
+   实测证据：`node qa/a11y_probe.mjs`（8 项，JSON 输出 + a11y.css 开关对照）。
+   审计结论：`docs/UI_无障碍审计.md`。
+   ========================================================================== */
+
+/* ============================================================================
+   1. 仅供读屏的文本工具类
+   ----------------------------------------------------------------------------
+   用途：给"纯图标按钮"或"视觉上已有、但结构上没有文字"的控件补一个真实可读名称，
+   避免 owner 为了加名字而把可见文案复制一遍。
+   典型：<button class="c-btn c-btn--icon"><span class="sr-only">收起调音台</span>▸</button>
+
+   为什么不是 display:none / visibility:hidden：那两样会把文字从可访问性树里删掉，
+   读屏也就读不到了。这里用 1px 裁剪，看得见的是"没有"，读得到的是文字。
+   ========================================================================== */
+.sr-only,
+.u-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 跳转链接 / 只在获得焦点时才露出来的元素（键盘用户 Tab 到时必须看得见） */
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sr-only-focusable:focus,
+.sr-only-focusable:focus-within {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+}
+
+/* ============================================================================
+   2. 焦点可见性（WCAG 2.4.7 / 2.4.11）
+   ----------------------------------------------------------------------------
+   base.css 已经给了全局 :focus-visible（2px 琥珀 + --sh-focus 双环），
+   这里补三件它没管的事：
+     a) 统一的 outline-offset（视觉上不与切角/发光边框粘连）；
+     b) scroll-margin：焦点进入滚动容器时不要贴边被裁（切角面板尤其明显）；
+     c) 焦点环被相邻元素盖住的情况（同层叠上下文里给一个最小 z-index）。
+   ========================================================================== */
+:focus-visible {
+  outline-offset: 2px;
+  scroll-margin-block: var(--s-6);
+  scroll-margin-inline: var(--s-3);
+}
+
+/* 说明：这里刻意不加 z-index/position —— 会把 .tab / .s-track 这类自带
+   position:relative 的项抬成新的层叠上下文，反而可能盖住判定字与浮层。
+   焦点环被裁的根因是祖先 overflow:hidden，属于布局 owner 的活，记在审计文档里。 */
+
+/* 输入类：Outline 在原生控件上容易被 UA 样式吃掉，这里补偿（不改变配色） */
+input[type="range"]:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+}
+
+/* ============================================================================
+   3. 强制颜色模式（forced-colors: active / Windows 高对比度）
+   ----------------------------------------------------------------------------
+   为什么必须单独写：forced-colors 下浏览器会
+     · 把 background-color 强制成 Canvas、background-image（渐变/纹理）强制成 none；
+     · **不绘制 box-shadow 与 backdrop-filter**。
+   本项目整套视觉是"玻璃拟态"——面板边界靠 --t-glass-*（半透明白）+ --sh-*（阴影）
+   表达，一旦进了强制色模式就整块消失（实测：21 个容器只剩背景，见探针 s6）。
+   所以这里把"边界"换成 forced-colors 下依然会被绘制的 outline / border，
+   并用系统色 Highlight 表达"选中/填充了多少"这类信息。
+
+   用 outline + 负 offset 而不是加 border：outline 不参与布局，
+   不会在强制色模式下把 44px 热区或文字行高挤变形。
+   ========================================================================== */
+@media (forced-colors: active) {
+  /* 3.1 结构边界：玻璃面板 / 胶囊 / 卡片 / 输入控件 —— 一律给一条真实轮廓线。
+         选择器里同时覆盖主音游 HUD、全屏页、模态、调音台与探索模式。 */
+  #panel,
+  .tab-body,
+  .c-panel,
+  .overlay-card,
+  .s-select__bar,
+  .s-detail,
+  .s-tracks,
+  .s-track,
+  .s-tool,
+  .s-seg,
+  .s-seg__item,
+  .app-topbar,
+  .app-footer,
+  .hud-chip,
+  #bubble,
+  #mods .mod,
+  .c-chip,
+  .c-keycap,
+  .c-input,
+  .c-select,
+  .c-meter__track,
+  .c-toast,
+  .s-toast,
+  .adv-hud,
+  .adv-dlg,
+  .adv-pickup,
+  .adv-choice,
+  .inv-cell,
+  .rh-area,
+  .adv-guide__card {
+    outline: 1px solid ButtonBorder;
+    outline-offset: -1px;
+  }
+
+  /* 3.2 电平/进度条："填充了多少"是信息，不是装饰。
+         渐变背景在强制色下会被清掉 → 用系统色 Highlight 保住这个信息，
+         再补一条边框让"总量"可见（否则只剩一根不知道为什么长短的色块）。 */
+  .c-meter__fill,
+  #hp-fill,
+  .s-boot__thread-fill,
+  .vu-needle,
+  #boot-gate .boot-gate__line > i {
+    background-color: Highlight;
+    outline: 1px solid ButtonBorder;
+    outline-offset: -1px;
+  }
+
+  .c-meter__ticks,
+  #hp-rail {
+    outline: 1px solid ButtonBorder;
+    outline-offset: -1px;
+  }
+
+  /* 3.3 选中 / 按下 / C 位按钮：不能只靠背景色区分（WCAG 1.4.1 不要只靠颜色）。
+         实测：.s-seg__item[aria-pressed="true"] 在强制色下只剩背景色 → 完全看不出选的是哪个。 */
+  .tab[aria-selected="true"],
+  .s-track[aria-selected="true"],
+  .s-track.is-sel,
+  .s-seg__item[aria-pressed="true"],
+  .s-seg__item.is-on,
+  .s-menu__item--primary,
+  .c-btn--primary,
+  .s-btn--primary,
+  .s-tool.is-on,
+  .c-btn.is-on {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  /* 3.4 焦点环在强制色里改用系统色（amber 会被强制成 CanvasText，与背景同色就看不见了） */
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  /* 3.5 冒险模式里用"outline:none + box-shadow:--sh-focus"表达焦点的控件：
+         box-shadow 在强制色下不绘制 → 焦点环会彻底消失。这里补回 outline。
+         （正常模式下保持 adventure-ui.css 的观感，只有本媒体查询内换实现。） */
+  .adv-btn:focus-visible,
+  .adv-choice:focus-visible,
+  .adv-input:focus-visible,
+  .adv-send:focus-visible,
+  .inv-cell:focus-visible,
+  .adv-dlg__choices button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  /* 3.6 危险动作（清空数据 / 退出）与禁用态：给非颜色的第二重信号 */
+  .c-btn--danger,
+  .s-btn--danger {
+    outline: 1px dashed Mark;
+    outline-offset: -3px;
+  }
+
+  .c-btn:disabled,
+  .s-btn:disabled,
+  button:disabled,
+  [aria-disabled="true"] {
+    outline-style: dotted;
+    color: GrayText;
+  }
+}
+
+/* ============================================================================
+   4. 更高对比度偏好（prefers-contrast: more）
+   ----------------------------------------------------------------------------
+   用户显式要求"对比度再高一点"时，把"次要文字"抬到主文字色、把结构线抬到可见色。
+   只在用户打开该偏好时生效，正常观感不变。
+   ========================================================================== */
+@media (prefers-contrast: more) {
+  /* 4.1 承载信息的次要文字抬到 --c-text（--c-text-dim 是 8.6:1，但在玻璃叠加面上会被吃掉） */
+  .c-hint,
+  .c-kv span,
+  .c-label,
+  .s-track__meta,
+  .s-track__chip,
+  .s-field__label,
+  .s-field__val,
+  .s-res__letter-sub,
+  .s-title__tip,
+  .s-title__ver,
+  .footer__hint,
+  #account-chip,
+  .s-quote__text,
+  .adv-pickup__hint {
+    color: var(--c-text);
+  }
+
+  /* 4.2 结构线从"半透明高光"换成实体色（半透明线在叠了玻璃的底上看不出） */
+  #panel,
+  .c-panel,
+  .overlay-card,
+  .hud-chip,
+  .tab,
+  .c-meter__track,
+  .tab-body,
+  .s-track,
+  .s-tool,
+  .c-input,
+  .c-select,
+  .s-select__bar,
+  .adv-dlg,
+  .adv-hud {
+    border-color: var(--c-text-dim);
+  }
+
+  /* 4.3 焦点环加粗（默认 2px 在切角形状上容易被读成"发光边"） */
+  :focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* ============================================================================
+   5. 减少动效（prefers-reduced-motion: reduce）
+   ----------------------------------------------------------------------------
+   ★ 本项**不需要** a11y.css 出手：站内 8 处循环动画已由各 owner 自己的
+     @media (prefers-reduced-motion: reduce) 块停掉，实测 reduce 下
+     iteration-count 全部 ≤1（探针 s7，含 a11y.css 开关对照 Δ=0 的归因证据）：
+       ui/base.css:449     #boot-gate .boot-gate__line > i
+       ui/hud.css:1284     #hp-rail::after / #tut-hand::before
+       ui/screens.css:1332 .s-boot__spin / .s-detail__disc
+       components/hud/gallery/adventure 各自的 reduce 块
+     为避免"两处都写、以后只改一处"的漂移，这里不重复写同一批动画。
+
+   这里只补 owner 没覆盖的两条"滚动相关"降级（平滑滚动对前庭敏感用户是位移刺激）：
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  #panel,
+  .tab-body,
+  .s-tracks,
+  .s-select__body,
+  .c-hint,
+  .overlay-card {
+    scroll-behavior: auto;
+  }
+}
+
+/* ============================================================================
+   6. 重排（WCAG 1.4.10 Reflow）：320px 宽下不丢内容、不需要横向滚动
+   ----------------------------------------------------------------------------
+   实测（探针 s5，1440 基线不受影响）：320px 宽时
+     · `.app-topbar` 滚动宽度 396px（品牌标 + 3 个 44px 图标按钮 + 账号 chip 装不下）
+     · `.app-footer` 滚动宽度 693px，且原本 `overflow:hidden; white-space:nowrap`
+       → 右侧的"空格 / Esc / Tab / \\ / 帧率 / 版本戳"被**永久切掉**（不是省略，是读不到）
+   根因不在这些组件，而在骨架：`#app` 的行高是固定的
+     `grid-template-rows: var(--h-topbar) minmax(0,1fr) var(--h-footer)`
+     （ui/base.css:303），所以内容一旦换行就会溢出到舞台上，只能靠"裁掉/隐藏"收场。
+
+   本层在 ≤480px 这一个档位把行高改成 auto，让顶栏与底栏**换行**而不是溢出：
+     · ui/base.css 用的是 `:where(#app)`（特异性 0），所以这里写 `#app` 就能覆盖，
+       既不用改别人的文件，也不会和将来 base.css 的改动打架；
+     · 只在 ≤480px 生效，≥760 的既有验收档位（ui-core task-8 / ui-screens task-9）零影响。
+
+   ⚠ 已知残留（记在审计文档「需 owner 修」里，不是悄悄绕过）：
+     ui/hud.css:1120 的抽屉态 `#panel { bottom: var(--h-footer) }` 仍是固定 34px，
+     底栏换行变高后抽屉底边会与底栏重叠；抽屉此时整块在视口外，观感影响小，
+     但要彻底对齐需 owner 改成 `bottom: auto` 或跟 `--h-footer` 走动态值。
+   ========================================================================== */
+@media (max-width: 480px) {
+  /* 6.1 骨架：顶栏/底栏改 auto 行高，允许换行 */
+  #app {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .app-topbar {
+    flex-wrap: wrap;
+    row-gap: var(--s-1);
+    min-height: var(--h-topbar);
+    padding-block: var(--s-1);
+    overflow: visible;
+  }
+
+  .app-footer {
+    flex-wrap: wrap;
+    row-gap: var(--s-1);
+    min-height: var(--h-footer);
+    padding-block: var(--s-1);
+    white-space: normal;      /* 原本 nowrap：换行后每个提示内部才能折行 */
+    overflow: visible;        /* 原本 hidden：正是它把右半截提示永久藏掉 */
+  }
+
+  .footer__hint {
+    flex: 0 1 auto;           /* 原本 0 0 auto（不许缩）→ 允许在换行后自适应 */
+  }
+
+  /* 6.2 品牌字距收一档（0.22em → 0.08em），给 44px 热区腾出空间 */
+  .brand__mark {
+    letter-spacing: var(--ls-label);
+  }
+
+  /* 6.3 顶栏与底栏的内边距收一档 */
+  .app-topbar,
+  .app-footer {
+    padding-inline: var(--s-3);
+    gap: var(--s-2);
+  }
+
+  /* 6.4 长串不换行文本（本地 endpoint、路径、版本号）允许断词，避免顶破容器 */
+  .c-hint,
+  .c-kv,
+  .c-msg,
+  .s-title__ver,
+  .footer__build,
+  .s-detail__meta {
+    overflow-wrap: anywhere;
+  }
+
+  /* 6.5 选曲页：曲目行改成两行（序号 + 曲名 / 难度 chip + 最佳成绩）。
+         实测 320px：`.s-tracks` 是 `overflow-x: hidden`（ui/screens.css:432，为 V3 门禁），
+         而 `.s-track` 是 `auto | 1fr | auto` 三列（:444），行宽 > 列表宽 →
+         序号、曲名被**直接切掉**（不是省略号，是读不到）。
+         这里只在 ≤480px 把第三列挤到第二行，正常视口的三列观感完全不变。 */
+  .s-track {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-2);
+    padding: var(--s-2) var(--s-3);
+  }
+
+  .s-track__right {
+    grid-column: 2 / -1;
+    flex-wrap: wrap;
+    row-gap: var(--s-1);
+  }
+
+  /* 6.6 结算页：评级列与数据区纵向堆叠（规范 §5.6 的窄屏要求）。
+         实测 320px：`.s-res` 的 `minmax(132px,168px) | 1fr` 两列（:901）
+         会把模态顶出 20px，右侧"查看调音台 / 退出到选曲"两个按钮被 #stage 裁掉。 */
+  .s-res {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+
+  .s-res__actions {
+    flex-wrap: wrap;
+    row-gap: var(--s-2);
+  }
+}
+/* ============================================================================
+   7. 长串文本的通用防溢出（任意视口，WCAG 1.4.10 / 1.4.4 前置条件）
+   ----------------------------------------------------------------------------
+   #llm-endpoint 里用户可以粘一个很长的 URL；默认 min-width:auto 的 flex/grid 子项
+   会把它顶宽。这里用 `break-word` 而不是 `anywhere`：
+     · break-word  只在"这一行确实放不下"时断词，**不改变 min-content 尺寸**，
+       所以不会动到既有布局（V6 零重叠 / V4 热区不受影响）；
+     · anywhere    会把 min-content 算成 1 个字符，可能悄悄改掉 flex 子项宽度。
+   正常中文/短文案观感完全不变。
+   ========================================================================== */
+.c-input,
+.c-select,
+.c-hint,
+.c-kv,
+.c-msg,
+.s-track__meta,
+.s-field__label,
+.s-field__val,
+.adv-dlg__text,
+.adv-input {
+  overflow-wrap: break-word;
+}
+
+/* 圆角/切角容器里的焦点环：outline 是方的，切角是斜的 → 用 2px offset 让环落在切角外侧，
+   不与斜边交叉（视觉上更像"选中"而不是"溢出"）。 */
+.c-panel:focus-visible,
+.overlay-card:focus-visible,
+#ui-modal:focus-visible {
+  outline-offset: 3px;
+}

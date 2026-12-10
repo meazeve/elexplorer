@@ -1,0 +1,53 @@
+{
+ "_meta": {
+  "title": "表情重出（构图不贴边）",
+  "why": "首版 5 张的 alpha bbox 底边 y1=1023 顶到画面下边缘，抠图时与边框连通的近白边缘被泛洪吃掉，表现为丢内容 206~15684px。改构图约束重出，不换 seed 路线。"
+ },
+ "jobs": [
+  {
+   "name": "ui_face_aliu_calm_v1",
+   "out": "assets/ui/raw/v2/ui_face_aliu_calm_v1.png",
+   "size": "1024x1024",
+   "seed": 9800,
+   "note": "阿琉 · 平静（重出：主体贴边导致底部丢内容）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图。**关键构图约束：人物主体必须完整位于画面内部，四周都有纯白留白——头顶上方留 10% 空白、肩部与头发左右各留 8% 空白、人物底部（胸口裁切处）必须留出至少 18% 的纯白空白，绝对不能触及画面下边缘、不能画出画面**。人物主体占画面高度约 65%。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是阿琉：short messy orange hair with an undercut and a yellow streak, amber eyes, a tilted orange cap, an oversized orange-and-white hoodie with graffiti。表情：a calm neutral expression, relaxed lips slightly closed, steady eyes looking at the camera, no smile。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体,贴边,超出画面,裁切,被切断的肩膀"
+  },
+  {
+   "name": "ui_face_aliu_happy_v1",
+   "out": "assets/ui/raw/v2/ui_face_aliu_happy_v1.png",
+   "size": "1024x1024",
+   "seed": 9801,
+   "note": "阿琉 · 开心（重出：主体贴边导致底部丢内容）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图。**关键构图约束：人物主体必须完整位于画面内部，四周都有纯白留白——头顶上方留 10% 空白、肩部与头发左右各留 8% 空白、人物底部（胸口裁切处）必须留出至少 18% 的纯白空白，绝对不能触及画面下边缘、不能画出画面**。人物主体占画面高度约 65%。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是阿琉：short messy orange hair with an undercut and a yellow streak, amber eyes, a tilted orange cap, an oversized orange-and-white hoodie with graffiti。表情：a bright cheerful smile with the mouth clearly open, eyes curved slightly upward, lively and warm。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体,贴边,超出画面,裁切,被切断的肩膀"
+  },
+  {
+   "name": "ui_face_aliu_sad_v1",
+   "out": "assets/ui/raw/v2/ui_face_aliu_sad_v1.png",
+   "size": "1024x1024",
+   "seed": 9802,
+   "note": "阿琉 · 难过（重出：主体贴边导致底部丢内容）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图。**关键构图约束：人物主体必须完整位于画面内部，四周都有纯白留白——头顶上方留 10% 空白、肩部与头发左右各留 8% 空白、人物底部（胸口裁切处）必须留出至少 18% 的纯白空白，绝对不能触及画面下边缘、不能画出画面**。人物主体占画面高度约 65%。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是阿琉：short messy orange hair with an undercut and a yellow streak, amber eyes, a tilted orange cap, an oversized orange-and-white hoodie with graffiti。表情：a sad downcast expression, mouth corners turned down in a slight frown, eyebrows raised slightly inward, eyes lowered。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体,贴边,超出画面,裁切,被切断的肩膀"
+  },
+  {
+   "name": "ui_face_lingyue_calm_v1",
+   "out": "assets/ui/raw/v2/ui_face_lingyue_calm_v1.png",
+   "size": "1024x1024",
+   "seed": 9803,
+   "note": "聆月 · 平静（重出：主体贴边导致底部丢内容）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图。**关键构图约束：人物主体必须完整位于画面内部，四周都有纯白留白——头顶上方留 10% 空白、肩部与头发左右各留 8% 空白、人物底部（胸口裁切处）必须留出至少 18% 的纯白空白，绝对不能触及画面下边缘、不能画出画面**。人物主体占画面高度约 65%。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是聆月：very long silver-white hair with a single side braid, pale moon-blue eyes, layered cream and mist-blue gown with a gauze shawl, wind-chime bracelet。表情：a calm neutral expression, relaxed lips slightly closed, steady eyes looking at the camera, no smile。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体,贴边,超出画面,裁切,被切断的肩膀"
+  },
+  {
+   "name": "ui_face_lingyue_sad_v1",
+   "out": "assets/ui/raw/v2/ui_face_lingyue_sad_v1.png",
+   "size": "1024x1024",
+   "seed": 9804,
+   "note": "聆月 · 难过（重出：主体贴边导致底部丢内容）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图。**关键构图约束：人物主体必须完整位于画面内部，四周都有纯白留白——头顶上方留 10% 空白、肩部与头发左右各留 8% 空白、人物底部（胸口裁切处）必须留出至少 18% 的纯白空白，绝对不能触及画面下边缘、不能画出画面**。人物主体占画面高度约 65%。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是聆月：very long silver-white hair with a single side braid, pale moon-blue eyes, layered cream and mist-blue gown with a gauze shawl, wind-chime bracelet。表情：a sad downcast expression, mouth corners turned down in a slight frown, eyebrows raised slightly inward, eyes lowered。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体,贴边,超出画面,裁切,被切断的肩膀"
+  }
+ ]
+}

@@ -1,0 +1,562 @@
+[
+ {
+  "id": "s1_island_tall",
+  "final": "assets/concept/scene_components/s1_island_tall.png",
+  "source_candidate": "_cand/s1_island_tall__batch1_s1501.png",
+  "seed": 1501,
+  "size": "1024x1536",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "26947cb5-0308-4b4b-a60f-2aa7c10e3b22",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/e46f69c2-21b7-4ccd-9a2e-f87a5a960223.png",
+  "elapsed_s": 176.8,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.144,
+   "center_off": 0.002,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 149.8,
+   "reasons": [],
+   "size": [
+    1024,
+    1536
+   ]
+  }
+ },
+ {
+  "id": "s2_island_mid",
+  "final": "assets/concept/scene_components/s2_island_mid.png",
+  "source_candidate": "_cand/s2_island_mid__batch1_s1101.png",
+  "seed": 1101,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "2a87ed29-cedc-46b8-8e61-0a88ec8ac806",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/530f86cd-ef89-46ff-9c2b-796874b325d7.png",
+  "elapsed_s": 288.0,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.12,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 147.2,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "s3_island_flat",
+  "final": "assets/concept/scene_components/s3_island_flat.png",
+  "source_candidate": "_cand/s3_island_flat__fix1_s5724.png",
+  "seed": 5724,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "dd83c462-d296-4d67-b9ec-8ea28e38c47c",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/dd93429d-7d6e-4164-8f5b-8f57e573a588.png",
+  "elapsed_s": 6.6,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.12,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 169.2,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "s4_staff_path",
+  "final": "assets/concept/scene_components/s4_staff_path.png",
+  "source_candidate": "_cand/s4_staff_path__batch1_s1804.png",
+  "seed": 1804,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "2e634490-4d17-45d9-b0bf-2dc7a07fa2f7",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/32cc14fc-fe9d-4d1a-a34f-3f044b260020.png",
+  "elapsed_s": 50.0,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.122,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 155.1,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "a1_bookshelf_corridor",
+  "final": "assets/concept/scene_components/a1_bookshelf_corridor.png",
+  "source_candidate": "_cand/a1_bookshelf_corridor__batch2_s3642.png",
+  "seed": 3642,
+  "size": "1024x1536",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "8bf51f25-bcb1-4c7e-a595-b11aa6cf9f80",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/9b7762d9-0b03-4754-a9ab-b71dc84b9137.png",
+  "elapsed_s": 7.1,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.167,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 4,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 121.4,
+   "reasons": [],
+   "size": [
+    1024,
+    1536
+   ]
+  }
+ },
+ {
+  "id": "a2_giant_metronome",
+  "final": "assets/concept/scene_components/a2_giant_metronome.png",
+  "source_candidate": "_cand/a2_giant_metronome__batch2_s3617.png",
+  "seed": 3617,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "4148d512-ef36-4537-a6f9-921b63cba69a",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/d2cd16e7-e714-4471-b65b-16fc52850b09.png",
+  "elapsed_s": 7.8,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.12,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 137.8,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "a3_score_sheet",
+  "final": "assets/concept/scene_components/a3_score_sheet.png",
+  "source_candidate": "_cand/a3_score_sheet__batch2_s3749.png",
+  "seed": 3749,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "afe21eed-1394-459c-b3a8-2af59902de7f",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/687ca1f3-24a1-4bc7-b0a8-240ef255bd8c.png",
+  "elapsed_s": 8.2,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.119,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 0.999,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.001,
+   "mean_lum": 114.6,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "a4_reading_desk",
+  "final": "assets/concept/scene_components/a4_reading_desk.png",
+  "source_candidate": "_cand/a4_reading_desk__batch2_s4473.png",
+  "seed": 4473,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "57fdf475-346a-4332-9615-724c6d080d94",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/fad0f3c8-d323-4566-80b9-bb3d32e3eeed.png",
+  "elapsed_s": 6.7,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.202,
+   "center_off": 0.0,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 112.6,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "b1_wooden_stage",
+  "final": "assets/concept/scene_components/b1_wooden_stage.png",
+  "source_candidate": "_cand/b1_wooden_stage__batch2_s3107.png",
+  "seed": 3107,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "8a30e01b-e820-49e0-93d2-60a18d6b8277",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/794d9b55-a32c-498b-9a8d-7e936da4e996.png",
+  "elapsed_s": 7.3,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.12,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 144.4,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "b2_drum_kit",
+  "final": "assets/concept/scene_components/b2_drum_kit.png",
+  "source_candidate": "_cand/b2_drum_kit__batch2_s3321.png",
+  "seed": 3321,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "ac0b589d-da3c-485e-bc85-316c960a0aac",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/f71d05ab-715c-46e1-8383-1fcc40de8daa.png",
+  "elapsed_s": 7.7,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.119,
+   "center_off": 0.0,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 1,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 175.7,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "b3_graffiti_wall",
+  "final": "assets/concept/scene_components/b3_graffiti_wall.png",
+  "source_candidate": "_cand/b3_graffiti_wall__batch2_s4045.png",
+  "seed": 4045,
+  "size": "1024x1536",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "ce294fdb-3110-49c1-84b5-07a8bd8f8d8d",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/87fa5d8b-a031-4d52-bd77-81f41badceb5.png",
+  "elapsed_s": 15.3,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.119,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 0.996,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.004,
+   "mean_lum": 152.3,
+   "reasons": [],
+   "size": [
+    1024,
+    1536
+   ]
+  }
+ },
+ {
+  "id": "b4_dj_console",
+  "final": "assets/concept/scene_components/b4_dj_console.png",
+  "source_candidate": "_cand/b4_dj_console__batch2_s4152.png",
+  "seed": 4152,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "f534e126-9de6-427a-bc60-aec125044f5c",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/1dccc096-b436-4e4b-9512-a269d7c2bc68.png",
+  "elapsed_s": 7.6,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.12,
+   "center_off": 0.0,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 148.7,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "c1_bar_counter",
+  "final": "assets/concept/scene_components/c1_bar_counter.png",
+  "source_candidate": "_cand/c1_bar_counter__batch2_s3831.png",
+  "seed": 3831,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "729fafbf-5afb-4df2-80af-a21c48e18584",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/ea05d5e4-69ad-4bbd-bceb-a35c2179a5ef.png",
+  "elapsed_s": 8.3,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.144,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 2,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 172.3,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "c2_record_player",
+  "final": "assets/concept/scene_components/c2_record_player.png",
+  "source_candidate": "_cand/c2_record_player__batch2_s4580.png",
+  "seed": 4580,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "ef56618c-9665-4ac4-ae4c-1cb3764a1c74",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/2dad3ca7-1ffe-4c60-8932-5a6cdf5ab53f.png",
+  "elapsed_s": 9.7,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.12,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 164.9,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "c3_vinyl_wall",
+  "final": "assets/concept/scene_components/c3_vinyl_wall.png",
+  "source_candidate": "_cand/c3_vinyl_wall__fix2_s6864.png",
+  "seed": 6864,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "f3bb6388-05be-4544-8d0b-08e5ed3c20fc",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/a56dba13-74f9-4379-b24a-c2a8019f5bb0.png",
+  "elapsed_s": 7.5,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.12,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 0.998,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.002,
+   "mean_lum": 112.8,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "c4_tavern_chair",
+  "final": "assets/concept/scene_components/c4_tavern_chair.png",
+  "source_candidate": "_cand/c4_tavern_chair__batch2_s4794.png",
+  "seed": 4794,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "4b453f43-928d-4918-9f82-01e867f09f22",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/801e2802-39b4-4b32-88a2-7a71631c5a53.png",
+  "elapsed_s": 6.5,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.12,
+   "center_off": 0.0,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 183.7,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "d1_marble_ring_stage",
+  "final": "assets/concept/scene_components/d1_marble_ring_stage.png",
+  "source_candidate": "_cand/d1_marble_ring_stage__batch1_s1905.png",
+  "seed": 1905,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "a32c901a-1b6a-48dc-b1b6-3860ced5adbb",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/fffc45fe-f725-4c25-b404-2e9fed180f7e.png",
+  "elapsed_s": 44.8,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.12,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 135.3,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "d2_harp_arch",
+  "final": "assets/concept/scene_components/d2_harp_arch.png",
+  "source_candidate": "_cand/d2_harp_arch__batch1_s2006.png",
+  "seed": 2006,
+  "size": "1024x1536",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "342d0bab-5eab-4ba4-a74a-02bdc1f3b1c9",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/18b7e1fe-0ad6-4b48-91c5-baf42f2abae4.png",
+  "elapsed_s": 6.6,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.155,
+   "center_off": 0.0,
+   "blocks_gt1pct": 1,
+   "largest_frac": 0.999,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.001,
+   "mean_lum": 151.3,
+   "reasons": [],
+   "size": [
+    1024,
+    1536
+   ]
+  }
+ },
+ {
+  "id": "d3_metronome_tower",
+  "final": "assets/concept/scene_components/d3_metronome_tower.png",
+  "source_candidate": "_cand/d3_metronome_tower__fix2_s6262.png",
+  "seed": 6262,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "4962b161-0f74-4115-b0f1-8eac1f03cef2",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/8464478c-0e0c-4f19-9ab9-912e41a7644b.png",
+  "elapsed_s": 7.0,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.119,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 2,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 143.4,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ },
+ {
+  "id": "d4_grand_piano",
+  "final": "assets/concept/scene_components/d4_grand_piano.png",
+  "source_candidate": "_cand/d4_grand_piano__batch1_s2208.png",
+  "seed": 2208,
+  "size": "1024x1024",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task_id": "d06ea721-8a47-42eb-88bc-89ff2a4a8603",
+  "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/bc0e027c-adba-4038-9173-17431be8d07b.png",
+  "elapsed_s": 110.0,
+  "postprocess": "margin normalisation (12% padding on flat bg), original kept as _cand/<id>__prepad.png",
+  "qa": {
+   "verdict": "PASS",
+   "margin": 0.12,
+   "center_off": 0.001,
+   "blocks_gt1pct": 1,
+   "largest_frac": 1.0,
+   "col_lines": 0,
+   "row_lines": 0,
+   "small_blob_frac": 0.0,
+   "mean_lum": 116.6,
+   "reasons": [],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ }
+]

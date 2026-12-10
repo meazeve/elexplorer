@@ -1,0 +1,38 @@
+[
+ {
+  "name": "npc5",
+  "model": "models/generated/npc5_rigpose.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 6,
+    "dist": 2.0,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 14,
+    "dist": 2.0,
+    "bg": "dark"
+   },
+   {
+    "tag": "back",
+    "az": 0,
+    "el": 6,
+    "dist": 2.0,
+    "bg": "dark"
+   },
+   {
+    "tag": "front_m",
+    "az": 180,
+    "el": 6,
+    "dist": 2.0,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ }
+]

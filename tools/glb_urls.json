@@ -1,0 +1,18 @@
+{
+  "models\\opening\\luxi.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5LGEQKTKX72AABAAAAAAA8.glb",
+  "models\\opening\\singer.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5LGLQKTKX72AABAAAAAAA8.glb",
+  "models\\opening\\aliu.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5MDIQKTKX72AABAAAAADQ8.glb",
+  "models\\opening\\lingyue.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5MDNYKTKX72AABAAAAADQ8.glb",
+  "models\\rigged\\aliu_rigged.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5MMKIKTKX72AABAAAAAEI8.glb",
+  "models\\opening\\lingyue_apose.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5MUHIKTLGAMAABAAAAAAQ8.glb",
+  "models\\rigged\\lingyue_rigged.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5MWZQKTLGAMAABAAAAADQ8.glb",
+  "models\\opening\\singer_apose.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5M64YKTKX72AABAAAAACA8.glb",
+  "models\\rigged\\luxi_rigged.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5QR4QKTK2RYAABAAAAACI8.glb",
+  "models\\rigged\\luxi_idle_animation.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RSKYKTK2RYAABAAAAADA8.glb",
+  "models\\rigged\\aliu_idle_animation.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RSPAKTK2RYAABAAAAAEA8.glb",
+  "models\\rigged\\lingyue_idle_animation.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RSRIKTLGAMAABAAAAACA8.glb",
+  "models\\generated\\npc4_v2.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5R53AKTK2RYAABAAAAABA8.glb",
+  "models\\generated\\graft_lingyue_outfit.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5SCKYKTLGAMAABAAAAABY8.glb",
+  "models\\generated\\npc5_rigpose.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/17/NL5SUZYKTK2RYAABAAAAADA8.glb",
+  "models\\generated\\npc5_rigged_clean.glb": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/17/NL5SY2AKTK2RYAABAAAAADY8.glb"
+}

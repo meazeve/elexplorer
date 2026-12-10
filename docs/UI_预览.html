@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<title>UI 重做 · 总览 | Elexplorer</title>
+<style>
+  :root{
+    --ink:#070911; --ink2:#0b0e19; --card:#10131f; --line:#232941;
+    --text:#f2f5ff; --dim:#a8b0cc; --mute:#6a7391;
+    --amber:#ffc46b; --mint:#58e6d9; --bad:#ff5c7c; --ok:#4fe08c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(255,196,107,.08), transparent 60%),
+      radial-gradient(900px 500px at 95% 110%, rgba(88,230,217,.07), transparent 60%),
+      var(--ink);
+    color:var(--text);font-family:"Bahnschrift","Segoe UI","Microsoft YaHei UI",sans-serif;}
+  header{padding:34px 40px 20px;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:26px;letter-spacing:.16em;font-weight:600}
+  h1 span{color:var(--amber)}
+  .sub{margin-top:12px;color:var(--dim);font-size:13px;line-height:1.85}
+  .sub code{color:var(--mint);font-size:12px}
+  .badge{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--mute)}
+  .badge.fail{border-color:rgba(255,92,124,.5);color:var(--bad)}
+  .badge.pass{border-color:rgba(79,224,140,.5);color:var(--ok)}
+  .changes{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 22px}
+  .changes div{font-size:12.5px;color:var(--dim);line-height:1.7;padding-left:14px;position:relative}
+  .changes div::before{content:"▸";position:absolute;left:0;color:var(--amber)}
+  .kv{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .kv span{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:rgba(255,255,255,.02)}
+  .kv em{font-style:normal;color:var(--amber);font-weight:700}
+  main{padding:26px 40px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:22px}
+  .card{margin:0;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;grid-column:span 1;
+    clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);}
+  .card.wide{grid-column:1/-1}
+  figcaption{padding:12px 14px 10px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .cap-top{display:flex;align-items:baseline;gap:10px}
+  .cap-top b{font-size:15px}
+  .en{font-size:10.5px;letter-spacing:.16em;color:var(--mute)}
+  .size{margin-left:auto;font-size:10.5px;color:var(--mute)}
+  .cap-desc{margin-top:6px;font-size:11.5px;color:var(--dim);line-height:1.65}
+  .cap-crit{margin-top:8px;display:flex;gap:4px;flex-wrap:wrap}
+  .cap-crit i{width:19px;height:19px;display:grid;place-items:center;border-radius:4px;font-style:normal;font-size:11px;border:1px solid var(--line)}
+  .cap-crit i.ok{color:var(--ok);border-color:rgba(79,224,140,.45);background:rgba(79,224,140,.08)}
+  .cap-crit i.bad{color:var(--bad);border-color:rgba(255,92,124,.45);background:rgba(255,92,124,.08)}
+  .cap-crit i.skip{color:var(--mute)}
+  .na{font-size:11px;color:var(--mute)}
+  .cap-metric{margin-top:7px;font-size:10.5px;color:var(--mute)}
+  .card img{display:block;width:100%;height:auto;background:var(--ink2)}
+  .miss{padding:64px 20px;text-align:center;color:var(--mute);font-size:12.5px;background:var(--ink2)}
+  .miss.sm{padding:30px 10px;font-size:11px}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line)}
+  .grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line)}
+  .thumb{background:var(--ink2);padding:10px}
+  .thumb img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+  .thumb-cap{margin-top:8px;display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--dim)}
+  .thumb-cap b{color:var(--text);font-size:12px}
+  .thumb-cap code{color:var(--mint);font-size:10.5px}
+  .badge-inline{color:var(--mute);font-size:10.5px}
+  .badge-inline em{font-style:normal;color:var(--text);font-weight:600}
+  .pre{color:var(--mute);font-size:10.5px}
+  footer{padding:20px 40px 50px;color:var(--mute);font-size:11.5px;line-height:1.95;border-top:1px solid var(--line)}
+  footer b{color:var(--dim);font-weight:600}
+  footer code{color:var(--mint)}
+</style>
+</head>
+<body>
+<header>
+  <h1>UI 重做 · <span>总览</span><span class="badge pass">基线 1440x900：81 通过 / 0 失败</span><span class="badge pass">多视口 overall: pass</span></h1>
+  <div class="sub">
+    设计语言《琉璃留声 Crystalline Gramophone》 · 8 屏判据 · 视口 1440x900 · 判据数据生成于 2026-11-18T11:59:24.725Z<br>
+    每张卡片下方是机器判据（<i class="ok" style="font-style:normal">✓</i> 通过 / <i class="bad" style="font-style:normal">✗</i> 失败 / · 跳过），
+    顺序 <code>V1 V2 V3 V4 V5 V6 V7 V8 V9 V11 V12 V13</code>；判据定义见 <code>docs/UI_REDESIGN_SPEC.md §7.1</code>。
+  </div>
+  <div class="changes">
+    <div><b>背景不再"黑"</b>：10 张舞台背景机检，平均亮度 <b>57.4~58.2</b>、黑像素占比 <b>全部 0.00%</b>（调色前 stage/skyscraper/library 为 24~29%）。</div>
+    <div><b>4 套可切换皮肤</b>：琉璃琥珀 / 水墨青瓷 / 黄铜留声机 / 霓虹光谱，只换 token，零重排。</div>
+    <div><b>图鉴 30 件</b>：含 12 张真立绘（4 角色 × 3 表情），未解锁为磨砂剪影 + 条件提示。</div>
+  </div>
+  <div class="kv">
+    <span>屏幕判据：<em>8/8</em> 屏零失败</span>
+    <span>V14 令牌纪律：error <em>0</em> / warn 40 / canvas 豁免 26（门禁通过）</span>
+    <span>背景：<em>10</em> 张，meanLuma 57.4~58.2</span>
+    <span>调色前黑像素最高：<em>29.4%</em> → 现在 0.00%</span>
+    <span>皮肤：<em>4</em> 套</span>
+    <span>图鉴：<em>30</em> 件 / 立绘 <em>12</em> 张</span>
+  </div>
+</header>
+<main>
+<figure class="card">
+  <figcaption>
+    <div class="cap-top"><b>启动页</b><span class="en">BOOT</span><span class="size">528 KB</span></div>
+    <div class="cap-desc">品牌字标 + 进度丝 + 唱片沟槽</div>
+    <div class="cap-crit"><i class="ok" title="V1: pass">✓</i><i class="ok" title="V2: pass">✓</i><i class="ok" title="V3: pass">✓</i><i class="ok" title="V4: pass">✓</i><i class="ok" title="V5: pass">✓</i><i class="ok" title="V6: pass">✓</i><i class="ok" title="V7: pass">✓</i><i class="ok" title="V8: pass">✓</i><i class="ok" title="V9: pass">✓</i><i class="ok" title="V11: pass">✓</i><i class="skip" title="V12: skip">·</i><i class="skip" title="V13: skip">·</i></div>
+    <div class="cap-metric">色数 3029 · 亮度σ 20.56 · 文字样本 8（失败 0）</div>
+  </figcaption>
+  <a href="../qa/shots/ui2/v-boot.png" target="_blank"><img src="../qa/shots/ui2/v-boot.png" alt="启动页" loading="lazy"></a>
+</figure>
+<figure class="card">
+  <figcaption>
+    <div class="cap-top"><b>标题页</b><span class="en">TITLE</span><span class="size">441 KB</span></div>
+    <div class="cap-desc">竖排品牌标 + 菜单栈（唯一琥珀实心 CTA）</div>
+    <div class="cap-crit"><i class="ok" title="V1: pass">✓</i><i class="ok" title="V2: pass">✓</i><i class="ok" title="V3: pass">✓</i><i class="ok" title="V4: pass">✓</i><i class="ok" title="V5: pass">✓</i><i class="ok" title="V6: pass">✓</i><i class="ok" title="V7: pass">✓</i><i class="ok" title="V8: pass">✓</i><i class="ok" title="V9: pass">✓</i><i class="ok" title="V11: pass">✓</i><i class="skip" title="V12: skip">·</i><i class="skip" title="V13: skip">·</i></div>
+    <div class="cap-metric">色数 2215 · 亮度σ 31.07 · 文字样本 15（失败 0）</div>
+  </figcaption>
+  <a href="../qa/shots/ui2/v-title.png" target="_blank"><img src="../qa/shots/ui2/v-title.png" alt="标题页" loading="lazy"></a>
+</figure>
+<figure class="card">
+  <figcaption>
+    <div class="cap-top"><b>选曲页</b><span class="en">SONG SELECT</span><span class="size">110 KB</span></div>
+    <div class="cap-desc">曲目轨道 + 详情卡 + 导入工具条</div>
+    <div class="cap-crit"><i class="ok" title="V1: pass">✓</i><i class="ok" title="V2: pass">✓</i><i class="ok" title="V3: pass">✓</i><i class="ok" title="V4: pass">✓</i><i class="ok" title="V5: pass">✓</i><i class="ok" title="V6: pass">✓</i><i class="ok" title="V7: pass">✓</i><i class="ok" title="V8: pass">✓</i><i class="ok" title="V9: pass">✓</i><i class="ok" title="V11: pass">✓</i><i class="skip" title="V12: skip">·</i><i class="skip" title="V13: skip">·</i></div>
+    <div class="cap-metric">色数 1801 · 亮度σ 32.84 · 文字样本 48（失败 0）</div>
+  </figcaption>
+  <a href="../qa/shots/ui2/v-select.png" target="_blank"><img src="../qa/shots/ui2/v-select.png" alt="选曲页" loading="lazy"></a>
+</figure>
+<figure class="card">
+  <figcaption>
+    <div class="cap-top"><b>对局 HUD</b><span class="en">PLAY</span><span class="size">253 KB</span></div>
+    <div class="cap-desc">悬浮玻璃 HUD + 血量发丝条 + 判定浮字</div>
+    <div class="cap-crit"><i class="ok" title="V1: pass">✓</i><i class="ok" title="V2: pass">✓</i><i class="ok" title="V3: pass">✓</i><i class="ok" title="V4: pass">✓</i><i class="ok" title="V5: pass">✓</i><i class="ok" title="V6: pass">✓</i><i class="ok" title="V7: pass">✓</i><i class="ok" title="V8: pass">✓</i><i class="ok" title="V9: pass">✓</i><i class="ok" title="V11: pass">✓</i><i class="ok" title="V12: pass">✓</i><i class="skip" title="V13: skip">·</i></div>
+    <div class="cap-metric">色数 19136 · 亮度σ 32.72 · 文字样本 59（失败 0）</div>
+  </figcaption>
+  <a href="../qa/shots/ui2/v-play.png" target="_blank"><img src="../qa/shots/ui2/v-play.png" alt="对局 HUD" loading="lazy"></a>
+</figure>
+<figure class="card">
+  <figcaption>
+    <div class="cap-top"><b>暂停页</b><span class="en">PAUSE</span><span class="size">349 KB</span></div>
+    <div class="cap-desc">切角玻璃卡 + 行内设置（进场 320ms）</div>
+    <div class="cap-crit"><i class="ok" title="V1: pass">✓</i><i class="ok" title="V2: pass">✓</i><i class="ok" title="V3: pass">✓</i><i class="ok" title="V4: pass">✓</i><i class="ok" title="V5: pass">✓</i><i class="ok" title="V6: pass">✓</i><i class="ok" title="V7: pass">✓</i><i class="ok" title="V8: pass">✓</i><i class="ok" title="V9: pass">✓</i><i class="ok" title="V11: pass">✓</i><i class="skip" title="V12: skip">·</i><i class="skip" title="V13: skip">·</i></div>
+    <div class="cap-metric">色数 7631 · 亮度σ 21 · 文字样本 12（失败 0）</div>
+  </figcaption>
+  <a href="../qa/shots/ui2/v-pause.png" target="_blank"><img src="../qa/shots/ui2/v-pause.png" alt="暂停页" loading="lazy"></a>
+</figure>
+<figure class="card">
+  <figcaption>
+    <div class="cap-top"><b>结算页</b><span class="en">RESULT</span><span class="size">355 KB</span></div>
+    <div class="cap-desc">评级大字母 + 准确率环 + 判定三段 + 律析引文</div>
+    <div class="cap-crit"><i class="ok" title="V1: pass">✓</i><i class="ok" title="V2: pass">✓</i><i class="ok" title="V3: pass">✓</i><i class="ok" title="V4: pass">✓</i><i class="ok" title="V5: pass">✓</i><i class="ok" title="V6: pass">✓</i><i class="ok" title="V7: pass">✓</i><i class="ok" title="V8: pass">✓</i><i class="ok" title="V9: pass">✓</i><i class="ok" title="V11: pass">✓</i><i class="skip" title="V12: skip">·</i><i class="skip" title="V13: skip">·</i></div>
+    <div class="cap-metric">色数 6096 · 亮度σ 31.07 · 文字样本 36（失败 0）</div>
+  </figcaption>
+  <a href="../qa/shots/ui2/v-result.png" target="_blank"><img src="../qa/shots/ui2/v-result.png" alt="结算页" loading="lazy"></a>
+</figure>
+<figure class="card">
+  <figcaption>
+    <div class="cap-top"><b>调音台</b><span class="en">MIXING DESK</span><span class="size">240 KB</span></div>
+    <div class="cap-desc">VU 表 + 纸带记忆 + 时间轴 + 小票审计</div>
+    <div class="cap-crit"><i class="ok" title="V1: pass">✓</i><i class="ok" title="V2: pass">✓</i><i class="ok" title="V3: pass">✓</i><i class="ok" title="V4: pass">✓</i><i class="ok" title="V5: pass">✓</i><i class="ok" title="V6: pass">✓</i><i class="ok" title="V7: pass">✓</i><i class="ok" title="V8: pass">✓</i><i class="ok" title="V9: pass">✓</i><i class="ok" title="V11: pass">✓</i><i class="skip" title="V12: skip">·</i><i class="ok" title="V13: pass">✓</i></div>
+    <div class="cap-metric">色数 22408 · 亮度σ 30.22 · 文字样本 71（失败 0）</div>
+  </figcaption>
+  <a href="../qa/shots/ui2/v-panel.png" target="_blank"><img src="../qa/shots/ui2/v-panel.png" alt="调音台" loading="lazy"></a>
+</figure>
+<figure class="card">
+  <figcaption>
+    <div class="cap-top"><b>探索模式</b><span class="en">ADVENTURE</span><span class="size">242 KB</span></div>
+    <div class="cap-desc">3D 冒险 HUD / 对话 / 背包（浮块多样化 + 语义漂浮物）</div>
+    <div class="cap-crit"><i class="ok" title="V1: pass">✓</i><i class="ok" title="V2: pass">✓</i><i class="ok" title="V3: pass">✓</i><i class="ok" title="V4: pass">✓</i><i class="ok" title="V5: pass">✓</i><i class="ok" title="V6: pass">✓</i><i class="ok" title="V7: pass">✓</i><i class="ok" title="V8: pass">✓</i><i class="ok" title="V9: pass">✓</i><i class="skip" title="V11: skip">·</i><i class="skip" title="V12: skip">·</i><i class="skip" title="V13: skip">·</i></div>
+    <div class="cap-metric">色数 34680 · 亮度σ 47.78 · 文字样本 24（失败 0）</div>
+  </figcaption>
+  <a href="../qa/shots/ui2/v-adventure.png" target="_blank"><img src="../qa/shots/ui2/v-adventure.png" alt="探索模式" loading="lazy"></a>
+</figure>
+<figure class="card">
+  <figcaption>
+    <div class="cap-top"><b>立绘图鉴</b><span class="en">COLLECTION</span><span class="size">904 KB</span></div>
+    <div class="cap-desc">30 件藏品（含 12 张真立绘）· 未解锁为磨砂剪影 + 条件提示</div>
+    <div class="cap-crit"><span class="na">此页不计入 8 屏判据矩阵（见 V12/V13）</span></div>
+    <div class="cap-metric"></div>
+  </figcaption>
+  <a href="../qa/shots/ui2/v-gallery.png" target="_blank"><img src="../qa/shots/ui2/v-gallery.png" alt="立绘图鉴" loading="lazy"></a>
+</figure>
+<figure class="card">
+  <figcaption>
+    <div class="cap-top"><b>图鉴详情</b><span class="en">COLLECTION · DETAIL</span><span class="size">904 KB</span></div>
+    <div class="cap-desc">全图查看 + 独白 + 上一件/下一件</div>
+    <div class="cap-crit"><span class="na">此页不计入 8 屏判据矩阵（见 V12/V13）</span></div>
+    <div class="cap-metric"></div>
+  </figcaption>
+  <a href="../qa/shots/ui2/v-gallery-detail.png" target="_blank"><img src="../qa/shots/ui2/v-gallery-detail.png" alt="图鉴详情" loading="lazy"></a>
+</figure>
+<figure class="card wide">
+  <figcaption>
+    <div class="cap-top"><b>主题选择器</b><span class="en">THEME PICKER</span><span class="size">4 套皮肤</span></div>
+    <div class="cap-desc">4 套皮肤全部可切换（玩家在设置页可选）；切换只换 token，零重排、零闪烁。截图来自四套主题各自的实测渲染。</div>
+  </figcaption>
+  <div class="grid4"><div class="thumb">
+      <a href="../qa/shots/ui2/theme-picker-glass-amber.png" target="_blank"><img src="../qa/shots/ui2/theme-picker-glass-amber.png" alt="琉璃琥珀" loading="lazy"></a>
+      <div class="thumb-cap"><b>琉璃琥珀</b><code>glass-amber</code><span>默认：暖玻璃 + 琥珀主色</span></div>
+    </div><div class="thumb">
+      <a href="../qa/shots/ui2/theme-picker-ink-porcelain.png" target="_blank"><img src="../qa/shots/ui2/theme-picker-ink-porcelain.png" alt="水墨青瓷" loading="lazy"></a>
+      <div class="thumb-cap"><b>水墨青瓷</b><code>ink-porcelain</code><span>冷瓷底 + 青瓷强调 + 2px 细削边</span></div>
+    </div><div class="thumb">
+      <a href="../qa/shots/ui2/theme-picker-brass-gramophone.png" target="_blank"><img src="../qa/shots/ui2/theme-picker-brass-gramophone.png" alt="黄铜留声机" loading="lazy"></a>
+      <div class="thumb-cap"><b>黄铜留声机</b><code>brass-gramophone</code><span>黄铜机械感 + 更重的 VU 表盘</span></div>
+    </div><div class="thumb">
+      <a href="../qa/shots/ui2/theme-picker-neon-spectrum.png" target="_blank"><img src="../qa/shots/ui2/theme-picker-neon-spectrum.png" alt="霓虹光谱" loading="lazy"></a>
+      <div class="thumb-cap"><b>霓虹光谱</b><code>neon-spectrum</code><span>高饱和冷光，夜间演示向</span></div>
+    </div></div>
+</figure>
+<figure class="card wide">
+  <figcaption>
+    <div class="cap-top"><b>背景预设墙</b><span class="en">BACKDROPS ×10</span><span class="size">meanLuma 57.4~58.2</span></div>
+    <div class="cap-desc">
+      全部 10 张的机检数据（数值读自 <code>assets/ui2/_scene_manifest.json</code>，调色后）：
+      <b>平均亮度 57.4~58.2</b>、<b>黑像素占比全部 0.00%</b>、全部 <code>machine-pass</code>。
+      每张下面还标了 <span class="pre">调色前</span> 的值（读自 <code>assets/ui2/_tune/bg_luma_result.json</code>）——
+      其中 stage/skyscraper/library 调色前黑像素占比高达 24~29%，现在全部为 0。
+    </div>
+  </figcaption>
+  <div class="grid5"><div class="thumb">
+      <a href="../assets/ui2/ui2_bg_cybercity_v1.png" target="_blank"><img src="../assets/ui2/ui2_bg_cybercity_v1.png" alt="背景 cybercity" loading="lazy"></a>
+      <div class="thumb-cap">
+        <b>cybercity</b>
+        <span class="badge-inline">meanLuma <em>58.2</em></span>
+        <span class="badge-inline">黑像素 <em>0.00%</em></span>
+        <span class="pre">调色前 49.7（OK）</span>
+      </div>
+    </div><div class="thumb">
+      <a href="../assets/ui2/ui2_bg_lakemirror_v1.png" target="_blank"><img src="../assets/ui2/ui2_bg_lakemirror_v1.png" alt="背景 lakemirror" loading="lazy"></a>
+      <div class="thumb-cap">
+        <b>lakemirror</b>
+        <span class="badge-inline">meanLuma <em>57.4</em></span>
+        <span class="badge-inline">黑像素 <em>0.00%</em></span>
+        <span class="pre">调色前 75.9（偏亮）</span>
+      </div>
+    </div><div class="thumb">
+      <a href="../assets/ui2/ui2_bg_library_v1.png" target="_blank"><img src="../assets/ui2/ui2_bg_library_v1.png" alt="背景 library" loading="lazy"></a>
+      <div class="thumb-cap">
+        <b>library</b>
+        <span class="badge-inline">meanLuma <em>58.1</em></span>
+        <span class="badge-inline">黑像素 <em>0.00%</em></span>
+        <span class="pre">调色前 40.3（OK）</span>
+      </div>
+    </div><div class="thumb">
+      <a href="../assets/ui2/ui2_bg_memory_v1.png" target="_blank"><img src="../assets/ui2/ui2_bg_memory_v1.png" alt="背景 memory" loading="lazy"></a>
+      <div class="thumb-cap">
+        <b>memory</b>
+        <span class="badge-inline">meanLuma <em>58</em></span>
+        <span class="badge-inline">黑像素 <em>0.00%</em></span>
+        <span class="pre">调色前 71.3（偏亮）</span>
+      </div>
+    </div><div class="thumb">
+      <a href="../assets/ui2/ui2_bg_metro_v1.png" target="_blank"><img src="../assets/ui2/ui2_bg_metro_v1.png" alt="背景 metro" loading="lazy"></a>
+      <div class="thumb-cap">
+        <b>metro</b>
+        <span class="badge-inline">meanLuma <em>57.8</em></span>
+        <span class="badge-inline">黑像素 <em>0.00%</em></span>
+        <span class="pre">调色前 34.1（偏黑）</span>
+      </div>
+    </div><div class="thumb">
+      <a href="../assets/ui2/ui2_bg_rooftop_v1.png" target="_blank"><img src="../assets/ui2/ui2_bg_rooftop_v1.png" alt="背景 rooftop" loading="lazy"></a>
+      <div class="thumb-cap">
+        <b>rooftop</b>
+        <span class="badge-inline">meanLuma <em>57.6</em></span>
+        <span class="badge-inline">黑像素 <em>0.00%</em></span>
+        <span class="pre">调色前 36.5（OK）</span>
+      </div>
+    </div><div class="thumb">
+      <a href="../assets/ui2/ui2_bg_ruins_hall_v1.png" target="_blank"><img src="../assets/ui2/ui2_bg_ruins_hall_v1.png" alt="背景 ruins_hall" loading="lazy"></a>
+      <div class="thumb-cap">
+        <b>ruins_hall</b>
+        <span class="badge-inline">meanLuma <em>58</em></span>
+        <span class="badge-inline">黑像素 <em>0.00%</em></span>
+        <span class="pre">调色前 52.6（OK）</span>
+      </div>
+    </div><div class="thumb">
+      <a href="../assets/ui2/ui2_bg_skyscraper_v1.png" target="_blank"><img src="../assets/ui2/ui2_bg_skyscraper_v1.png" alt="背景 skyscraper" loading="lazy"></a>
+      <div class="thumb-cap">
+        <b>skyscraper</b>
+        <span class="badge-inline">meanLuma <em>57.9</em></span>
+        <span class="badge-inline">黑像素 <em>0.00%</em></span>
+        <span class="pre">调色前 47.9（OK）</span>
+      </div>
+    </div><div class="thumb">
+      <a href="../assets/ui2/ui2_bg_stage_v1.png" target="_blank"><img src="../assets/ui2/ui2_bg_stage_v1.png" alt="背景 stage" loading="lazy"></a>
+      <div class="thumb-cap">
+        <b>stage</b>
+        <span class="badge-inline">meanLuma <em>57.7</em></span>
+        <span class="badge-inline">黑像素 <em>0.00%</em></span>
+        <span class="pre">调色前 44.5（OK）</span>
+      </div>
+    </div><div class="thumb">
+      <a href="../assets/ui2/ui2_bg_street_v1.png" target="_blank"><img src="../assets/ui2/ui2_bg_street_v1.png" alt="背景 street" loading="lazy"></a>
+      <div class="thumb-cap">
+        <b>street</b>
+        <span class="badge-inline">meanLuma <em>58.2</em></span>
+        <span class="badge-inline">黑像素 <em>0.00%</em></span>
+        <span class="pre">调色前 52（OK）</span>
+      </div>
+    </div></div>
+</figure>
+</main>
+<footer>
+  <b>怎么读这一页：</b>图片是 headless Chromium（软件光栅化）截的真实渲染结果，未经修图。
+  <b>V11 帧率在软件光栅下不代表真机</b>，真正门槛是"稳定期无 &gt;200ms 长任务"（V11a）。
+  <b>V10</b> 是全局项（三个玩法回归脚本），不在单屏矩阵里，明细见 <code>docs/UI_验收报告.md</code> §1。<br>
+  <b>数字口径：</b>本页所有数值均读自仓库 JSON（<code>_verify.json</code> / <code>_scene_manifest.json</code> /
+  <code>_tune/bg_luma_result.json</code>），V14 为现场静态扫描结果；**没有任何手写估计值**。<br>
+  <b>审美判断需要人眼：</b>机器判据只能证明"没有不可读、没有重叠、没有溢出、没有坏掉"。
+</footer>
+</body>
+</html>

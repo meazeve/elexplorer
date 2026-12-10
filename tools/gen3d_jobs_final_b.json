@@ -1,0 +1,56 @@
+[
+ {
+  "name": "island_ai",
+  "model": "models/island/island_platform_ai.glb",
+  "shots": [
+   {
+    "tag": "iso",
+    "az": 135,
+    "el": 26,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "side",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "top",
+    "az": 180,
+    "el": 80,
+    "dist": 1.85,
+    "bg": "dark"
+   }
+  ]
+ },
+ {
+  "name": "island_ai_lift",
+  "model": "models/island/island_platform_ai_lifted.glb",
+  "shots": [
+   {
+    "tag": "iso",
+    "az": 135,
+    "el": 26,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "side",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "top",
+    "az": 180,
+    "el": 80,
+    "dist": 1.85,
+    "bg": "dark"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh" data-ui-theme="glass-amber">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>UI 主题对照 · 4 套整站皮肤</title>
+<!-- 引用真实主题文件：本页自己也能实时换肤（按钮见页首） -->
+<link rel="stylesheet" href="../ui/themes/glass-amber.css">
+<link rel="stylesheet" href="../ui/themes/brass-gramophone.css">
+<link rel="stylesheet" href="../ui/themes/ink-porcelain.css">
+<link rel="stylesheet" href="../ui/themes/neon-spectrum.css">
+<style>
+  :root {
+    --c-ink-900: #04050a; --c-ink-800: #070911; --c-ink-700: #0b0e19; --c-ink-600: #10131f;
+    --c-ink-500: #161a2a; --c-ink-400: #1e2336; --c-ink-300: #2a3049;
+    --c-amber-300: #ffc46b; --c-mint-300: #58e6d9; --c-violet-300: #a98cff;
+    --c-good: #4fe08c; --c-warn: #ffb86b; --c-bad: #ff5c7c;
+    --c-text: #f2f5ff; --c-text-dim: #a8b0cc; --c-text-mute: #6a7391;
+    --t-glass-2: rgba(255,255,255,0.075); --t-glass-3: rgba(255,255,255,0.12);
+    --sh-2: 0 4px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+    --r-md: 10px; --r-sm: 6px;
+    --f-ui: "Bahnschrift", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    --f-num: "Bahnschrift SemiCondensed", "Bahnschrift", "Consolas", monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 0 96px;
+    font-family: var(--f-ui); font-size: 14px; line-height: 1.7;
+    color: var(--c-text); background-color: var(--c-ink-900);
+    background-image: radial-gradient(1200px 760px at 16% -8%, var(--t-mint-glow, rgba(88,230,217,.32)), transparent 62%),
+                      radial-gradient(900px 620px at 94% 108%, var(--t-amber-glow, rgba(255,196,107,.35)), transparent 60%);
+  }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 32px; }
+  header.top { padding: 56px 0 24px; border-bottom: 1px solid var(--t-glass-3); }
+  h1 { font-size: 40px; letter-spacing: .06em; margin: 0 0 8px; font-weight: 600; }
+  h1 small { font-size: 14px; letter-spacing: .18em; color: var(--c-text-dim); font-weight: 400; margin-left: 12px; }
+  .lede { color: var(--c-text-dim); max-width: 900px; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 56px 0 8px; letter-spacing: .04em; }
+  h2 .idx { color: var(--c-amber-300); font-family: var(--f-num); margin-right: 10px; }
+  h3 { font-size: 17px; margin: 0 0 10px; }
+  h3 small { color: var(--c-text-dim); font-weight: 400; font-size: 12.5px; letter-spacing: .08em; }
+  p { margin: 0 0 10px; }
+  code { font-family: var(--f-num); font-size: 12px; color: var(--c-text-dim); }
+  .warnbox {
+    margin: 20px 0; padding: 14px 18px; border-left: 3px solid var(--c-amber-300);
+    background: var(--t-glass-2); border-radius: var(--r-sm); color: var(--c-text);
+  }
+  .warnbox b { color: var(--c-amber-300); }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 8px; align-items: center; }
+  .toolbar span.lbl { color: var(--c-text-dim); font-size: 12.5px; margin-right: 4px; }
+  .tbtn {
+    font: inherit; font-size: 12.5px; letter-spacing: .06em; color: var(--c-text);
+    background: var(--t-glass-2); border: 1px solid var(--t-glass-3); border-radius: var(--r-sm);
+    padding: 7px 14px; cursor: pointer;
+  }
+  .tbtn:hover { background: var(--t-glass-3); }
+  .tbtn[aria-pressed="true"] { border-color: var(--c-amber-300); color: var(--c-amber-300); }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 18px 0 8px; }
+  .card { background: var(--t-glass-2); border: 1px solid var(--t-glass-3); border-radius: var(--r-md); padding: 18px; box-shadow: var(--sh-2); }
+  .card p { color: var(--c-text-dim); font-size: 13px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-num); font-size: 11.5px; color: var(--c-text-dim); background: var(--c-ink-700); border-radius: 999px; padding: 3px 9px; }
+  .sw { display: inline-block; width: 13px; height: 13px; border-radius: 3px; border: 1px solid var(--t-glass-3); vertical-align: -2px; margin-right: 6px; }
+  .facts { margin: 8px 0 0; padding-left: 18px; color: var(--c-text-dim); font-size: 12.5px; }
+  .facts b { color: var(--c-text); }
+  .shotrow { margin: 20px 0 28px; }
+  .shotrow-label { font-family: var(--f-num); letter-spacing: .16em; font-size: 12.5px; color: var(--c-amber-300); margin-bottom: 8px; }
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .shots figure { margin: 0; background: var(--c-ink-700); border: 1px solid var(--t-glass-3); border-radius: var(--r-sm); overflow: hidden; }
+  .shots img { display: block; width: 100%; height: auto; }
+  .shots figcaption { padding: 8px 10px; font-size: 11.5px; color: var(--c-text-dim); }
+  .shots figcaption b { color: var(--c-text); }
+  .path { font-family: var(--f-num); font-size: 10.5px; color: var(--c-text-mute); word-break: break-all; }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--t-glass-3); border-radius: var(--r-md); margin: 14px 0 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--t-glass-1); vertical-align: top; text-align: left; }
+  thead th { position: sticky; top: 0; background: var(--c-ink-600); color: var(--c-text-dim); font-weight: 600; letter-spacing: .06em; font-size: 12px; z-index: 1; }
+  tr.grp th { background: var(--c-ink-700); color: var(--c-amber-300); font-weight: 600; letter-spacing: .1em; }
+  td.tname { white-space: nowrap; color: var(--c-text); }
+  td.tk { font-size: 11.5px; }
+  td.tk code { color: var(--c-text-dim); }
+  td.num { font-family: var(--f-num); white-space: nowrap; }
+  td.num .need { color: var(--c-text-mute); font-size: 10.5px; }
+  td.ok { color: var(--c-good); }
+  td.no { color: var(--c-bad); }
+  td.ex { color: var(--c-text-mute); }
+  .who { font-family: var(--f-num); font-size: 10.5px; color: var(--c-text-mute); }
+  ul.ev { margin: 10px 0 0; padding-left: 20px; color: var(--c-text-dim); }
+  ul.ev b { color: var(--c-text); }
+  ul.ev code { color: var(--c-amber-300); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .risk { border-left: 3px solid var(--c-warn); background: var(--t-glass-2); border-radius: var(--r-sm); padding: 12px 16px; margin: 12px 0; }
+  .risk h4 { margin: 0 0 6px; font-size: 14px; color: var(--c-warn); }
+  .okbox { border-left-color: var(--c-good); }
+  .okbox h4 { color: var(--c-good); }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--t-glass-3); color: var(--c-text-mute); font-size: 12px; }
+  @media (max-width: 1100px) {
+    .cards, .shots { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>UI 主题对照 <small>4 套可实时切换的整站皮肤 · task-13</small></h1>
+  <p class="lede">四套皮肤全部是同一套令牌（<code>ui/tokens.css</code>）的变量覆盖：换肤只改
+    <code>&lt;html data-ui-theme="…"&gt;</code> 一个属性，不改任何选择器、不动 DOM、不触发重排。</p>
+  <div class="warnbox"><b>看图说明（必读）：</b>生成本页的会话里 <code>read_image</code> 被省略，<b>没有任何人"看过"这些截图</b>。
+    下面所有数字（对比度 / 像素差 / 几何 / 内存帧时序）都是脚本实测；<b>审美判断一律需要人眼确认</b>。
+    PNG 是 1440×900 的存档，点开可看原图。</div>
+  <div class="toolbar">
+    <span class="lbl">本页也可实时换肤 →</span>
+    <button class="tbtn" data-set="glass-amber" aria-pressed="true">玻璃琥珀（基线）</button>
+    <button class="tbtn" data-set="brass-gramophone" aria-pressed="false">黄铜留声机</button>
+    <button class="tbtn" data-set="ink-porcelain" aria-pressed="false">水墨青瓷</button>
+    <button class="tbtn" data-set="neon-spectrum" aria-pressed="false">频谱霓虹</button>
+    <button class="tbtn" data-set="" aria-pressed="false">去掉属性（=基线）</button>
+  </div>
+</header>
+
+<h2><span class="idx">01</span>四套主题 · 一句话定位</h2>
+<div class="cards">
+    <article class="card">
+      <h3>琉璃留声（基线） <small>Glass Amber</small></h3>
+      <p>墨底 + 玻璃折光 + 琥珀：世界失声的夜，与一点温暖机械的金。四套的对照基准，只做变量别名、零观感改动。</p>
+      <div class="chips"><span class="chip"><i class="sw" style="background:#070911"></i>#070911</span><span class="chip"><i class="sw" style="background:#ffc46b"></i>#ffc46b</span><span class="chip"><i class="sw" style="background:#58e6d9"></i>#58e6d9</span><span class="chip"><i class="sw" style="background:#a98cff"></i>#a98cff</span><span class="chip"><i class="sw" style="background:#f2f5ff"></i>#f2f5ff</span></div>
+      <ul class="facts">
+        <li>令牌级最低正文对比度 <b>4.97:1</b>（门槛 4.5）</li>
+        <li>52 项令牌对比度 <b>全过</b>；2 项豁免（<code>--c-text-mute</code>，仅禁用/装饰）</li>
+        <li>渲染态 3 屏文字对比度 <b>全部达标</b>（见下表）</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>黄铜留声机 <small>Brass Gramophone</small></h3>
+      <p>把&quot;留声机&quot;这半边母题放大成整站皮肤：胡桃木箱体、黄铜喇叭、旧纸标签，折光从冷玻璃换成黄铜油光。</p>
+      <div class="chips"><span class="chip"><i class="sw" style="background:#171008"></i>#171008</span><span class="chip"><i class="sw" style="background:#d9a441"></i>#d9a441</span><span class="chip"><i class="sw" style="background:#c9b79a"></i>#c9b79a</span><span class="chip"><i class="sw" style="background:#8fc4ad"></i>#8fc4ad</span><span class="chip"><i class="sw" style="background:#f6edda"></i>#f6edda</span></div>
+      <ul class="facts">
+        <li>令牌级最低正文对比度 <b>4.84:1</b>（门槛 4.5）</li>
+        <li>52 项令牌对比度 <b>全过</b>；2 项豁免（<code>--c-text-mute</code>，仅禁用/装饰）</li>
+        <li>渲染态 3 屏文字对比度 <b>全部达标</b>（见下表）</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>水墨青瓷 <small>Ink Porcelain</small></h3>
+      <p>把世界推到&quot;宣纸上的青瓷&quot;：冷瓷底、青瓷釉光、朱砂印；16px 凿角收成 2px 细削角，圆角整体收小一档。</p>
+      <div class="chips"><span class="chip"><i class="sw" style="background:#111617"></i>#111617</span><span class="chip"><i class="sw" style="background:#7fb3a8"></i>#7fb3a8</span><span class="chip"><i class="sw" style="background:#93b3c9"></i>#93b3c9</span><span class="chip"><i class="sw" style="background:#dd7f6b"></i>#dd7f6b</span><span class="chip"><i class="sw" style="background:#eef4f2"></i>#eef4f2</span></div>
+      <ul class="facts">
+        <li>令牌级最低正文对比度 <b>4.62:1</b>（门槛 4.5）</li>
+        <li>52 项令牌对比度 <b>全过</b>；2 项豁免（<code>--c-text-mute</code>，仅禁用/装饰）</li>
+        <li>渲染态 3 屏文字对比度 <b>全部达标</b>（见下表）</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>频谱霓虹 <small>Neon Spectrum</small></h3>
+      <p>把&quot;音游&quot;推到最前台：深空紫底、霓虹青为主、品红为辅、电紫第三色；全直角、阴影改发光、纹理改频谱竖条。</p>
+      <div class="chips"><span class="chip"><i class="sw" style="background:#0d0919"></i>#0d0919</span><span class="chip"><i class="sw" style="background:#39e6ff"></i>#39e6ff</span><span class="chip"><i class="sw" style="background:#ff7ad3"></i>#ff7ad3</span><span class="chip"><i class="sw" style="background:#a97bff"></i>#a97bff</span><span class="chip"><i class="sw" style="background:#f2f4ff"></i>#f2f4ff</span></div>
+      <ul class="facts">
+        <li>令牌级最低正文对比度 <b>4.9:1</b>（门槛 4.5）</li>
+        <li>52 项令牌对比度 <b>全过</b>；2 项豁免（<code>--c-text-mute</code>，仅禁用/装饰）</li>
+        <li>渲染态 3 屏文字对比度 <b>全部达标</b>（见下表）</li>
+      </ul>
+    </article>
+</div>
+
+<h2><span class="idx">02</span>截图矩阵：3 屏 × 4 主题</h2>
+<p class="lede">标题页 / 结算页 / 调音台。每张图下方是仓库内路径（相对本页 <code>../qa/shots/themes/</code>）。
+  相机：headless Chromium（软光栅），1440×900，dpr=1；进入屏幕后等 500ms + 1.6s 落定窗口再截。</p>
+
+    <div class="shotrow">
+      <div class="shotrow-label">标题页</div>
+      <div class="shots">
+        <figure>
+          <a href="../qa/shots/themes/glass-amber/title.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/glass-amber/title.png" alt="琉璃留声（基线） · 标题页" loading="lazy"></a>
+          <figcaption><b>琉璃留声（基线）</b><br><span class="path">qa/shots/themes/glass-amber/title.png</span> · 441 KB</figcaption>
+        </figure>
+        <figure>
+          <a href="../qa/shots/themes/brass-gramophone/title.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/brass-gramophone/title.png" alt="黄铜留声机 · 标题页" loading="lazy"></a>
+          <figcaption><b>黄铜留声机</b><br><span class="path">qa/shots/themes/brass-gramophone/title.png</span> · 722 KB</figcaption>
+        </figure>
+        <figure>
+          <a href="../qa/shots/themes/ink-porcelain/title.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/ink-porcelain/title.png" alt="水墨青瓷 · 标题页" loading="lazy"></a>
+          <figcaption><b>水墨青瓷</b><br><span class="path">qa/shots/themes/ink-porcelain/title.png</span> · 574 KB</figcaption>
+        </figure>
+        <figure>
+          <a href="../qa/shots/themes/neon-spectrum/title.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/neon-spectrum/title.png" alt="频谱霓虹 · 标题页" loading="lazy"></a>
+          <figcaption><b>频谱霓虹</b><br><span class="path">qa/shots/themes/neon-spectrum/title.png</span> · 492 KB</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="shotrow">
+      <div class="shotrow-label">结算页</div>
+      <div class="shots">
+        <figure>
+          <a href="../qa/shots/themes/glass-amber/result.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/glass-amber/result.png" alt="琉璃留声（基线） · 结算页" loading="lazy"></a>
+          <figcaption><b>琉璃留声（基线）</b><br><span class="path">qa/shots/themes/glass-amber/result.png</span> · 474 KB</figcaption>
+        </figure>
+        <figure>
+          <a href="../qa/shots/themes/brass-gramophone/result.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/brass-gramophone/result.png" alt="黄铜留声机 · 结算页" loading="lazy"></a>
+          <figcaption><b>黄铜留声机</b><br><span class="path">qa/shots/themes/brass-gramophone/result.png</span> · 660 KB</figcaption>
+        </figure>
+        <figure>
+          <a href="../qa/shots/themes/ink-porcelain/result.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/ink-porcelain/result.png" alt="水墨青瓷 · 结算页" loading="lazy"></a>
+          <figcaption><b>水墨青瓷</b><br><span class="path">qa/shots/themes/ink-porcelain/result.png</span> · 460 KB</figcaption>
+        </figure>
+        <figure>
+          <a href="../qa/shots/themes/neon-spectrum/result.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/neon-spectrum/result.png" alt="频谱霓虹 · 结算页" loading="lazy"></a>
+          <figcaption><b>频谱霓虹</b><br><span class="path">qa/shots/themes/neon-spectrum/result.png</span> · 297 KB</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="shotrow">
+      <div class="shotrow-label">调音台</div>
+      <div class="shots">
+        <figure>
+          <a href="../qa/shots/themes/glass-amber/panel.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/glass-amber/panel.png" alt="琉璃留声（基线） · 调音台" loading="lazy"></a>
+          <figcaption><b>琉璃留声（基线）</b><br><span class="path">qa/shots/themes/glass-amber/panel.png</span> · 271 KB</figcaption>
+        </figure>
+        <figure>
+          <a href="../qa/shots/themes/brass-gramophone/panel.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/brass-gramophone/panel.png" alt="黄铜留声机 · 调音台" loading="lazy"></a>
+          <figcaption><b>黄铜留声机</b><br><span class="path">qa/shots/themes/brass-gramophone/panel.png</span> · 268 KB</figcaption>
+        </figure>
+        <figure>
+          <a href="../qa/shots/themes/ink-porcelain/panel.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/ink-porcelain/panel.png" alt="水墨青瓷 · 调音台" loading="lazy"></a>
+          <figcaption><b>水墨青瓷</b><br><span class="path">qa/shots/themes/ink-porcelain/panel.png</span> · 289 KB</figcaption>
+        </figure>
+        <figure>
+          <a href="../qa/shots/themes/neon-spectrum/panel.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/neon-spectrum/panel.png" alt="频谱霓虹 · 调音台" loading="lazy"></a>
+          <figcaption><b>频谱霓虹</b><br><span class="path">qa/shots/themes/neon-spectrum/panel.png</span> · 130 KB</figcaption>
+        </figure>
+      </div>
+    </div>
+
+<h2><span class="idx">03</span>令牌对照表（4 套完整覆盖）</h2>
+<p class="lede">每套都覆盖：墨底 7 档、3 强调色 × 5 档梯度、3 语义色、文字 4 档、玻璃 3 档 + 遮罩 2 档、
+  发光预混 4 个、纹理 3 个、描边 4 个、阴影 4 档 + 发光 2 + 焦点环、圆角 6 档 + 切角 2 档。
+  色值即真实变量定义，可直接复制。</p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th style="min-width:190px">令牌</th><th>琉璃留声（基线）<br><code>glass-amber</code></th><th>黄铜留声机<br><code>brass-gramophone</code></th><th>水墨青瓷<br><code>ink-porcelain</code></th><th>频谱霓虹<br><code>neon-spectrum</code></th></tr></thead>
+    <tbody>
+
+      <tr class="grp"><th colspan="5">一、墨底 7 档</th></tr>
+      <tr><td class="tname"><code>--c-ink-900</code></td><td class="tk"><i class="sw" style="background:#04050a"></i><code title="#04050a">#04050a</code></td><td class="tk"><i class="sw" style="background:#120d08"></i><code title="#120d08">#120d08</code></td><td class="tk"><i class="sw" style="background:#0e1112"></i><code title="#0e1112">#0e1112</code></td><td class="tk"><i class="sw" style="background:#0b0716"></i><code title="#0b0716">#0b0716</code></td></tr>
+      <tr><td class="tname"><code>--c-ink-800</code></td><td class="tk"><i class="sw" style="background:#070911"></i><code title="#070911">#070911</code></td><td class="tk"><i class="sw" style="background:#171008"></i><code title="#171008">#171008</code></td><td class="tk"><i class="sw" style="background:#111617"></i><code title="#111617">#111617</code></td><td class="tk"><i class="sw" style="background:#0d0919"></i><code title="#0d0919">#0d0919</code></td></tr>
+      <tr><td class="tname"><code>--c-ink-700</code></td><td class="tk"><i class="sw" style="background:#0b0e19"></i><code title="#0b0e19">#0b0e19</code></td><td class="tk"><i class="sw" style="background:#1b130c"></i><code title="#1b130c">#1b130c</code></td><td class="tk"><i class="sw" style="background:#141a1b"></i><code title="#141a1b">#141a1b</code></td><td class="tk"><i class="sw" style="background:#100b1e"></i><code title="#100b1e">#100b1e</code></td></tr>
+      <tr><td class="tname"><code>--c-ink-600</code></td><td class="tk"><i class="sw" style="background:#10131f"></i><code title="#10131f">#10131f</code></td><td class="tk"><i class="sw" style="background:#201811"></i><code title="#201811">#201811</code></td><td class="tk"><i class="sw" style="background:#192021"></i><code title="#192021">#192021</code></td><td class="tk"><i class="sw" style="background:#141024"></i><code title="#141024">#141024</code></td></tr>
+      <tr><td class="tname"><code>--c-ink-500</code></td><td class="tk"><i class="sw" style="background:#161a2a"></i><code title="#161a2a">#161a2a</code></td><td class="tk"><i class="sw" style="background:#2a2016"></i><code title="#2a2016">#2a2016</code></td><td class="tk"><i class="sw" style="background:#1f2829"></i><code title="#1f2829">#1f2829</code></td><td class="tk"><i class="sw" style="background:#1a142e"></i><code title="#1a142e">#1a142e</code></td></tr>
+      <tr><td class="tname"><code>--c-ink-400</code></td><td class="tk"><i class="sw" style="background:#1e2336"></i><code title="#1e2336">#1e2336</code></td><td class="tk"><i class="sw" style="background:#35291c"></i><code title="#35291c">#35291c</code></td><td class="tk"><i class="sw" style="background:#232d2e"></i><code title="#232d2e">#232d2e</code></td><td class="tk"><i class="sw" style="background:#221a3a"></i><code title="#221a3a">#221a3a</code></td></tr>
+      <tr><td class="tname"><code>--c-ink-300</code></td><td class="tk"><i class="sw" style="background:#2a3049"></i><code title="#2a3049">#2a3049</code></td><td class="tk"><i class="sw" style="background:#463827"></i><code title="#463827">#463827</code></td><td class="tk"><i class="sw" style="background:#354243"></i><code title="#354243">#354243</code></td><td class="tk"><i class="sw" style="background:#2e2450"></i><code title="#2e2450">#2e2450</code></td></tr>
+
+      <tr class="grp"><th colspan="5">二、强调色 1（原&quot;琥珀&quot;槽）</th></tr>
+      <tr><td class="tname"><code>--c-amber-100</code></td><td class="tk"><i class="sw" style="background:#ffe7c4"></i><code title="#ffe7c4">#ffe7c4</code></td><td class="tk"><i class="sw" style="background:#fbf0d2"></i><code title="#fbf0d2">#fbf0d2</code></td><td class="tk"><i class="sw" style="background:#e6f5f0"></i><code title="#e6f5f0">#e6f5f0</code></td><td class="tk"><i class="sw" style="background:#d8fbff"></i><code title="#d8fbff">#d8fbff</code></td></tr>
+      <tr><td class="tname"><code>--c-amber-200</code></td><td class="tk"><i class="sw" style="background:#ffd79a"></i><code title="#ffd79a">#ffd79a</code></td><td class="tk"><i class="sw" style="background:#f0c877"></i><code title="#f0c877">#f0c877</code></td><td class="tk"><i class="sw" style="background:#bfe0d8"></i><code title="#bfe0d8">#bfe0d8</code></td><td class="tk"><i class="sw" style="background:#94f2ff"></i><code title="#94f2ff">#94f2ff</code></td></tr>
+      <tr><td class="tname"><code>--c-amber-300</code></td><td class="tk"><i class="sw" style="background:#ffc46b"></i><code title="#ffc46b">#ffc46b</code></td><td class="tk"><i class="sw" style="background:#d9a441"></i><code title="#d9a441">#d9a441</code></td><td class="tk"><i class="sw" style="background:#7fb3a8"></i><code title="#7fb3a8">#7fb3a8</code></td><td class="tk"><i class="sw" style="background:#39e6ff"></i><code title="#39e6ff">#39e6ff</code></td></tr>
+      <tr><td class="tname"><code>--c-amber-400</code></td><td class="tk"><i class="sw" style="background:#f5a63f"></i><code title="#f5a63f">#f5a63f</code></td><td class="tk"><i class="sw" style="background:#b9852e"></i><code title="#b9852e">#b9852e</code></td><td class="tk"><i class="sw" style="background:#5f948a"></i><code title="#5f948a">#5f948a</code></td><td class="tk"><i class="sw" style="background:#16b9d6"></i><code title="#16b9d6">#16b9d6</code></td></tr>
+      <tr><td class="tname"><code>--c-amber-500</code></td><td class="tk"><i class="sw" style="background:#c9752b"></i><code title="#c9752b">#c9752b</code></td><td class="tk"><i class="sw" style="background:#8a5e1e"></i><code title="#8a5e1e">#8a5e1e</code></td><td class="tk"><i class="sw" style="background:#3f6b63"></i><code title="#3f6b63">#3f6b63</code></td><td class="tk"><i class="sw" style="background:#0c7f95"></i><code title="#0c7f95">#0c7f95</code></td></tr>
+
+      <tr class="grp"><th colspan="5">三、强调色 2（原&quot;薄荷&quot;槽）</th></tr>
+      <tr><td class="tname"><code>--c-mint-100</code></td><td class="tk"><i class="sw" style="background:#d6fffa"></i><code title="#d6fffa">#d6fffa</code></td><td class="tk"><i class="sw" style="background:#f2ead9"></i><code title="#f2ead9">#f2ead9</code></td><td class="tk"><i class="sw" style="background:#e3ecf5"></i><code title="#e3ecf5">#e3ecf5</code></td><td class="tk"><i class="sw" style="background:#ffe1f5"></i><code title="#ffe1f5">#ffe1f5</code></td></tr>
+      <tr><td class="tname"><code>--c-mint-200</code></td><td class="tk"><i class="sw" style="background:#8ff3ea"></i><code title="#8ff3ea">#8ff3ea</code></td><td class="tk"><i class="sw" style="background:#ded0b8"></i><code title="#ded0b8">#ded0b8</code></td><td class="tk"><i class="sw" style="background:#c0d2e4"></i><code title="#c0d2e4">#c0d2e4</code></td><td class="tk"><i class="sw" style="background:#ffc2ea"></i><code title="#ffc2ea">#ffc2ea</code></td></tr>
+      <tr><td class="tname"><code>--c-mint-300</code></td><td class="tk"><i class="sw" style="background:#58e6d9"></i><code title="#58e6d9">#58e6d9</code></td><td class="tk"><i class="sw" style="background:#c9b79a"></i><code title="#c9b79a">#c9b79a</code></td><td class="tk"><i class="sw" style="background:#93b3c9"></i><code title="#93b3c9">#93b3c9</code></td><td class="tk"><i class="sw" style="background:#ff7ad3"></i><code title="#ff7ad3">#ff7ad3</code></td></tr>
+      <tr><td class="tname"><code>--c-mint-400</code></td><td class="tk"><i class="sw" style="background:#2fb9ad"></i><code title="#2fb9ad">#2fb9ad</code></td><td class="tk"><i class="sw" style="background:#a99879"></i><code title="#a99879">#a99879</code></td><td class="tk"><i class="sw" style="background:#6f93ad"></i><code title="#6f93ad">#6f93ad</code></td><td class="tk"><i class="sw" style="background:#ff5ec8"></i><code title="#ff5ec8">#ff5ec8</code></td></tr>
+      <tr><td class="tname"><code>--c-mint-500</code></td><td class="tk"><i class="sw" style="background:#16897f"></i><code title="#16897f">#16897f</code></td><td class="tk"><i class="sw" style="background:#7d6e56"></i><code title="#7d6e56">#7d6e56</code></td><td class="tk"><i class="sw" style="background:#4c6c85"></i><code title="#4c6c85">#4c6c85</code></td><td class="tk"><i class="sw" style="background:#9c2179"></i><code title="#9c2179">#9c2179</code></td></tr>
+
+      <tr class="grp"><th colspan="5">四、强调色 3（原&quot;紫水晶&quot;槽）</th></tr>
+      <tr><td class="tname"><code>--c-violet-100</code></td><td class="tk"><i class="sw" style="background:#e6dcff"></i><code title="#e6dcff">#e6dcff</code></td><td class="tk"><i class="sw" style="background:#dff2e7"></i><code title="#dff2e7">#dff2e7</code></td><td class="tk"><i class="sw" style="background:#f8ded6"></i><code title="#f8ded6">#f8ded6</code></td><td class="tk"><i class="sw" style="background:#eee2ff"></i><code title="#eee2ff">#eee2ff</code></td></tr>
+      <tr><td class="tname"><code>--c-violet-200</code></td><td class="tk"><i class="sw" style="background:#cbb6ff"></i><code title="#cbb6ff">#cbb6ff</code></td><td class="tk"><i class="sw" style="background:#b8ddcb"></i><code title="#b8ddcb">#b8ddcb</code></td><td class="tk"><i class="sw" style="background:#eea898"></i><code title="#eea898">#eea898</code></td><td class="tk"><i class="sw" style="background:#d4beff"></i><code title="#d4beff">#d4beff</code></td></tr>
+      <tr><td class="tname"><code>--c-violet-300</code></td><td class="tk"><i class="sw" style="background:#a98cff"></i><code title="#a98cff">#a98cff</code></td><td class="tk"><i class="sw" style="background:#8fc4ad"></i><code title="#8fc4ad">#8fc4ad</code></td><td class="tk"><i class="sw" style="background:#dd7f6b"></i><code title="#dd7f6b">#dd7f6b</code></td><td class="tk"><i class="sw" style="background:#a97bff"></i><code title="#a97bff">#a97bff</code></td></tr>
+      <tr><td class="tname"><code>--c-violet-400</code></td><td class="tk"><i class="sw" style="background:#7f5ecf"></i><code title="#7f5ecf">#7f5ecf</code></td><td class="tk"><i class="sw" style="background:#6ba68d"></i><code title="#6ba68d">#6ba68d</code></td><td class="tk"><i class="sw" style="background:#c8503c"></i><code title="#c8503c">#c8503c</code></td><td class="tk"><i class="sw" style="background:#8555db"></i><code title="#8555db">#8555db</code></td></tr>
+      <tr><td class="tname"><code>--c-violet-500</code></td><td class="tk"><i class="sw" style="background:#5b3fa8"></i><code title="#5b3fa8">#5b3fa8</code></td><td class="tk"><i class="sw" style="background:#47725f"></i><code title="#47725f">#47725f</code></td><td class="tk"><i class="sw" style="background:#94382a"></i><code title="#94382a">#94382a</code></td><td class="tk"><i class="sw" style="background:#5c34a3"></i><code title="#5c34a3">#5c34a3</code></td></tr>
+
+      <tr class="grp"><th colspan="5">五、语义色</th></tr>
+      <tr><td class="tname"><code>--c-good</code></td><td class="tk"><i class="sw" style="background:#4fe08c"></i><code title="#4fe08c">#4fe08c</code></td><td class="tk"><i class="sw" style="background:#8fc46a"></i><code title="#8fc46a">#8fc46a</code></td><td class="tk"><i class="sw" style="background:#79c79a"></i><code title="#79c79a">#79c79a</code></td><td class="tk"><i class="sw" style="background:#4dff9f"></i><code title="#4dff9f">#4dff9f</code></td></tr>
+      <tr><td class="tname"><code>--c-warn</code></td><td class="tk"><i class="sw" style="background:#ffb86b"></i><code title="#ffb86b">#ffb86b</code></td><td class="tk"><i class="sw" style="background:#e0a54e"></i><code title="#e0a54e">#e0a54e</code></td><td class="tk"><i class="sw" style="background:#d8a44e"></i><code title="#d8a44e">#d8a44e</code></td><td class="tk"><i class="sw" style="background:#ffd23f"></i><code title="#ffd23f">#ffd23f</code></td></tr>
+      <tr><td class="tname"><code>--c-bad</code></td><td class="tk"><i class="sw" style="background:#ff5c7c"></i><code title="#ff5c7c">#ff5c7c</code></td><td class="tk"><i class="sw" style="background:#de7a5e"></i><code title="#de7a5e">#de7a5e</code></td><td class="tk"><i class="sw" style="background:#ec7f8d"></i><code title="#ec7f8d">#ec7f8d</code></td><td class="tk"><i class="sw" style="background:#ff4d6d"></i><code title="#ff4d6d">#ff4d6d</code></td></tr>
+
+      <tr class="grp"><th colspan="5">六、文字 4 档</th></tr>
+      <tr><td class="tname"><code>--c-text</code></td><td class="tk"><i class="sw" style="background:#f2f5ff"></i><code title="#f2f5ff">#f2f5ff</code></td><td class="tk"><i class="sw" style="background:#f6edda"></i><code title="#f6edda">#f6edda</code></td><td class="tk"><i class="sw" style="background:#eef4f2"></i><code title="#eef4f2">#eef4f2</code></td><td class="tk"><i class="sw" style="background:#f2f4ff"></i><code title="#f2f4ff">#f2f4ff</code></td></tr>
+      <tr><td class="tname"><code>--c-text-dim</code></td><td class="tk"><i class="sw" style="background:#a8b0cc"></i><code title="#a8b0cc">#a8b0cc</code></td><td class="tk"><i class="sw" style="background:#c2b39a"></i><code title="#c2b39a">#c2b39a</code></td><td class="tk"><i class="sw" style="background:#b1bfbd"></i><code title="#b1bfbd">#b1bfbd</code></td><td class="tk"><i class="sw" style="background:#a9b2d6"></i><code title="#a9b2d6">#a9b2d6</code></td></tr>
+      <tr><td class="tname"><code>--c-text-mute</code></td><td class="tk"><i class="sw" style="background:#6a7391"></i><code title="#6a7391">#6a7391</code></td><td class="tk"><i class="sw" style="background:#8a7c68"></i><code title="#8a7c68">#8a7c68</code></td><td class="tk"><i class="sw" style="background:#788583"></i><code title="#788583">#788583</code></td><td class="tk"><i class="sw" style="background:#6f779c"></i><code title="#6f779c">#6f779c</code></td></tr>
+      <tr><td class="tname"><code>--c-text-ink</code></td><td class="tk"><i class="sw" style="background:#0b0e19"></i><code title="#0b0e19">#0b0e19</code></td><td class="tk"><i class="sw" style="background:#171008"></i><code title="#171008">#171008</code></td><td class="tk"><i class="sw" style="background:#0e1112"></i><code title="#0e1112">#0e1112</code></td><td class="tk"><i class="sw" style="background:#0b0716"></i><code title="#0b0716">#0b0716</code></td></tr>
+
+      <tr class="grp"><th colspan="5">七、玻璃 3 档 + 遮罩 2 档</th></tr>
+      <tr><td class="tname"><code>--t-glass-1</code></td><td class="tk"><i class="sw" style="background:rgba(255, 255, 255, 0.045)"></i><code title="rgba(255, 255, 255, 0.045)">rgba(255, 255, 255, 0.045)</code></td><td class="tk"><i class="sw" style="background:rgba(255, 238, 206, 0.045)"></i><code title="rgba(255, 238, 206, 0.045)">rgba(255, 238, 206, 0.045)</code></td><td class="tk"><i class="sw" style="background:rgba(232, 246, 244, 0.045)"></i><code title="rgba(232, 246, 244, 0.045)">rgba(232, 246, 244, 0.045)</code></td><td class="tk"><i class="sw" style="background:rgba(190, 224, 255, 0.05)"></i><code title="rgba(190, 224, 255, 0.05)">rgba(190, 224, 255, 0.05)</code></td></tr>
+      <tr><td class="tname"><code>--t-glass-2</code></td><td class="tk"><i class="sw" style="background:rgba(255, 255, 255, 0.075)"></i><code title="rgba(255, 255, 255, 0.075)">rgba(255, 255, 255, 0.075)</code></td><td class="tk"><i class="sw" style="background:rgba(255, 238, 206, 0.075)"></i><code title="rgba(255, 238, 206, 0.075)">rgba(255, 238, 206, 0.075)</code></td><td class="tk"><i class="sw" style="background:rgba(232, 246, 244, 0.08)"></i><code title="rgba(232, 246, 244, 0.08)">rgba(232, 246, 244, 0.08)</code></td><td class="tk"><i class="sw" style="background:rgba(190, 224, 255, 0.08)"></i><code title="rgba(190, 224, 255, 0.08)">rgba(190, 224, 255, 0.08)</code></td></tr>
+      <tr><td class="tname"><code>--t-glass-3</code></td><td class="tk"><i class="sw" style="background:rgba(255, 255, 255, 0.12)"></i><code title="rgba(255, 255, 255, 0.12)">rgba(255, 255, 255, 0.12)</code></td><td class="tk"><i class="sw" style="background:rgba(255, 238, 206, 0.12)"></i><code title="rgba(255, 238, 206, 0.12)">rgba(255, 238, 206, 0.12)</code></td><td class="tk"><i class="sw" style="background:rgba(232, 246, 244, 0.13)"></i><code title="rgba(232, 246, 244, 0.13)">rgba(232, 246, 244, 0.13)</code></td><td class="tk"><i class="sw" style="background:rgba(190, 224, 255, 0.14)"></i><code title="rgba(190, 224, 255, 0.14)">rgba(190, 224, 255, 0.14)</code></td></tr>
+      <tr><td class="tname"><code>--t-scrim</code></td><td class="tk"><i class="sw" style="background:rgba(4, 5, 10, 0.72)"></i><code title="rgba(4, 5, 10, 0.72)">rgba(4, 5, 10, 0.72)</code></td><td class="tk"><i class="sw" style="background:rgba(18, 13, 8, 0.72)"></i><code title="rgba(18, 13, 8, 0.72)">rgba(18, 13, 8, 0.72)</code></td><td class="tk"><i class="sw" style="background:rgba(14, 17, 18, 0.72)"></i><code title="rgba(14, 17, 18, 0.72)">rgba(14, 17, 18, 0.72)</code></td><td class="tk"><i class="sw" style="background:rgba(11, 7, 22, 0.72)"></i><code title="rgba(11, 7, 22, 0.72)">rgba(11, 7, 22, 0.72)</code></td></tr>
+      <tr><td class="tname"><code>--t-scrim-heavy</code></td><td class="tk"><i class="sw" style="background:rgba(4, 5, 10, 0.9)"></i><code title="rgba(4, 5, 10, 0.9)">rgba(4, 5, 10, 0.9)</code></td><td class="tk"><i class="sw" style="background:rgba(18, 13, 8, 0.9)"></i><code title="rgba(18, 13, 8, 0.9)">rgba(18, 13, 8, 0.9)</code></td><td class="tk"><i class="sw" style="background:rgba(14, 17, 18, 0.9)"></i><code title="rgba(14, 17, 18, 0.9)">rgba(14, 17, 18, 0.9)</code></td><td class="tk"><i class="sw" style="background:rgba(11, 7, 22, 0.9)"></i><code title="rgba(11, 7, 22, 0.9)">rgba(11, 7, 22, 0.9)</code></td></tr>
+
+      <tr class="grp"><th colspan="5">八、发光预混 4 个</th></tr>
+      <tr><td class="tname"><code>--t-amber-glow</code></td><td class="tk"><i class="sw" style="background:rgba(255, 196, 107, 0.35)"></i><code title="rgba(255, 196, 107, 0.35)">rgba(255, 196, 107, 0.35)</code></td><td class="tk"><i class="sw" style="background:rgba(217, 164, 65, 0.35)"></i><code title="rgba(217, 164, 65, 0.35)">rgba(217, 164, 65, 0.35)</code></td><td class="tk"><i class="sw" style="background:rgba(127, 179, 168, 0.32)"></i><code title="rgba(127, 179, 168, 0.32)">rgba(127, 179, 168, 0.32)</code></td><td class="tk"><i class="sw" style="background:rgba(57, 230, 255, 0.35)"></i><code title="rgba(57, 230, 255, 0.35)">rgba(57, 230, 255, 0.35)</code></td></tr>
+      <tr><td class="tname"><code>--t-mint-glow</code></td><td class="tk"><i class="sw" style="background:rgba(88, 230, 217, 0.32)"></i><code title="rgba(88, 230, 217, 0.32)">rgba(88, 230, 217, 0.32)</code></td><td class="tk"><i class="sw" style="background:rgba(201, 183, 154, 0.30)"></i><code title="rgba(201, 183, 154, 0.30)">rgba(201, 183, 154, 0.30)</code></td><td class="tk"><i class="sw" style="background:rgba(147, 179, 201, 0.28)"></i><code title="rgba(147, 179, 201, 0.28)">rgba(147, 179, 201, 0.28)</code></td><td class="tk"><i class="sw" style="background:rgba(255, 94, 200, 0.32)"></i><code title="rgba(255, 94, 200, 0.32)">rgba(255, 94, 200, 0.32)</code></td></tr>
+      <tr><td class="tname"><code>--t-violet-glow</code></td><td class="tk"><i class="sw" style="background:rgba(169, 140, 255, 0.32)"></i><code title="rgba(169, 140, 255, 0.32)">rgba(169, 140, 255, 0.32)</code></td><td class="tk"><i class="sw" style="background:rgba(143, 196, 173, 0.30)"></i><code title="rgba(143, 196, 173, 0.30)">rgba(143, 196, 173, 0.30)</code></td><td class="tk"><i class="sw" style="background:rgba(200, 80, 60, 0.30)"></i><code title="rgba(200, 80, 60, 0.30)">rgba(200, 80, 60, 0.30)</code></td><td class="tk"><i class="sw" style="background:rgba(169, 123, 255, 0.32)"></i><code title="rgba(169, 123, 255, 0.32)">rgba(169, 123, 255, 0.32)</code></td></tr>
+      <tr><td class="tname"><code>--t-bad-glow</code></td><td class="tk"><i class="sw" style="background:rgba(255, 92, 124, 0.35)"></i><code title="rgba(255, 92, 124, 0.35)">rgba(255, 92, 124, 0.35)</code></td><td class="tk"><i class="sw" style="background:rgba(222, 122, 94, 0.35)"></i><code title="rgba(222, 122, 94, 0.35)">rgba(222, 122, 94, 0.35)</code></td><td class="tk"><i class="sw" style="background:rgba(224, 112, 127, 0.32)"></i><code title="rgba(224, 112, 127, 0.32)">rgba(224, 112, 127, 0.32)</code></td><td class="tk"><i class="sw" style="background:rgba(255, 77, 109, 0.35)"></i><code title="rgba(255, 77, 109, 0.35)">rgba(255, 77, 109, 0.35)</code></td></tr>
+
+      <tr class="grp"><th colspan="5">九、纹理 3 个（纯 CSS）</th></tr>
+      <tr><td class="tname"><code>--tex-groove</code></td><td class="tk"><code title="repeating-radial-gradient( circle at 50% 50%, rgba(255, 255, 255, 0.030) 0, rgba(255, 255, 255, 0.030) 1px, transparent 1px, transparent 4px )">repeating-radial-gradient( circle at 50% 50%, rgba(255, 255, 255, 0.030)…</code></td><td class="tk"><code title="repeating-radial-gradient( circle at 50% 50%, rgba(255, 224, 170, 0.032) 0, rgba(255, 224, 170, 0.032) 1px, transparent 1px, transparent 4px )">repeating-radial-gradient( circle at 50% 50%, rgba(255, 224, 170, 0.032)…</code></td><td class="tk"><code title="radial-gradient( 120% 90% at 50% 42%, rgba(127, 179, 168, 0.06), transparent 62% )">radial-gradient( 120% 90% at 50% 42%, rgba(127, 179, 168, 0.06), transpa…</code></td><td class="tk"><code title="repeating-linear-gradient( 90deg, rgba(57, 230, 255, 0.035) 0 1px, transparent 1px 5px )">repeating-linear-gradient( 90deg, rgba(57, 230, 255, 0.035) 0 1px, trans…</code></td></tr>
+      <tr><td class="tname"><code>--tex-specular</code></td><td class="tk"><code title="linear-gradient( 158deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 22%, transparent 46% )">linear-gradient( 158deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 25…</code></td><td class="tk"><code title="linear-gradient( 158deg, rgba(255, 232, 186, 0.11) 0%, rgba(255, 232, 186, 0.022) 22%, transparent 46% )">linear-gradient( 158deg, rgba(255, 232, 186, 0.11) 0%, rgba(255, 232, 18…</code></td><td class="tk"><code title="linear-gradient( 158deg, rgba(236, 250, 246, 0.09) 0%, rgba(236, 250, 246, 0.018) 22%, transparent 46% )">linear-gradient( 158deg, rgba(236, 250, 246, 0.09) 0%, rgba(236, 250, 24…</code></td><td class="tk"><code title="linear-gradient( 180deg, rgba(57, 230, 255, 0.10) 0%, rgba(255, 94, 200, 0.03) 26%, transparent 52% )">linear-gradient( 180deg, rgba(57, 230, 255, 0.10) 0%, rgba(255, 94, 200,…</code></td></tr>
+      <tr><td class="tname"><code>--tex-grain</code></td><td class="tk"><code title="repeating-linear-gradient( 92deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px )">repeating-linear-gradient( 92deg, rgba(255, 255, 255, 0.012) 0 1px, tran…</code></td><td class="tk"><code title="repeating-linear-gradient( 104deg, rgba(255, 206, 140, 0.016) 0 1.5px, transparent 1.5px 5px )">repeating-linear-gradient( 104deg, rgba(255, 206, 140, 0.016) 0 1.5px, t…</code></td><td class="tk"><code title="repeating-linear-gradient( 88deg, rgba(238, 248, 246, 0.014) 0 1px, transparent 1px 2.5px )">repeating-linear-gradient( 88deg, rgba(238, 248, 246, 0.014) 0 1px, tran…</code></td><td class="tk"><code title="repeating-linear-gradient( 90deg, rgba(255, 94, 200, 0.018) 0 2px, transparent 2px 7px )">repeating-linear-gradient( 90deg, rgba(255, 94, 200, 0.018) 0 2px, trans…</code></td></tr>
+
+      <tr class="grp"><th colspan="5">十、描边 4 个</th></tr>
+      <tr><td class="tname"><code>--br-hair</code></td><td class="tk"><code title="1px solid rgba(255, 255, 255, 0.10)">1px solid rgba(255, 255, 255, 0.10)</code></td><td class="tk"><code title="1px solid rgba(255, 226, 170, 0.10)">1px solid rgba(255, 226, 170, 0.10)</code></td><td class="tk"><code title="1px solid rgba(236, 250, 246, 0.16)">1px solid rgba(236, 250, 246, 0.16)</code></td><td class="tk"><code title="1px solid rgba(57, 230, 255, 0.14)">1px solid rgba(57, 230, 255, 0.14)</code></td></tr>
+      <tr><td class="tname"><code>--br-glass</code></td><td class="tk"><code title="1px solid var(--t-glass-3)">1px solid var(--t-glass-3)</code></td><td class="tk"><code title="1px solid var(--t-glass-3)">1px solid var(--t-glass-3)</code></td><td class="tk"><code title="1px solid var(--t-glass-3)">1px solid var(--t-glass-3)</code></td><td class="tk"><code title="1px solid var(--t-glass-3)">1px solid var(--t-glass-3)</code></td></tr>
+      <tr><td class="tname"><code>--br-amber</code></td><td class="tk"><code title="1px solid rgba(255, 196, 107, 0.55)">1px solid rgba(255, 196, 107, 0.55)</code></td><td class="tk"><code title="1px solid rgba(217, 164, 65, 0.55)">1px solid rgba(217, 164, 65, 0.55)</code></td><td class="tk"><code title="1px solid rgba(127, 179, 168, 0.6)">1px solid rgba(127, 179, 168, 0.6)</code></td><td class="tk"><code title="1px solid rgba(57, 230, 255, 0.6)">1px solid rgba(57, 230, 255, 0.6)</code></td></tr>
+      <tr><td class="tname"><code>--br-mint</code></td><td class="tk"><code title="1px solid rgba(88, 230, 217, 0.5)">1px solid rgba(88, 230, 217, 0.5)</code></td><td class="tk"><code title="1px solid rgba(201, 183, 154, 0.5)">1px solid rgba(201, 183, 154, 0.5)</code></td><td class="tk"><code title="1px solid rgba(147, 179, 201, 0.55)">1px solid rgba(147, 179, 201, 0.55)</code></td><td class="tk"><code title="1px solid rgba(255, 94, 200, 0.55)">1px solid rgba(255, 94, 200, 0.55)</code></td></tr>
+
+      <tr class="grp"><th colspan="5">十一、阴影 4 档 + 发光 2 个 + 焦点环</th></tr>
+      <tr><td class="tname"><code>--sh-1</code></td><td class="tk"><code title="0 1px 2px rgba(0, 0, 0, 0.4)">0 1px 2px rgba(0, 0, 0, 0.4)</code></td><td class="tk"><code title="0 1px 2px rgba(0, 0, 0, 0.45)">0 1px 2px rgba(0, 0, 0, 0.45)</code></td><td class="tk"><code title="0 1px 2px rgba(0, 0, 0, 0.4)">0 1px 2px rgba(0, 0, 0, 0.4)</code></td><td class="tk"><code title="0 1px 2px rgba(0, 0, 0, 0.5), 0 0 6px rgba(57, 230, 255, 0.22)">0 1px 2px rgba(0, 0, 0, 0.5), 0 0 6px rgba(57, 230, 255, 0.22)</code></td></tr>
+      <tr><td class="tname"><code>--sh-2</code></td><td class="tk"><code title="0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06)">0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06)</code></td><td class="tk"><code title="0 4px 14px rgba(12, 6, 1, 0.5), inset 0 1px 0 rgba(255, 226, 170, 0.07)">0 4px 14px rgba(12, 6, 1, 0.5), inset 0 1px 0 rgba(255, 226, 170, 0.07)</code></td><td class="tk"><code title="0 4px 14px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(236, 250, 246, 0.05)">0 4px 14px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(236, 250, 246, 0.05)</code></td><td class="tk"><code title="0 0 14px rgba(57, 230, 255, 0.18), inset 0 0 0 1px rgba(57, 230, 255, 0.16)">0 0 14px rgba(57, 230, 255, 0.18), inset 0 0 0 1px rgba(57, 230, 255, 0.…</code></td></tr>
+      <tr><td class="tname"><code>--sh-3</code></td><td class="tk"><code title="0 14px 38px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08)">0 14px 38px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08)</code></td><td class="tk"><code title="0 14px 38px rgba(12, 6, 1, 0.6), inset 0 1px 0 rgba(255, 226, 170, 0.09)">0 14px 38px rgba(12, 6, 1, 0.6), inset 0 1px 0 rgba(255, 226, 170, 0.09)</code></td><td class="tk"><code title="0 14px 38px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(236, 250, 246, 0.06)">0 14px 38px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(236, 250, 246, 0.06)</code></td><td class="tk"><code title="0 0 24px rgba(57, 230, 255, 0.20), 0 0 48px rgba(255, 94, 200, 0.10), inset 0 0 0 1px rgba(57, 230, 255, 0.20)">0 0 24px rgba(57, 230, 255, 0.20), 0 0 48px rgba(255, 94, 200, 0.10), in…</code></td></tr>
+      <tr><td class="tname"><code>--sh-4</code></td><td class="tk"><code title="0 28px 72px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1)">0 28px 72px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1)</code></td><td class="tk"><code title="0 28px 72px rgba(12, 6, 1, 0.7), inset 0 1px 0 rgba(255, 226, 170, 0.11)">0 28px 72px rgba(12, 6, 1, 0.7), inset 0 1px 0 rgba(255, 226, 170, 0.11)</code></td><td class="tk"><code title="0 28px 72px rgba(0, 0, 0, 0.62), inset 0 0 0 1px rgba(236, 250, 246, 0.07)">0 28px 72px rgba(0, 0, 0, 0.62), inset 0 0 0 1px rgba(236, 250, 246, 0.07)</code></td><td class="tk"><code title="0 0 36px rgba(57, 230, 255, 0.24), 0 0 72px rgba(255, 94, 200, 0.12), inset 0 0 0 1px rgba(57, 230, 255, 0.24)">0 0 36px rgba(57, 230, 255, 0.24), 0 0 72px rgba(255, 94, 200, 0.12), in…</code></td></tr>
+      <tr><td class="tname"><code>--sh-glow-amber</code></td><td class="tk"><code title="0 0 18px var(--t-amber-glow)">0 0 18px var(--t-amber-glow)</code></td><td class="tk"><code title="0 0 18px var(--t-amber-glow)">0 0 18px var(--t-amber-glow)</code></td><td class="tk"><code title="0 0 18px var(--t-amber-glow)">0 0 18px var(--t-amber-glow)</code></td><td class="tk"><code title="0 0 18px var(--t-amber-glow)">0 0 18px var(--t-amber-glow)</code></td></tr>
+      <tr><td class="tname"><code>--sh-glow-mint</code></td><td class="tk"><code title="0 0 18px var(--t-mint-glow)">0 0 18px var(--t-mint-glow)</code></td><td class="tk"><code title="0 0 18px var(--t-mint-glow)">0 0 18px var(--t-mint-glow)</code></td><td class="tk"><code title="0 0 18px var(--t-mint-glow)">0 0 18px var(--t-mint-glow)</code></td><td class="tk"><code title="0 0 18px var(--t-mint-glow)">0 0 18px var(--t-mint-glow)</code></td></tr>
+      <tr><td class="tname"><code>--sh-focus</code></td><td class="tk"><code title="0 0 0 2px var(--c-ink-800), 0 0 0 4px var(--c-amber-300)">0 0 0 2px var(--c-ink-800), 0 0 0 4px var(--c-amber-300)</code></td><td class="tk"><code title="0 0 0 2px var(--c-ink-800), 0 0 0 4px var(--c-amber-300)">0 0 0 2px var(--c-ink-800), 0 0 0 4px var(--c-amber-300)</code></td><td class="tk"><code title="0 0 0 2px var(--c-ink-800), 0 0 0 4px var(--c-amber-300)">0 0 0 2px var(--c-ink-800), 0 0 0 4px var(--c-amber-300)</code></td><td class="tk"><code title="0 0 0 2px var(--c-ink-800), 0 0 0 4px var(--c-amber-300)">0 0 0 2px var(--c-ink-800), 0 0 0 4px var(--c-amber-300)</code></td></tr>
+
+      <tr class="grp"><th colspan="5">十二、圆角与切角</th></tr>
+      <tr><td class="tname"><code>--r-xs</code></td><td class="tk"><code title="3px">3px</code></td><td class="tk"><code title="3px">3px</code></td><td class="tk"><code title="2px">2px</code></td><td class="tk"><code title="0">0</code></td></tr>
+      <tr><td class="tname"><code>--r-sm</code></td><td class="tk"><code title="6px">6px</code></td><td class="tk"><code title="6px">6px</code></td><td class="tk"><code title="4px">4px</code></td><td class="tk"><code title="0">0</code></td></tr>
+      <tr><td class="tname"><code>--r-md</code></td><td class="tk"><code title="10px">10px</code></td><td class="tk"><code title="10px">10px</code></td><td class="tk"><code title="7px">7px</code></td><td class="tk"><code title="0">0</code></td></tr>
+      <tr><td class="tname"><code>--r-lg</code></td><td class="tk"><code title="14px">14px</code></td><td class="tk"><code title="14px">14px</code></td><td class="tk"><code title="10px">10px</code></td><td class="tk"><code title="0">0</code></td></tr>
+      <tr><td class="tname"><code>--r-xl</code></td><td class="tk"><code title="20px">20px</code></td><td class="tk"><code title="20px">20px</code></td><td class="tk"><code title="14px">14px</code></td><td class="tk"><code title="0">0</code></td></tr>
+      <tr><td class="tname"><code>--r-pill</code></td><td class="tk"><code title="999px">999px</code></td><td class="tk"><code title="999px">999px</code></td><td class="tk"><code title="999px">999px</code></td><td class="tk"><code title="999px">999px</code></td></tr>
+      <tr><td class="tname"><code>--shard</code></td><td class="tk"><code title="polygon( 16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px )">polygon( 16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%,…</code></td><td class="tk"><code title="polygon( 16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px )">polygon( 16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%,…</code></td><td class="tk"><code title="polygon( 2px 0, 100% 0, 100% calc(100% - 2px), calc(100% - 2px) 100%, 0 100%, 0 2px )">polygon( 2px 0, 100% 0, 100% calc(100% - 2px), calc(100% - 2px) 100%, 0 …</code></td><td class="tk"><code title="none">none</code></td></tr>
+      <tr><td class="tname"><code>--shard-sm</code></td><td class="tk"><code title="polygon( 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px )">polygon( 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%,…</code></td><td class="tk"><code title="polygon( 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px )">polygon( 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%,…</code></td><td class="tk"><code title="polygon( 1px 0, 100% 0, 100% calc(100% - 1px), calc(100% - 1px) 100%, 0 100%, 0 1px )">polygon( 1px 0, 100% 0, 100% calc(100% - 1px), calc(100% - 1px) 100%, 0 …</code></td><td class="tk"><code title="none">none</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2><span class="idx">04</span>对比度实测 · 令牌级（52 项 / 每套）</h2>
+<p class="lede">方法：WCAG 2.x 相对亮度；前景先按 alpha 合成到背景，再算比值（不估、不取整到整数）。
+  门槛：正文 ≥ 4.5:1，大字（≥24px 或 ≥18.66px+bold）≥ 3:1，非文字（焦点环）≥ 3:1。
+  <b>绿色 = 达标，红色 = 未达标，灰色 = 系统口径豁免</b>（<code>--c-text-mute</code> 只允许用于禁用/装饰，见 tokens.css 注释）。</p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th style="min-width:280px">检查项（前景 on 背景）</th><th>琉璃留声（基线）</th><th>黄铜留声机</th><th>水墨青瓷</th><th>频谱霓虹</th></tr></thead>
+    <tbody>
+      <tr><td>正文 --c-text on --c-ink-900</td><td class="num ok">18.70<span class="need">/4.5</span></td><td class="num ok">16.60<span class="need">/4.5</span></td><td class="num ok">17.03<span class="need">/4.5</span></td><td class="num ok">18.14<span class="need">/4.5</span></td></tr>
+      <tr><td>次要文字 --c-text-dim on --c-ink-900</td><td class="num ok">9.45<span class="need">/4.5</span></td><td class="num ok">9.39<span class="need">/4.5</span></td><td class="num ok">9.98<span class="need">/4.5</span></td><td class="num ok">9.49<span class="need">/4.5</span></td></tr>
+      <tr><td>正文 --c-text on --c-ink-800</td><td class="num ok">18.25<span class="need">/4.5</span></td><td class="num ok">16.20<span class="need">/4.5</span></td><td class="num ok">16.38<span class="need">/4.5</span></td><td class="num ok">17.90<span class="need">/4.5</span></td></tr>
+      <tr><td>次要文字 --c-text-dim on --c-ink-800</td><td class="num ok">9.23<span class="need">/4.5</span></td><td class="num ok">9.16<span class="need">/4.5</span></td><td class="num ok">9.61<span class="need">/4.5</span></td><td class="num ok">9.37<span class="need">/4.5</span></td></tr>
+      <tr><td>正文 --c-text on --c-ink-700</td><td class="num ok">17.67<span class="need">/4.5</span></td><td class="num ok">15.76<span class="need">/4.5</span></td><td class="num ok">15.80<span class="need">/4.5</span></td><td class="num ok">17.60<span class="need">/4.5</span></td></tr>
+      <tr><td>次要文字 --c-text-dim on --c-ink-700</td><td class="num ok">8.93<span class="need">/4.5</span></td><td class="num ok">8.92<span class="need">/4.5</span></td><td class="num ok">9.27<span class="need">/4.5</span></td><td class="num ok">9.21<span class="need">/4.5</span></td></tr>
+      <tr><td>正文 --c-text on --c-ink-600</td><td class="num ok">16.99<span class="need">/4.5</span></td><td class="num ok">15.04<span class="need">/4.5</span></td><td class="num ok">14.85<span class="need">/4.5</span></td><td class="num ok">16.97<span class="need">/4.5</span></td></tr>
+      <tr><td>次要文字 --c-text-dim on --c-ink-600</td><td class="num ok">8.59<span class="need">/4.5</span></td><td class="num ok">8.51<span class="need">/4.5</span></td><td class="num ok">8.71<span class="need">/4.5</span></td><td class="num ok">8.88<span class="need">/4.5</span></td></tr>
+      <tr><td>正文 --c-text on --c-ink-500</td><td class="num ok">15.86<span class="need">/4.5</span></td><td class="num ok">13.71<span class="need">/4.5</span></td><td class="num ok">13.53<span class="need">/4.5</span></td><td class="num ok">16.19<span class="need">/4.5</span></td></tr>
+      <tr><td>次要文字 --c-text-dim on --c-ink-500</td><td class="num ok">8.02<span class="need">/4.5</span></td><td class="num ok">7.75<span class="need">/4.5</span></td><td class="num ok">7.93<span class="need">/4.5</span></td><td class="num ok">8.47<span class="need">/4.5</span></td></tr>
+      <tr><td>正文 --c-text on --c-ink-400</td><td class="num ok">14.29<span class="need">/4.5</span></td><td class="num ok">12.15<span class="need">/4.5</span></td><td class="num ok">12.69<span class="need">/4.5</span></td><td class="num ok">15.01<span class="need">/4.5</span></td></tr>
+      <tr><td>次要文字 --c-text-dim on --c-ink-400</td><td class="num ok">7.23<span class="need">/4.5</span></td><td class="num ok">6.87<span class="need">/4.5</span></td><td class="num ok">7.44<span class="need">/4.5</span></td><td class="num ok">7.85<span class="need">/4.5</span></td></tr>
+      <tr><td>正文 on 卡片玻璃（glass-2 over ink-600）</td><td class="num ok">14.06<span class="need">/4.5</span></td><td class="num ok">12.42<span class="need">/4.5</span></td><td class="num ok">11.91<span class="need">/4.5</span></td><td class="num ok">14.38<span class="need">/4.5</span></td></tr>
+      <tr><td>次要文字 on 卡片玻璃</td><td class="num ok">7.11<span class="need">/4.5</span></td><td class="num ok">7.02<span class="need">/4.5</span></td><td class="num ok">6.98<span class="need">/4.5</span></td><td class="num ok">7.52<span class="need">/4.5</span></td></tr>
+      <tr><td>正文 on 悬停玻璃（glass-3 over ink-400）</td><td class="num ok">9.83<span class="need">/4.5</span></td><td class="num ok">8.55<span class="need">/4.5</span></td><td class="num ok">8.60<span class="need">/4.5</span></td><td class="num ok">10.51<span class="need">/4.5</span></td></tr>
+      <tr><td>次要文字 on 悬停玻璃</td><td class="num ok">4.97<span class="need">/4.5</span></td><td class="num ok">4.84<span class="need">/4.5</span></td><td class="num ok">5.04<span class="need">/4.5</span></td><td class="num ok">5.50<span class="need">/4.5</span></td></tr>
+      <tr><td>正文 on 模态遮罩（scrim over ink-700）</td><td class="num ok">18.42<span class="need">/4.5</span></td><td class="num ok">16.38<span class="need">/4.5</span></td><td class="num ok">16.71<span class="need">/4.5</span></td><td class="num ok">17.99<span class="need">/4.5</span></td></tr>
+      <tr><td>次要文字 on 模态遮罩</td><td class="num ok">9.31<span class="need">/4.5</span></td><td class="num ok">9.27<span class="need">/4.5</span></td><td class="num ok">9.80<span class="need">/4.5</span></td><td class="num ok">9.42<span class="need">/4.5</span></td></tr>
+      <tr><td>正文 on 结算遮罩（scrim-heavy over ink-700）</td><td class="num ok">18.60<span class="need">/4.5</span></td><td class="num ok">16.53<span class="need">/4.5</span></td><td class="num ok">16.92<span class="need">/4.5</span></td><td class="num ok">18.09<span class="need">/4.5</span></td></tr>
+      <tr><td>次要文字 on 结算遮罩</td><td class="num ok">9.40<span class="need">/4.5</span></td><td class="num ok">9.35<span class="need">/4.5</span></td><td class="num ok">9.92<span class="need">/4.5</span></td><td class="num ok">9.47<span class="need">/4.5</span></td></tr>
+      <tr><td>正文 on 琥珀 12% 染色底</td><td class="num ok">13.32<span class="need">/4.5</span></td><td class="num ok">12.15<span class="need">/4.5</span></td><td class="num ok">11.98<span class="need">/4.5</span></td><td class="num ok">13.34<span class="need">/4.5</span></td></tr>
+      <tr><td>次要文字 on 琥珀 12% 染色底</td><td class="num ok">6.73<span class="need">/4.5</span></td><td class="num ok">6.88<span class="need">/4.5</span></td><td class="num ok">7.02<span class="need">/4.5</span></td><td class="num ok">6.98<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-amber-300 当文字 on --c-ink-800</td><td class="num ok">12.65<span class="need">/4.5</span></td><td class="num ok">8.38<span class="need">/4.5</span></td><td class="num ok">7.75<span class="need">/4.5</span></td><td class="num ok">13.02<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-amber-300 当文字 on --c-ink-600</td><td class="num ok">11.77<span class="need">/4.5</span></td><td class="num ok">7.78<span class="need">/4.5</span></td><td class="num ok">7.02<span class="need">/4.5</span></td><td class="num ok">12.34<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-amber-300 当文字 on 卡片玻璃</td><td class="num ok">9.74<span class="need">/4.5</span></td><td class="num ok">6.42<span class="need">/4.5</span></td><td class="num ok">5.63<span class="need">/4.5</span></td><td class="num ok">10.46<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-mint-300 当文字 on --c-ink-800</td><td class="num ok">13.00<span class="need">/4.5</span></td><td class="num ok">9.63<span class="need">/4.5</span></td><td class="num ok">8.28<span class="need">/4.5</span></td><td class="num ok">8.39<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-mint-300 当文字 on --c-ink-600</td><td class="num ok">12.10<span class="need">/4.5</span></td><td class="num ok">8.94<span class="need">/4.5</span></td><td class="num ok">7.51<span class="need">/4.5</span></td><td class="num ok">7.95<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-mint-300 当文字 on 卡片玻璃</td><td class="num ok">10.02<span class="need">/4.5</span></td><td class="num ok">7.38<span class="need">/4.5</span></td><td class="num ok">6.02<span class="need">/4.5</span></td><td class="num ok">6.74<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-violet-300 当文字 on --c-ink-800</td><td class="num ok">7.46<span class="need">/4.5</span></td><td class="num ok">9.58<span class="need">/4.5</span></td><td class="num ok">6.36<span class="need">/4.5</span></td><td class="num ok">6.51<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-violet-300 当文字 on --c-ink-600</td><td class="num ok">6.94<span class="need">/4.5</span></td><td class="num ok">8.89<span class="need">/4.5</span></td><td class="num ok">5.77<span class="need">/4.5</span></td><td class="num ok">6.17<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-violet-300 当文字 on 卡片玻璃</td><td class="num ok">5.75<span class="need">/4.5</span></td><td class="num ok">7.34<span class="need">/4.5</span></td><td class="num ok">4.62<span class="need">/4.5</span></td><td class="num ok">5.23<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-amber-200（大字）on ink-800</td><td class="num ok">14.62<span class="need">/3</span></td><td class="num ok">11.88<span class="need">/3</span></td><td class="num ok">12.92<span class="need">/3</span></td><td class="num ok">15.33<span class="need">/3</span></td></tr>
+      <tr><td>--c-mint-200（大字）on ink-800</td><td class="num ok">15.32<span class="need">/3</span></td><td class="num ok">12.41<span class="need">/3</span></td><td class="num ok">11.80<span class="need">/3</span></td><td class="num ok">13.23<span class="need">/3</span></td></tr>
+      <tr><td>--c-violet-200（大字）on ink-800</td><td class="num ok">11.05<span class="need">/3</span></td><td class="num ok">12.78<span class="need">/3</span></td><td class="num ok">9.29<span class="need">/3</span></td><td class="num ok">11.78<span class="need">/3</span></td></tr>
+      <tr><td>--c-good on --c-ink-800</td><td class="num ok">11.71<span class="need">/4.5</span></td><td class="num ok">9.22<span class="need">/4.5</span></td><td class="num ok">9.08<span class="need">/4.5</span></td><td class="num ok">15.06<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-good on --c-ink-600</td><td class="num ok">10.90<span class="need">/4.5</span></td><td class="num ok">8.56<span class="need">/4.5</span></td><td class="num ok">8.23<span class="need">/4.5</span></td><td class="num ok">14.27<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-good on 卡片玻璃</td><td class="num ok">9.02<span class="need">/4.5</span></td><td class="num ok">7.07<span class="need">/4.5</span></td><td class="num ok">6.60<span class="need">/4.5</span></td><td class="num ok">12.10<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-warn on --c-ink-800</td><td class="num ok">11.66<span class="need">/4.5</span></td><td class="num ok">8.67<span class="need">/4.5</span></td><td class="num ok">8.11<span class="need">/4.5</span></td><td class="num ok">13.59<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-warn on --c-ink-600</td><td class="num ok">10.86<span class="need">/4.5</span></td><td class="num ok">8.05<span class="need">/4.5</span></td><td class="num ok">7.35<span class="need">/4.5</span></td><td class="num ok">12.88<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-warn on 卡片玻璃</td><td class="num ok">8.99<span class="need">/4.5</span></td><td class="num ok">6.65<span class="need">/4.5</span></td><td class="num ok">5.90<span class="need">/4.5</span></td><td class="num ok">10.91<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-bad on --c-ink-800</td><td class="num ok">6.70<span class="need">/4.5</span></td><td class="num ok">6.33<span class="need">/4.5</span></td><td class="num ok">6.94<span class="need">/4.5</span></td><td class="num ok">6.11<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-bad on --c-ink-600</td><td class="num ok">6.23<span class="need">/4.5</span></td><td class="num ok">5.88<span class="need">/4.5</span></td><td class="num ok">6.29<span class="need">/4.5</span></td><td class="num ok">5.79<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-bad on 卡片玻璃</td><td class="num ok">5.16<span class="need">/4.5</span></td><td class="num ok">4.85<span class="need">/4.5</span></td><td class="num ok">5.04<span class="need">/4.5</span></td><td class="num ok">4.90<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-text-ink on --c-amber-300</td><td class="num ok">12.24<span class="need">/4.5</span></td><td class="num ok">8.38<span class="need">/4.5</span></td><td class="num ok">8.05<span class="need">/4.5</span></td><td class="num ok">13.20<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-text-ink on --c-mint-300</td><td class="num ok">12.59<span class="need">/4.5</span></td><td class="num ok">9.63<span class="need">/4.5</span></td><td class="num ok">8.61<span class="need">/4.5</span></td><td class="num ok">8.50<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-text-ink on --c-violet-300</td><td class="num ok">7.22<span class="need">/4.5</span></td><td class="num ok">9.58<span class="need">/4.5</span></td><td class="num ok">6.61<span class="need">/4.5</span></td><td class="num ok">6.59<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-text-ink on --c-amber-200</td><td class="num ok">14.15<span class="need">/4.5</span></td><td class="num ok">11.88<span class="need">/4.5</span></td><td class="num ok">13.42<span class="need">/4.5</span></td><td class="num ok">15.53<span class="need">/4.5</span></td></tr>
+      <tr><td>焦点环琥珀 on ink-800（WCAG 1.4.11）</td><td class="num ok">12.65<span class="need">/3</span></td><td class="num ok">8.38<span class="need">/3</span></td><td class="num ok">7.75<span class="need">/3</span></td><td class="num ok">13.02<span class="need">/3</span></td></tr>
+      <tr><td>焦点环琥珀 on ink-600</td><td class="num ok">11.77<span class="need">/3</span></td><td class="num ok">7.78<span class="need">/3</span></td><td class="num ok">7.02<span class="need">/3</span></td><td class="num ok">12.34<span class="need">/3</span></td></tr>
+      <tr><td>分隔线 ink-300 on ink-600</td><td class="num ok">1.43<span class="need">/1.3</span></td><td class="num ok">1.55<span class="need">/1.3</span></td><td class="num ok">1.58<span class="need">/1.3</span></td><td class="num ok">1.31<span class="need">/1.3</span></td></tr>
+      <tr><td>--c-text-mute on ink-800（豁免：禁用/装饰专用）</td><td class="num ex">4.24<span class="need">/4.5</span></td><td class="num ex">4.63<span class="need">/4.5</span></td><td class="num ex">4.76<span class="need">/4.5</span></td><td class="num ex">4.48<span class="need">/4.5</span></td></tr>
+      <tr><td>--c-text-mute on ink-600（豁免：禁用/装饰专用）</td><td class="num ex">3.94<span class="need">/4.5</span></td><td class="num ex">4.30<span class="need">/4.5</span></td><td class="num ex">4.32<span class="need">/4.5</span></td><td class="num ex">4.25<span class="need">/4.5</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="lede" style="margin-top:14px">四套汇总（令牌级最低正文比值 / 渲染态 3 屏最低比值 / 渲染态失败段数 / console error / 换肤 layout shift / 几何差异）：</p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>主题</th><th>令牌级最低正文</th><th>渲染态最低</th><th>渲染态失败</th><th>console.error</th><th>layout shift</th><th>重排</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>琉璃留声（基线）</b><br><code>glass-amber</code></td>
+        <td class="num ok">4.97<span class="need">:1</span></td>
+        <td class="num ok">5.28<span class="need">:1</span></td>
+        <td class="num ok">0</td>
+        <td class="num ok">0</td>
+        <td class="num ok">0</td>
+        <td class="num ok">0 处</td>
+      </tr>
+      <tr>
+        <td><b>黄铜留声机</b><br><code>brass-gramophone</code></td>
+        <td class="num ok">4.84<span class="need">:1</span></td>
+        <td class="num ok">4.90<span class="need">:1</span></td>
+        <td class="num ok">0</td>
+        <td class="num ok">0</td>
+        <td class="num ok">0</td>
+        <td class="num ok">0 处</td>
+      </tr>
+      <tr>
+        <td><b>水墨青瓷</b><br><code>ink-porcelain</code></td>
+        <td class="num ok">4.62<span class="need">:1</span></td>
+        <td class="num ok">4.96<span class="need">:1</span></td>
+        <td class="num ok">0</td>
+        <td class="num ok">0</td>
+        <td class="num ok">0</td>
+        <td class="num ok">0 处</td>
+      </tr>
+      <tr>
+        <td><b>频谱霓虹</b><br><code>neon-spectrum</code></td>
+        <td class="num ok">4.9<span class="need">:1</span></td>
+        <td class="num ok">4.79<span class="need">:1</span></td>
+        <td class="num ok">0</td>
+        <td class="num ok">0</td>
+        <td class="num ok">0</td>
+        <td class="num ok">0 处</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2><span class="idx">05</span>对比度实测 · 渲染态（每套 × 3 屏）</h2>
+<p class="lede">这次不是算令牌，而是<b>在真实页面里</b>用 <code>window.__QA.collect()</code> 取每一段可见文字的
+  computed 前景色 × 祖先不透明度链，再合成 CSS 祖先背景链算比值（含 alpha 合成；不含纹理/发光叠层的像素级影响，
+  所以比令牌级略低一点）。门槛同上：4.5:1 / 大字 3:1。被遮挡、低不透明、渐变字、aria-hidden 的元素按验收器口径跳过。</p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>主题</th><th>标题页</th><th>结算页</th><th>调音台</th></tr></thead>
+    <tbody>
+      <tr><td><b>琉璃留声（基线）</b><br><code>glass-amber</code></td><td class="num ok">11 段<br><b>9.45</b><span class="need">:1</span><br><span class="who">#ui-title &gt; div.s-title__left:nth-of-type(1) &gt; div.s-brand.s-brand--vert &gt; span.s-brand__meta:nth-of-type(3)</span></td><td class="num ok">70 段<br><b>5.28</b><span class="need">:1</span><br><span class="who">div.s-res &gt; div.s-res__data:nth-of-type(2) &gt; div.s-res__ringrow:nth-of-type(2) &gt; div.s-res__judges:nth-of-type(2) &gt; div.s-judge.s-judge--miss:nth-of-type(3) &gt; span.s-judge__name:nth-of-type(1)</span></td><td class="num ok">66 段<br><b>6.59</b><span class="need">:1</span><br><span class="who">#memory &gt; div.paper-row.paper-row--mute:nth-of-type(2)</span></td></tr>
+      <tr><td><b>黄铜留声机</b><br><code>brass-gramophone</code></td><td class="num ok">11 段<br><b>8.38</b><span class="need">:1</span><br><span class="who">#ui-title &gt; nav.s-menu.is-in &gt; button.s-menu__item.s-menu__item--primary:nth-of-type(1)</span></td><td class="num ok">70 段<br><b>4.90</b><span class="need">:1</span><br><span class="who">div.s-res &gt; div.s-res__data:nth-of-type(2) &gt; div.s-res__ringrow:nth-of-type(2) &gt; div.s-res__judges:nth-of-type(2) &gt; div.s-judge.s-judge--miss:nth-of-type(3) &gt; span.s-judge__name:nth-of-type(1)</span></td><td class="num ok">66 段<br><b>5.54</b><span class="need">:1</span><br><span class="who">#build-tag</span></td></tr>
+      <tr><td><b>水墨青瓷</b><br><code>ink-porcelain</code></td><td class="num ok">11 段<br><b>8.05</b><span class="need">:1</span><br><span class="who">#ui-title &gt; div.s-title__left:nth-of-type(1) &gt; div.s-brand.s-brand--vert &gt; span.s-brand__word:nth-of-type(1)</span></td><td class="num ok">70 段<br><b>5.29</b><span class="need">:1</span><br><span class="who">div.s-res &gt; div.s-res__data:nth-of-type(2) &gt; div.s-res__ringrow:nth-of-type(2) &gt; div.s-res__judges:nth-of-type(2) &gt; div.s-judge.s-judge--miss:nth-of-type(3) &gt; span.s-judge__name:nth-of-type(1)</span></td><td class="num ok">66 段<br><b>4.96</b><span class="need">:1</span><br><span class="who">#build-tag</span></td></tr>
+      <tr><td><b>频谱霓虹</b><br><code>neon-spectrum</code></td><td class="num ok">11 段<br><b>8.50</b><span class="need">:1</span><br><span class="who">#ui-title &gt; div.s-title__left:nth-of-type(1) &gt; div.s-brand.s-brand--vert &gt; span.s-brand__zh:nth-of-type(2)</span></td><td class="num ok">70 段<br><b>4.85</b><span class="need">:1</span><br><span class="who">div.s-res &gt; div.s-res__data:nth-of-type(2) &gt; div.s-res__ringrow:nth-of-type(2) &gt; div.s-res__judges:nth-of-type(2) &gt; div.s-judge.s-judge--miss:nth-of-type(3) &gt; span.s-judge__name:nth-of-type(1)</span></td><td class="num ok">66 段<br><b>4.79</b><span class="need">:1</span><br><span class="who">#build-tag</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="lede">（单元格 = 受检文字段数 / 最低比值 / 最低比值所在元素；四套 × 三屏均无失败段。）</p>
+
+<h2><span class="idx">06</span>切换质量：无闪烁、无重排、基线像素一致</h2>
+<div class="grid2">
+  <div>
+    <div class="risk okbox">
+      <h4>① 无重排（几何指纹逐屏比对）</h4>
+      <ul class="ev">
+<li><code>标题页</code>：零差异（滚动尺寸 + 关键元素包围盒全部一致）</li>
+<li><code>结算页</code>：零差异（滚动尺寸 + 关键元素包围盒全部一致）</li>
+<li><code>调音台</code>：零差异（滚动尺寸 + 关键元素包围盒全部一致）</li>
+        <li>比对项：<code>scrollWidth/scrollHeight/clientWidth/clientHeight</code> + 11 个关键节点的包围盒（容差 0.75px）。</li>
+        <li>换肤期间 <code>layout-shift</code> 观察器记录：四套全部 <b>0 / 0 / 0 / 0</b> 次（= 0）。</li>
+      </ul>
+    </div>
+    <div class="risk okbox">
+      <h4>② 无闪烁（首帧时序，重载后实测）</h4>
+      <ul class="ev">
+        <li>主题应用时刻 <b>108.5 ms</b>；first-paint <b>192 ms</b>；
+          FCP <b>192 ms</b> → 主题比首帧早 <b>83.5 ms</b>，
+          <code>themeAppliedBeforePaint = true</code>。</li>
+        <li>重载后 <code>data-ui-theme</code> = <code>brass-gramophone</code>，localStorage = <code>brass-gramophone</code>（持久化生效）。</li>
+        <li>四套样式表在切换前已全部加载（<code>sheetsAllLoaded = true</code>），切换零网络请求。</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div class="risk okbox">
+      <h4>③ glass-amber 与基线"像素级一致"（冻结动效后）</h4>
+      <p style="color:var(--c-text-dim);font-size:12.5px;margin:0 0 8px">
+        把所有 CSS/WAAPI 动画 <code>pause()</code> 并隐藏 3D canvas（两侧同样处理），此时两次截图之间唯一变量就是主题属性：</p>
+      <ul class="ev">
+<li><code>标题页</code>：基准 vs glass-amber <b>0 / 1296000</b> 像素不同（0.000%，maxΔ=0）</li>
+<li><code>结算页</code>：基准 vs glass-amber <b>42 / 1296000</b> 像素不同（0.003%，maxΔ=26）</li>
+<li><code>调音台</code>：基准 vs glass-amber <b>0 / 1296000</b> 像素不同（0.000%，maxΔ=0）</li>
+      </ul>
+      <p style="color:var(--c-text-mute);font-size:11.5px;margin:8px 0 0">
+        不冻结动效时的同一比对（含 3D 环流/呼吸动画的中间帧）：</p>
+      <ul class="ev">
+<li><code>标题页</code>：0 / 1296000（0.000%）</li>
+<li><code>结算页</code>：14620 / 1296000（1.128%）</li>
+<li><code>调音台</code>：14336 / 1296000（1.106%）</li>
+        <li>噪声地板（同一主题连拍两次，说明上面那些差异是动画而非主题）：</li>
+<li><code>标题页</code>：同一主题连拍两次 <b>0 / 1296000</b>（0.000%，maxΔ=0）</li>
+<li><code>结算页</code>：同一主题连拍两次 <b>10256 / 1296000</b>（0.791%，maxΔ=238）</li>
+<li><code>调音台</code>：同一主题连拍两次 <b>14336 / 1296000</b>（1.106%，maxΔ=249）</li>
+      </ul>
+    </div>
+    <div class="risk okbox">
+      <h4>④ 四套之间确实换了（非"只改了属性没生效"）</h4>
+      <ul class="ev">
+<li><code>标题页 · 黄铜留声机</code>：100.000% 像素不同，maxΔ=113</li>
+<li><code>标题页 · 水墨青瓷</code>：100.000% 像素不同，maxΔ=138</li>
+<li><code>标题页 · 频谱霓虹</code>：100.000% 像素不同，maxΔ=236</li>
+<li><code>结算页 · 黄铜留声机</code>：100.000% 像素不同，maxΔ=114</li>
+<li><code>结算页 · 水墨青瓷</code>：100.000% 像素不同，maxΔ=148</li>
+<li><code>结算页 · 频谱霓虹</code>：99.998% 像素不同，maxΔ=227</li>
+<li><code>调音台 · 黄铜留声机</code>：100.000% 像素不同，maxΔ=114</li>
+<li><code>调音台 · 水墨青瓷</code>：100.000% 像素不同，maxΔ=138</li>
+<li><code>调音台 · 频谱霓虹</code>：100.000% 像素不同，maxΔ=227</li>
+        <li>每套 <code>--c-amber-300</code> 的实际计算值：<code>glass-amber=#ffc46b</code>，<code>brass-gramophone=#d9a441</code>，<code>ink-porcelain=#7fb3a8</code>，<code>neon-spectrum=#39e6ff</code></li>
+        <li>glass-amber 的令牌向量与 <code>tokens.css</code> 基线<b>逐令牌完全一致</b>（差异 0 条）。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h2><span class="idx">07</span>API 与接入方式</h2>
+<p class="lede">Lead 只需在 <code>index.html</code> 加一行（<code>&lt;script type="module" src="./ui/theme-loader.js"&gt;&lt;/script&gt;</code>），
+  其余自安装：注入四套 <code>&lt;link&gt;</code>、恢复上次主题、把 API 合并到 <code>window.__ui</code>（与 shell.js 的 API 共存，不覆盖）。</p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th style="min-width:280px">调用</th><th>返回 / 行为</th></tr></thead>
+    <tbody>
+      <tr><td><code>__ui.setTheme('brass-gramophone')</code></td><td>返回 <code>boolean</code>；成功即改属性 + 持久化 + 派发 <code>ui:themechange</code></td></tr>
+      <tr><td><code>__ui.setTheme('no-such-theme')</code></td><td>返回 <code>false</code>，<b>不抛错、不改变现状</b>（实测 threw=false，主题仍为 glass-amber）</td></tr>
+      <tr><td><code>__ui.themes()</code></td><td><code>[&quot;glass-amber&quot;,&quot;brass-gramophone&quot;,&quot;ink-porcelain&quot;,&quot;neon-spectrum&quot;]</code>（新数组，改它不影响内部）</td></tr>
+      <tr><td><code>__ui.theme()</code></td><td>当前主题名</td></tr>
+      <tr><td><code>__ui.themeInfo()</code></td><td>附加：<code>[{name,label,zh}]</code>，方便做选择器 UI</td></tr>
+      <tr><td>持久化键</td><td><code>elexplorer.ui-theme</code>（读写均 try/catch，隐私模式/配额满也不会崩）</td></tr>
+      <tr><td>与既有 <code>window.__ui</code> 的关系</td><td>用属性访问器串接：{&quot;showTitle&quot;:&quot;function&quot;,&quot;showResults&quot;:&quot;function&quot;,&quot;qa&quot;:true} —— shell.js 的原 API 全在，<code>__ui.__qa</code> 也在</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2><span class="idx">08</span>实现中发现的"某套主题会破坏某个既有设计"（必须报，不藏）</h2>
+
+<div class="risk">
+  <h4>1. neon-spectrum：发光阴影会被 <code>clip-path: var(--shard)</code> 一刀切断</h4>
+  <p>components/screens/adventure 的切角面板靠 <code>clip-path: var(--shard)</code> 造型，而 <b>clip-path 会同时裁掉 box-shadow</b>。
+    本主题的"阴影"全是辉光，若沿用 16px 多边形，所有面板的发光在边缘会被切平、看起来"发光消失了"。</p>
+  <p><b>处理：</b>该主题把 <code>--shard / --shard-sm</code> 置为 <code>none</code>（同时满足"全直角"要求）。
+    <b>副作用：</b>原本依赖 shard 裁剪溢出的元素不再裁剪，四角描边/角部装饰的溢出需人眼确认。</p>
+</div>
+
+<div class="risk">
+  <h4>2. neon-spectrum：品红原色 <code>#ff5ec8</code> 在"72% 不透明度"的版本戳上只有 4.18:1（实测）</h4>
+  <p><code>#build-tag</code>（版本戳，11px）用的是强调色 + 降低不透明度，合成后为 <code>#bb4696</code> on <code>#0b0716</code> = <b>4.18:1 &lt; 4.5</b>。
+    这是既有 CSS 的字色选择（不是本主题的错），但会让 V5 在 neon 下回归。</p>
+  <p><b>处理：</b><code>--c-mint-300</code> 提亮为 <code>#ff7ad3</code>（同 hue，72% 合成后 <b>4.79:1</b>），
+    <b>规范指定的 <code>#ff5ec8</code> 保留在 <code>--c-mint-400</code></b>（深压/描边用）。这是四套里唯一一处"偏离用户给定色值"的地方，理由即此。</p>
+</div>
+
+<div class="risk">
+  <h4>3. glass-amber / brass / ink：<code>--c-text-mute</code> 永远读不了（4.24 / 4.63 / 4.32）</h4>
+  <p>baseline 与 ink/neon 的 mute 低于 4.5，属于 tokens.css 已声明的"仅禁用/装饰"豁免；但一旦有人把它用在版本戳、百分比等"要读"的内容上，
+    V5 就会失败。四套皮肤都保留了这个语义，<b>该规则不能靠换肤解决</b>。</p>
+</div>
+
+<div class="risk">
+  <h4>4. ink-porcelain：朱砂同时承担"记忆/隐藏/新纪录"与"失败/负面"两个语义</h4>
+  <p>紫水晶槽位（<code>--c-violet-300</code>，用于隐藏曲锁定、NEW RECORD 角标）换成朱砂系后，
+    与语义色 <code>--c-bad</code>（胭脂 <code>#ec7f8d</code>）同属红相。功能上二者靠明度/位置可区分（实测对比度分别 6.6 / 5.3+），
+    但"红色 = 危险"的既有直觉会被稀释，<b>需人眼确认是否可接受</b>。</p>
+</div>
+
+<div class="risk">
+  <h4>5. ink-porcelain：《琉璃留声》的签名 16px 凿角几乎消失</h4>
+  <p>按需求把切角收成 2px 细削边、圆角整体收小一档后，面板轮廓从"水晶凿角"读成"直角纸片 + 一线描边"。
+    这是刻意的改版方向，但它<b>削弱了系列识别度</b>；如果用户挑中这套，建议保留签名凿角在 hero 级元素上（需要改 components 层，超出本任务文件域）。</p>
+</div>
+
+<div class="risk">
+  <h4>6. brass-gramophone：旧纸副色与次要文字太接近，VU 表/标签的色差变小</h4>
+  <p><code>--c-mint-300 = #c9b79a</code>（旧纸）与 <code>--c-text-dim = #c2b39a</code> 明度接近，而 VU 表的 "trust" 电平条正是用 mint 副色；
+    在面板密集区，电平条与旁边的说明字可能"糊成一片"。实测文字对比度达标（4.9:1 起），但<b>色相区分度需人眼确认</b>。</p>
+</div>
+
+<div class="risk">
+  <h4>7. 主题管不到的地方（跨文件域，已确认存在）</h4>
+  <ul class="ev">
+    <li><code>ui/gallery.css</code> 里有 12 处字面色值（如 <code>rgba(255,196,107,0.55)</code>、<code>rgba(88,230,217,0.45)</code>），
+      所以<b>图鉴层不会跟随主题</b>：在黄铜/青瓷/霓虹下，图鉴仍保持琥珀/薄荷色，会与整站不一致。修它需要改 <code>gallery.css</code>（非本任务文件域）。</li>
+    <li>3D 舞台与音符皮肤来自 <code>assets/ui2</code>（烘焙的琥珀/薄荷贴图），<b>不受 CSS 令牌控制</b>；
+      黄铜/青瓷/霓虹下会与 3D 里的音符、判定字贴图撞色。</li>
+    <li>冒险模式 <code>adventure/adventure-ui.css</code> 全走令牌 → 会跟随换肤；但它的 3D 场景材质颜色固定在 JS/模型里，同样不跟随。</li>
+    <li><code>prefers-reduced-motion</code> 降级只动 <code>--m-*</code>，主题不覆盖动效 → 换肤不影响动效语义（符合预期）。</li>
+  </ul>
+</div>
+
+<div class="risk okbox">
+  <h4>8. 另外一个"发现了但没坏"的点：loader 与既有 <code>window.__ui</code> 访问器共存</h4>
+  <p>页面里可能有人（QA 首帧探针、埋点）先用 <code>Object.defineProperty</code> 给 <code>window.__ui</code> 装了访问器。
+    早期实现直接把访问器换成自己的 getter，结果把包在里面的 shell API 变成 <code>null</code>（实测踩到）。
+    现在改为<b>串接</b>：读原 getter、写时转发原 setter，再合并主题方法。实测 <code>showTitle/showResults/__qa</code> 全部完好。</p>
+</div>
+
+<h2><span class="idx">09</span>玩家入口：调音台「设置」分页里的皮肤选择器（task-21）</h2>
+<p class="lede">用户要的是「4 套皮肤，允许玩家自行切换」——所以除了 <code>__ui.setTheme()</code> 控制台 API，还必须有玩家看得见的入口。
+  位置：调音台 →「设置」→ 判定偏移之后、「画面」之前；4 个 <code>role="radio"</code> 按钮（中文名 + 一句视觉描述），
+  点击即时生效、刷新保持、键盘可达。选择器自己只用 tokens 变量，所以<b>它自己也跟着主题变色</b>（下表"边框色"一列就是证据）。</p>
+
+<div class="shots" style="margin-top:14px">
+  <figure>
+    <a href="../qa/shots/ui2/theme-picker-glass-amber.png" target="_blank" rel="noopener"><img src="../qa/shots/ui2/theme-picker-glass-amber.png" alt="皮肤选择器 · 琉璃留声（基线）" loading="lazy"></a>
+    <figcaption><b>琉璃留声（基线）</b> 选中态<br><span class="path">qa/shots/ui2/theme-picker-glass-amber.png</span></figcaption>
+  </figure>
+  <figure>
+    <a href="../qa/shots/ui2/theme-picker-brass-gramophone.png" target="_blank" rel="noopener"><img src="../qa/shots/ui2/theme-picker-brass-gramophone.png" alt="皮肤选择器 · 黄铜留声机" loading="lazy"></a>
+    <figcaption><b>黄铜留声机</b> 选中态<br><span class="path">qa/shots/ui2/theme-picker-brass-gramophone.png</span></figcaption>
+  </figure>
+  <figure>
+    <a href="../qa/shots/ui2/theme-picker-ink-porcelain.png" target="_blank" rel="noopener"><img src="../qa/shots/ui2/theme-picker-ink-porcelain.png" alt="皮肤选择器 · 水墨青瓷" loading="lazy"></a>
+    <figcaption><b>水墨青瓷</b> 选中态<br><span class="path">qa/shots/ui2/theme-picker-ink-porcelain.png</span></figcaption>
+  </figure>
+  <figure>
+    <a href="../qa/shots/ui2/theme-picker-neon-spectrum.png" target="_blank" rel="noopener"><img src="../qa/shots/ui2/theme-picker-neon-spectrum.png" alt="皮肤选择器 · 频谱霓虹" loading="lazy"></a>
+    <figcaption><b>频谱霓虹</b> 选中态<br><span class="path">qa/shots/ui2/theme-picker-neon-spectrum.png</span></figcaption>
+  </figure>
+</div>
+
+<div class="tablewrap" style="margin-top:18px">
+  <table>
+    <thead><tr><th>主题</th><th>真实点击后 data-ui-theme</th><th>aria-checked 唯一 true</th><th>roving tabindex</th><th>选中态边框（随主题变）</th><th>按钮热区</th><th>标题 / 副标题对比度</th><th>零重排</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>琉璃留声（基线）</b></td>
+        <td><code>glass-amber</code></td>
+        <td class="num ok">1 个</td>
+        <td class="num ok">1 个</td>
+        <td><i class="sw" style="background:rgb(255, 196, 107)"></i><code>rgb(255, 196, 107)</code></td>
+        <td class="num">54.1px 高 · ≥44 ✔</td>
+        <td class="num ok">12.52 : 10.03</td>
+        <td class="num ok">0 处</td>
+      </tr>
+      <tr>
+        <td><b>黄铜留声机</b></td>
+        <td><code>brass-gramophone</code></td>
+        <td class="num ok">1 个</td>
+        <td class="num ok">1 个</td>
+        <td><i class="sw" style="background:rgb(217, 164, 65)"></i><code>rgb(217, 164, 65)</code></td>
+        <td class="num">54.1px 高 · ≥44 ✔</td>
+        <td class="num ok">11.37 : 8.34</td>
+        <td class="num ok">0 处</td>
+      </tr>
+      <tr>
+        <td><b>水墨青瓷</b></td>
+        <td><code>ink-porcelain</code></td>
+        <td class="num ok">1 个</td>
+        <td class="num ok">1 个</td>
+        <td><i class="sw" style="background:rgb(127, 179, 168)"></i><code>rgb(127, 179, 168)</code></td>
+        <td class="num">54.1px 高 · ≥44 ✔</td>
+        <td class="num ok">11.21 : 8.84</td>
+        <td class="num ok">0 处</td>
+      </tr>
+      <tr>
+        <td><b>频谱霓虹</b></td>
+        <td><code>neon-spectrum</code></td>
+        <td class="num ok">1 个</td>
+        <td class="num ok">1 个</td>
+        <td><i class="sw" style="background:rgb(57, 230, 255)"></i><code>rgb(57, 230, 255)</code></td>
+        <td class="num">54.1px 高 · ≥44 ✔</td>
+        <td class="num ok">12.63 : 10.81</td>
+        <td class="num ok">0 处</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="lede">对比度方法：<b>截图像素众数采样</b>（先剔除与字形色接近的像素，再取按钮矩形的众数色）作为真实渲染底，
+  前景取 computed color 并按 alpha 合成；门槛 4.5:1。也就是说这一列的底不是"按令牌推算"，而是真的从像素里量出来的。</p>
+
+<div class="grid2" style="margin-top:6px">
+  <div class="risk okbox">
+    <h4>键盘可达（实测按键，不是"看代码觉得能行"）</h4>
+    <ul class="ev">
+      <li>焦点放在上一个控件 <code>#offset-slider</code>，按 <b>Tab</b> → 焦点落到选中的 <code>.c-theme</code>（<code>true</code>）。</li>
+      <li>方向键：<code>ArrowDown</code> 从 <code>offset-slider</code> → <code>glass-amber</code> → <code>brass-gramophone</code>（自动选中，符合 WAI-ARIA radiogroup）。</li>
+      <li><code>Home</code> 回到第一项；<code>Enter</code> 在按钮原生行为下触发选择（glass-amber）。</li>
+      <li>roving tabindex：只有选中项 <code>tabindex=0</code>，其余 <code>-1</code>（Tab 不会在组内连停 4 次）。</li>
+    </ul>
+  </div>
+  <div class="risk okbox">
+    <h4>失败与脏值（都不许把页面搞崩）</h4>
+    <ul class="ev">
+      <li><code>setTheme</code> 返回 false 时：<code>aria-checked</code> <b>不动</b>（实测 beforeChecked=[&quot;glass-amber&quot;] / afterChecked=[&quot;glass-amber&quot;]），
+        <code>#theme-hint</code> 变为「切换失败：这套皮肤没能载入（已保持原来的皮肤）。」并带 <code>data-state="bad"</code>，全程无异常。</li>
+      <li>localStorage 脏值（<code>not-a-theme</code>）→ 刷新后回退 <code>glass-amber</code>，选择器只有一个 true，存储被清成合法值。</li>
+      <li>刷新保持：选 <code>ink-porcelain</code> 后刷新 → <code>ink-porcelain</code>，<code>--c-amber-300</code> 实测 <code>#7fb3a8</code>。</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="idx">10</span>交付清单</h2>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>文件</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td><code>ui/themes/glass-amber.css</code></td><td>基线别名（与 tokens.css 逐令牌一致，零像素差）</td></tr>
+      <tr><td><code>ui/themes/brass-gramophone.css</code></td><td>黄铜留声机：暖木底 / 黄铜主色 / 旧纸副色 / 同心刻线 + 木纹斜带</td></tr>
+      <tr><td><code>ui/themes/ink-porcelain.css</code></td><td>水墨青瓷：冷瓷底 / 青瓷主色 / 黛蓝副色 / 朱砂点睛 / 宣纸纤维 + 墨晕</td></tr>
+      <tr><td><code>ui/themes/neon-spectrum.css</code></td><td>频谱霓虹：深空紫底 / 霓虹青 / 品红 / 电紫 / 全直角 + 发光 + 频谱竖条</td></tr>
+      <tr><td><code>ui/theme-loader.js</code></td><td>自安装加载器：注入样式表、恢复主题、<code>window.__ui.setTheme/themes/theme/themeInfo</code>、首帧同步缓存</td></tr>
+      <tr><td><code>docs/UI_主题对照.html</code></td><td>本页</td></tr>
+      <tr><td><code>qa/shots/themes/&lt;theme&gt;/&lt;screen&gt;.png</code></td><td>4 主题 × 3 屏截图（1440×900）＋ <code>_baseline/</code>（无属性基线）＋ <code>_frozen/</code>（冻结动效的一致性质证）</td></tr>
+      <tr><td><code>qa/shots/themes/_themes_qa.json</code></td><td>本页所有机器数字的原始出处（截图、对比度、几何、像素差、时序）</td></tr>
+      <tr><td><code>ui/themes/theme-picker.css</code></td><td>皮肤选择器样式（44px 热区 / 2×2 网格 / ≤760 单列 / forced-colors 兜底），由 loader 自动注入</td></tr>
+      <tr><td><code>qa/shots/ui2/theme-picker-&lt;theme&gt;.png</code></td><td>选择器 4 套选中态截图；<code>_theme_picker_qa.json</code> / <code>_theme_picker_extra.json</code> 是本节数字的出处</td></tr>
+      <tr><td><code>ui2_assets.js</code></td><td>素材层：<b>主题感知</b>（变体查找 / 辅助产物排除 / <code>applyTheme()</code> / <code>idle()</code> / <code>NAMING</code>）；见 §11</td></tr>
+      <tr><td><code>ui/screens.css</code></td><td>评级底衬 4 条 <code>url()</code> → <code>var(--tex-rank-*)</code>（布局层不再出现字面 URL）</td></tr>
+      <tr><td><code>ui/tokens.css</code> §9.4</td><td>新增 <code>--tex-rank-s/a/b/c</code> 默认值（玻璃基础款）+ <b>三级优先级</b>注释</td></tr>
+      <tr><td><code>ui/themes/*.css</code></td><td>各加 4 条 <code>--tex-rank-*</code> 变体覆盖（意图声明；玻璃主题故意不覆盖）</td></tr>
+      <tr><td><code>qa/shots/ui2/_theming_real_authoritative.json</code></td><td>§11 的 4×4 实测数据（含清单指纹 <code>manifestBefore/After</code>、24 项断言）</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2><span class="idx">11</span>主题贴图：贴图也会跟着皮肤换（按槽位逐个接）</h2>
+<p class="lede">用户明确要求「贴图也要跟着皮肤变」。代码侧已支持，机制是<b>同一逻辑槽位可有多套风格图</b>，
+  换肤时重探并把图换掉。下面是 <b>13 张变体全部到货后</b>的最终实测（纯读真清单、无注入）：
+  <b>rank S/A/B/C</b> 有 brass + ink 两套变体，<b>keycap D/F/J/K/E</b> 有 brass 变体；
+  neon 与其余槽位<b>没有变体 → 自动回退玻璃基础图</b>，这正是本机制要证明的另一半。</p>
+
+<div class="warnbox">贴图跟随是<b>按槽位逐个接</b>的，不是一次性全跟。当前状态（13 张变体全部到货后）：
+  <ul style="margin:8px 0 0;padding-left:20px">
+    <li><b>已跟随</b>：结算页评级 <code>rank S/A/B/C</code>（<b>brass + ink</b> 两套变体）；
+      键帽 <code>keycap D/F/J/K/E</code>（<b>brass</b> 变体）。</li>
+    <li><b>无变体（回退玻璃，且不空白不报错）</b>：<code>neon</code> 全部槽位、<code>ink</code> 的键帽、
+      以及所有<b>音符</b><code>note_*</code>、<b>判定字</b><code>judge_*</code>。</li>
+    <li><b>设计上不跟</b>：<code>vinyl_disc</code> / <code>frame_corner</code> / <code>vu_face</code> 装饰件、
+      <b>3D 场景背景</b>、图鉴立绘（理由见 §12）。</li>
+  </ul></div>
+
+<h3 style="font-size:15px;margin:26px 0 6px">① 命名规范（与 art 对齐）</h3>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>类型</th><th>文件名格式</th><th>示例</th></tr></thead>
+    <tbody>
+      <tr><td>基础款（玻璃皮肤）</td><td><code>ui2_&lt;slot&gt;_v1.png</code></td><td><code>ui2_rank_s_v1.png</code></td></tr>
+      <tr><td>主题变体</td><td><code>ui2_&lt;slot&gt;_&lt;style&gt;_v1.png</code></td><td><code>ui2_rank_s_brass_v1.png</code></td></tr>
+      <tr><td>风格 token</td><td colspan="2"><code>brass</code> / <code>ink</code> / <code>neon</code>（玻璃 = 基础款，无后缀）</td></tr>
+      <tr><td>代码认得的 16 个槽位</td><td colspan="2">
+        <b>CSS 侧（评级底衬）</b>：<code>rank_{s,a,b,c}</code><br>
+        <b>JS 侧</b>：<code>judge_{perfect,good,miss}</code>、<code>note_tap_{amber,mint,violet}</code>、<code>note_hold_head</code>、<code>keycap_{d,f,j,k,e}</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="risk" style="margin-top:10px">
+  <h4>变体「必须写进清单」才有用</h4>
+  <p style="margin:0">代码是<b>清单驱动</b>的：读 <code>assets/ui2/_manifest_ui2.json</code> 的 <code>deliverables[]</code> 决定有哪些图。
+    <b>文件放在磁盘但没进清单 = 永远不会被选中</b>（本轮 art 真实踩过：4 张 rank_brass 在磁盘上、清单里 0 条）。
+    另外只应写 plain 版本，<code>_full</code> / <code>_white</code> 是辅助产物，不要写进清单。</p>
+</div>
+
+<h3 style="font-size:15px;margin:26px 0 6px">② 三级优先级（改主题文件不等于生效）</h3>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>优先级</th><th>来源</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td><b>最高</b></td><td><code>ui2_assets.js</code> 在 <code>&lt;html&gt;</code> 上写的<b>行内</b>自定义属性（绝对 URL）</td>
+        <td>运行期<b>真实生效值</b>；主题 CSS 写什么都会被它盖住</td></tr>
+      <tr><td>次高</td><td><code>ui/themes/*.css</code> 的 <code>:root[data-ui-theme="…"] { --tex-rank-*: … }</code></td>
+        <td>「意图声明」：说明该主题<b>应该</b>用哪张变体；也是 JS 未运行时的兜底</td></tr>
+      <tr><td>最低</td><td><code>ui/tokens.css §9.4</code> 的 <code>--tex-rank-*</code> 默认值</td><td>玻璃基础款（最终回退）</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="risk" style="margin-top:10px">
+  <h4>为什么必须由 JS 探测</h4>
+  <p style="margin:0"><b>CSS 没有「url() 404 就回退」的机制</b> —— 变体缺失时 <code>background-image</code> 直接不画，评级底衬会<b>空白</b>。
+    所以「变体到底存不存在」必须由 JS 探测（解码一次），探测结果再以行内变量落地；行内优先级最高，
+    才能保证「变体缺失 → 回退基础图」这条硬要求不被主题 CSS 的声明破坏。</p>
+</div>
+
+<h3 style="font-size:15px;margin:26px 0 6px">③ 实测矩阵（13 张变体 · 纯读真清单 · 1440×900）</h3>
+<p class="lede" style="margin:0 0 8px"><b>rank（CSS 路径：<code>getComputedStyle(::before).backgroundImage</code>）</b></p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>主题</th><th>S</th><th>A</th><th>B</th><th>C</th><th>themed</th><th>解码尺寸</th></tr></thead>
+    <tbody>
+      <tr><td><b>琉璃留声（基线）</b></td><td class=""><code>ui2_rank_s_v1.png</code></td><td class=""><code>ui2_rank_a_v1.png</code></td><td class=""><code>ui2_rank_b_v1.png</code></td><td class=""><code>ui2_rank_c_v1.png</code></td>
+        <td class="num ">false</td>
+        <td class="num ok">256×320 · 全部解码 ✓</td></tr>
+      <tr><td><b>黄铜留声机</b></td><td class="ok"><code>ui2_rank_s_brass_v1.png</code></td><td class="ok"><code>ui2_rank_a_brass_v1.png</code></td><td class="ok"><code>ui2_rank_b_brass_v1.png</code></td><td class="ok"><code>ui2_rank_c_brass_v1.png</code></td>
+        <td class="num ok">true</td>
+        <td class="num ok">256×320 · 全部解码 ✓</td></tr>
+      <tr><td><b>水墨青瓷</b></td><td class="ok"><code>ui2_rank_s_ink_v1.png</code></td><td class="ok"><code>ui2_rank_a_ink_v1.png</code></td><td class="ok"><code>ui2_rank_b_ink_v1.png</code></td><td class="ok"><code>ui2_rank_c_ink_v1.png</code></td>
+        <td class="num ok">true</td>
+        <td class="num ok">256×320 · 全部解码 ✓</td></tr>
+      <tr><td><b>频谱霓虹</b></td><td class=""><code>ui2_rank_s_v1.png</code></td><td class=""><code>ui2_rank_a_v1.png</code></td><td class=""><code>ui2_rank_b_v1.png</code></td><td class=""><code>ui2_rank_c_v1.png</code></td>
+        <td class="num ">false</td>
+        <td class="num ok">256×320 · 全部解码 ✓</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="lede" style="margin:16px 0 8px"><b>keycap（JS 槽位路径：<code>__ui2.status().slots.keycap_*.url</code>）</b></p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>主题</th><th>D</th><th>F</th><th>J</th><th>K</th><th>E</th><th>themed</th></tr></thead>
+    <tbody>
+      <tr><td><b>琉璃留声（基线）</b></td><td class=""><code>ui2_keycap_d_v1.png</code></td><td class=""><code>ui2_keycap_f_v1.png</code></td><td class=""><code>ui2_keycap_j_v1.png</code></td><td class=""><code>ui2_keycap_k_v1.png</code></td><td class=""><code>ui2_keycap_e_v1.png</code></td>
+        <td class="num ">false</td></tr>
+      <tr><td><b>黄铜留声机</b></td><td class="ok"><code>ui2_keycap_d_brass_v1.png</code></td><td class="ok"><code>ui2_keycap_f_brass_v1.png</code></td><td class="ok"><code>ui2_keycap_j_brass_v1.png</code></td><td class="ok"><code>ui2_keycap_k_brass_v1.png</code></td><td class="ok"><code>ui2_keycap_e_brass_v1.png</code></td>
+        <td class="num ok">true</td></tr>
+      <tr><td><b>水墨青瓷</b></td><td class=""><code>ui2_keycap_d_v1.png</code></td><td class=""><code>ui2_keycap_f_v1.png</code></td><td class=""><code>ui2_keycap_j_v1.png</code></td><td class=""><code>ui2_keycap_k_v1.png</code></td><td class=""><code>ui2_keycap_e_v1.png</code></td>
+        <td class="num ">false</td></tr>
+      <tr><td><b>频谱霓虹</b></td><td class=""><code>ui2_keycap_d_v1.png</code></td><td class=""><code>ui2_keycap_f_v1.png</code></td><td class=""><code>ui2_keycap_j_v1.png</code></td><td class=""><code>ui2_keycap_k_v1.png</code></td><td class=""><code>ui2_keycap_e_v1.png</code></td>
+        <td class="num ">false</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="lede" style="margin:16px 0 8px"><b>note（音符槽位：<code>variants_by_slot.note_tap</code> 只有 glass 3 条，无 brass/ink/neon 变体）</b></p>
+<div class="tablewrap">
+  <table>
+    <thead><tr><th>主题</th><th>note_amber</th><th>note_mint</th><th>note_violet</th><th>themed</th><th>state</th></tr></thead>
+    <tbody>
+      <tr><td><b>琉璃留声（基线）</b></td><td class=""><code>ui2_note_tap_amber_v1.png</code></td><td class=""><code>ui2_note_tap_mint_v1.png</code></td><td class=""><code>ui2_note_tap_violet_v1.png</code></td>
+        <td class="num ok">false</td>
+        <td class="num ok">ready</td></tr>
+      <tr><td><b>黄铜留声机</b></td><td class=""><code>ui2_note_tap_amber_v1.png</code></td><td class=""><code>ui2_note_tap_mint_v1.png</code></td><td class=""><code>ui2_note_tap_violet_v1.png</code></td>
+        <td class="num ok">false</td>
+        <td class="num ok">ready</td></tr>
+      <tr><td><b>水墨青瓷</b></td><td class=""><code>ui2_note_tap_amber_v1.png</code></td><td class=""><code>ui2_note_tap_mint_v1.png</code></td><td class=""><code>ui2_note_tap_violet_v1.png</code></td>
+        <td class="num ok">false</td>
+        <td class="num ok">ready</td></tr>
+      <tr><td><b>频谱霓虹</b></td><td class=""><code>ui2_note_tap_amber_v1.png</code></td><td class=""><code>ui2_note_tap_mint_v1.png</code></td><td class=""><code>ui2_note_tap_violet_v1.png</code></td>
+        <td class="num ok">false</td>
+        <td class="num ok">ready</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="lede">判据：<b>绿色 = 命中了主题变体</b>，无底色 = 基础款（正确回退）。
+  断言 <b>91 项</b>、失败
+  <b>0</b>；
+  清单指纹在验证前后
+  <b>一致（未被 finalize 覆盖）</b>；
+  console error <b>0</b>。</p>
+
+<div class="risk okbox">
+  <h4>④ 回退证据 A：反证（把变体临时改名 → 必须回退 → 恢复 → 必须回来）</h4>
+  <ul class="ev">
+    <li>把 <code>ui2_rank_s_ink_v1.png</code> 临时改名为 <code>…png.bak_qatest</code>：
+      ink 主题的评级底衬变成 <b><code>ui2_rank_s_v1.png</code></b>
+      （<code>themed=false</code>），
+      <b>仍然解码 256×320、不空白</b>。</li>
+    <li>恢复文件后：回到 <b><code>ui2_rank_s_ink_v1.png</code></b>
+      （<code>themed=true</code>）。</li>
+    <li>文件完整性：恢复前后 <b>sha1 一致</b>（<code>1553e577cd32</code>），磁盘无临时残留。</li>
+    <li>截图：<code>qa/shots/ui2/theming-final-&lt;theme&gt;.png</code>（4 张）；
+      数据：<code>qa/shots/ui2/_theming_final_authoritative.json</code>。</li>
+  </ul>
+</div>
+
+<div class="risk okbox">
+  <h4>④-b 回退证据 B：<code>note_tap</code> 的「没有变体（deferred）」是<b>正面示例</b></h4>
+  <p style="margin:0 0 8px">这是「<b>缺素材是正常路径</b>」这条设计原则最干净的落地证据 —— 一个槽位<b>在设计上就没有某些皮肤</b>，
+  系统既不空白、也不报错、也不假装跟随：</p>
+  <ul class="ev">
+    <li>清单里 <code>variants_by_slot.note_tap</code> <b>只有 3 条 <code>glass</code></b>（amber/mint/violet），
+      没有 brass/ink/neon；<code>items[]</code> 里 <code>ui2_note_tap_brass_v1</code> 是
+      <code>file: null</code> + <code>status: "已停(deferred)"</code>（Lead 裁决：只补 13 张，音符变体不做）。</li>
+    <li>实测四套主题 × 三个音符槽：<b>全部指向玻璃基础图、<code>themed=false</code>、<code>state=ready</code>、console error 0</b>。
+      也就是说：<b>没有变体 ≠ 空白 ≠ 报错 ≠ 假绿</b>，而是"诚实地回退并如实标记"。</li>
+    <li>这条也解释了为什么 <code>themed</code> 标记必须严格（见 ⑥ 层 2）：如果变体查找带基础回退，
+      这里就会变成 <code>themed=true</code> 的<b>假绿</b> —— 用户会以为音符跟着铜色变了，其实没有。</li>
+  </ul>
+</div>
+
+<div class="risk">
+  <h4>⑤ 验收方式陷阱：rank 与 keycap <b>不一样</b></h4>
+  <ul class="ev">
+    <li><b>rank（CSS 侧）</b>：读 <code>getComputedStyle(el, '::before').backgroundImage</code>，
+      断言指向 <code>…_&lt;style&gt;_v1.png</code>。</li>
+    <li><b>keycap（JS 侧）</b>：断言 <code>__ui2.status().slots.keycap_d.url</code> 指向 <code>…_brass_v1.png</code> 且 <code>themed=true</code>。
+      <b>不要用截图判断</b> —— 键帽皮肤的生效点是「教学指针显示时」，平时截图上根本看不到它，
+      用截图会得出「没生效」的错误结论。</li>
+    <li>同理：音符与判定字是「每次读取」（每帧/每次 spawn），换肤后<b>立即</b>生效；键帽要等下一次指针显示。</li>
+  </ul>
+</div>
+
+<div class="risk">
+  <h4>⑥ 三个坑必须同时防（留给后来人）</h4>
+  <p style="margin:0 0 8px">这三条是同一类 bug 的三个面，只防一个会漏；而且第 2 条会让 QA「看起来是绿的」：</p>
+  <ul class="ev">
+    <li><b>层 1（基础轮子串匹配）</b>：needle <code>'ui2_keycap_d_'</code> 会命中 <code>ui2_keycap_d_brass_v1.png</code>
+      → 基础轮必须<b>排除变体</b>，否则玻璃皮肤会变成黄铜款。</li>
+    <li><b>层 2（变体查找带基础回退）</b>：如果把「变体优先 + 基础回退」写在同一个查找里，
+      <code>ink/neon</code> 没有变体时会把<b>基础款误标成 <code>themed=true</code></b> ——
+      <b>URL 对、标记错</b>，任何只看渲染结果的断言都会通过（假绿）。必须拆成严格变体查找 + 单独基础回退。</li>
+    <li><b>层 3（辅助产物互为前缀）</b>：<code>ui2_rank_s_brass_v1.png</code> /
+      <code>…_brass_v1_full.png</code> / <code>…_brass_v1_white.png</code> ——
+      <code>ui2_rank_s_brass_</code> 同时命中三者，<b>谁在清单里靠前就选谁</b>
+      （会挑到满幅版/白底版）。变体轮与基础轮都要排除 <code>_full</code> / <code>_white</code>。</li>
+  </ul>
+</div>
+
+<h2><span class="idx">12</span>仍不跟随主题的东西（用户选皮肤前必须知道）</h2>
+<div class="warnbox">皮肤换的是 <b>CSS 令牌</b> + <b>按槽位逐个接的贴图</b>。13 张变体全部到货后，状态如下：
+  <ul style="margin:8px 0 0;padding-left:20px">
+    <li><b>已跟随</b>：评级底衬 <code>rank S/A/B/C</code>（<b>brass + ink</b>）；键帽 <code>keycap D/F/J/K/E</code>（<b>brass</b>）。</li>
+    <li><b>无变体 → 回退玻璃（不是"坏掉"，是设计上的正常路径）</b>：<code>neon</code> 全部槽位、
+      <code>ink</code> 的键帽、所有<b>音符</b>（<code>note_tap</code> 变体已 <code>deferred</code>）、<b>判定字</b>。</li>
+    <li><b>设计上不跟</b>：3D 场景背景、图鉴立绘、装饰件（<code>vinyl_disc</code> / <code>frame_corner</code> / <code>vu_face</code>）。
+      理由：立绘换色=换人设；3D 背景是场景美术，换色等于换场景；装饰件跟着 UI 换色反而杂乱。</li>
+    <li><b>"还在出图"一类已清空</b>：art 的 13 张变体（rank brass/ink 8 + keycap brass 5）全部落地并验证通过。</li>
+  </ul></div>
+
+<div class="risk">
+  <h4>1. <code>assets/ui2</code> 的烘焙贴图（部分跟随，按槽位逐个接）</h4>
+  <ul class="ev">
+    <li><b>已跟随（有变体且已上线）</b>：
+      <code>ui2_rank_{s,a,b,c}</code> → <b>brass + ink</b> 两套；
+      <code>ui2_keycap_{d,f,j,k,e}</code> → <b>brass</b> 一套。见 §11 的三张实测表。</li>
+    <li><b>无变体（回退玻璃，不空白不报错）</b>：
+      <b>音符</b>（<code>note_tap_{amber,mint,violet}</code>，变体 <code>deferred</code>）、
+      <b>判定字</b>（<code>judge_{perfect,good,miss}</code>）、
+      以及 <code>neon</code> 的全部槽位、<code>ink</code> 的键帽。
+      这不是缺陷：<b>缺素材是正常路径</b>，回退后仍 <code>state=ready</code>、<code>themed=false</code>（见 §11 ④-b）。</li>
+    <li><b>设计上不跟</b>：<code>ui2_vinyl_disc</code>（唱片装饰）、<code>ui2_frame_corner</code>（角部装饰）、
+      <code>ui2_vu_face</code>（VU 表盘底纹）—— 装饰件跟着 UI 换色反而杂，保持中性。</li>
+  </ul>
+</div>
+
+<div class="risk">
+  <h4>2. 3D 场景与角色材质（不跟随）</h4>
+  <ul class="ev">
+    <li>舞台 3D 背景、浮空岛、石碑、场景光照由 three.js 材质/贴图决定，<b>不是 CSS</b>；换肤只影响叠在上面的 HUD 与玻璃层。</li>
+    <li>冒险模式同理：<code>adventure/adventure-ui.css</code> 的 UI 会跟着换，但 3D 场景材质不会。</li>
+    <li>已知观感风险：霓虹/黄铜的主题色与 3D 里的暖金色场景可能"两套色温"——<b>需人眼确认</b>，不是机器能判的。</li>
+  </ul>
+</div>
+
+<div class="risk">
+  <h4>3. 图鉴里的立绘位图（不跟随）</h4>
+  <ul class="ev">
+    <li>图鉴卡面（底色/边框/悬停/进度环/稀有度角标）<b>已 token 化，会跟随主题</b>（见下方像素差自证）；
+      但 12 张立绘 <code>&lt;img&gt;</code> 位图本身不会换色。</li>
+    <li>像素差自证（图鉴层整屏，glass-amber 为基准）：
+      <b>brass-gramophone</b> 96.328%（maxΔ=79）；<b>ink-porcelain</b> 96.359%（maxΔ=238）；<b>neon-spectrum</b> 96.363%（maxΔ=244）
+      —— 图鉴层确实随主题变化。</li>
+    <li>图鉴截图：<code>qa/shots/themes/_gallery/&lt;theme&gt;.png</code>（4 张）。</li>
+  </ul>
+  <div class="shots" style="margin-top:10px">
+    <figure>
+      <a href="../qa/shots/themes/_gallery/glass-amber.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/_gallery/glass-amber.png" alt="图鉴 · 琉璃留声（基线）" loading="lazy"></a>
+      <figcaption><b>琉璃留声（基线）</b><br><span class="path">qa/shots/themes/_gallery/glass-amber.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="../qa/shots/themes/_gallery/brass-gramophone.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/_gallery/brass-gramophone.png" alt="图鉴 · 黄铜留声机" loading="lazy"></a>
+      <figcaption><b>黄铜留声机</b><br><span class="path">qa/shots/themes/_gallery/brass-gramophone.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="../qa/shots/themes/_gallery/ink-porcelain.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/_gallery/ink-porcelain.png" alt="图鉴 · 水墨青瓷" loading="lazy"></a>
+      <figcaption><b>水墨青瓷</b><br><span class="path">qa/shots/themes/_gallery/ink-porcelain.png</span></figcaption>
+    </figure>
+    <figure>
+      <a href="../qa/shots/themes/_gallery/neon-spectrum.png" target="_blank" rel="noopener"><img src="../qa/shots/themes/_gallery/neon-spectrum.png" alt="图鉴 · 频谱霓虹" loading="lazy"></a>
+      <figcaption><b>频谱霓虹</b><br><span class="path">qa/shots/themes/_gallery/neon-spectrum.png</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="risk">
+  <h4>4. 浏览器/系统层面的东西（不跟随）</h4>
+  <ul class="ev">
+    <li>窗口外框、滚动条轨道（CSS 只给了细滚动条颜色）、系统字体渲染（四套主题都用同一套系统字族）。</li>
+    <li><code>forced-colors: active</code>（Windows 强制对比度）下浏览器会清掉背景图/玻璃/阴影 —— 这不是主题的锅，
+      选择器与主体已由 <code>ui/a11y.css</code> + <code>ui/themes/theme-picker.css</code> 的 forced-colors 块兜底；观感必然与正常模式不同。</li>
+  </ul>
+</div>
+
+<footer>
+  由 ui-themes 生成 · 数据来自 <code>qa/shots/themes/_themes_qa.json</code>（主题/截图/像素差）、
+  <code>qa/shots/ui2/_theme_picker_*.json</code>（选择器）、
+  <code>qa/shots/ui2/_theming_real_authoritative.json</code>（主题贴图 4×4）与独立的令牌对比度计算脚本 ·
+  截图仅供存档，审美结论需人眼确认（本会话无法看图）。
+</footer>
+</div>
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.tbtn');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var name = b.getAttribute('data-set');
+        if (name) document.documentElement.setAttribute('data-ui-theme', name);
+        else document.documentElement.removeAttribute('data-ui-theme');
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+/* ============================================================================
+   Elexplorer · 电子探索 —— 基础层（base.css）
+   设计语言：《琉璃留声》 Crystalline Gramophone
+   ----------------------------------------------------------------------------
+   本文件只做「地基」四件事：
+     1. 重置（box-sizing / margin / 列表 / 表单外观）
+     2. 文档气质（字体栈、墨底 + 唱片沟槽 + 玻璃斜光 + 颗粒、无网格、无 CRT 扫描线）
+     3. 无障碍基线（:focus-visible 用 --sh-focus 的琥珀环、::selection、细玻璃滚动条）
+     4. 应用骨架几何（#app / 顶栏 / 舞台 / 调音台 / 底栏 / 首帧骨架 #boot-gate）
+   约束：
+     · 所有颜色 / 字阶 / 间距 / 圆角 / 动效只准引用 ui/tokens.css 的 var(--*)。
+     · 不写 !important，不覆盖玩法尺寸语义。
+     · 骨架几何用 :where() 写（零特异性），任何后置页面样式都能无痛覆盖。
+   ========================================================================== */
+
+/* ============================================================================
+   0. 运行时状态变量兜底
+   --hp：0..1 的当前血量。main.js 的 updateHud() 每帧写在 <html> 的行内样式上；
+        这里给一个满血兜底值，保证首帧（JS 未就绪）也能算出合法的 clamp()/color-mix()。
+   ========================================================================== */
+:root {
+  --hp: 1;
+  --h-footer: 34px;   /* 底栏高（§5.0）；tokens.css 未定义，仅本层用 */
+  color-scheme: dark;
+}
+
+/* ============================================================================
+   1. 重置
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-width: thin;                                    /* 细滚动条 */
+  scrollbar-color: var(--c-ink-400) transparent;            /* 玻璃感滑块 */
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;               /* 单页应用：滚动交给内部容器，杜绝横向溢出 */
+}
+
+/* 文档级排版 → 全项目继承 */
+body {
+  font-family: var(--f-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-ligatures: none;
+  -webkit-tap-highlight-color: transparent;
+
+  /* ── 墨底 + 三张纹理（纯 CSS，零图片；旧的网格底纹与 CRT 扫描线已删除）──
+     图层自上而下：
+       --tex-grain     极细颗粒（替代 CRT 扫描线的"胶片呼吸"）
+       --tex-specular  玻璃斜光（左上到右下的一抹冷光）
+       --tex-groove    唱片沟槽（极低对比同心细环）
+       两团强调色溢出光（薄荷在左上、琥珀在右下，只用 tokens 里的预混色）
+  */
+  background-color: var(--c-ink-900);
+  background-image:
+    var(--tex-grain),
+    var(--tex-specular),
+    var(--tex-groove),
+    radial-gradient(1200px 760px at 16% -8%, var(--t-mint-glow), transparent 62%),
+    radial-gradient(900px 620px at 94% 108%, var(--t-amber-glow), transparent 60%);
+  background-repeat: repeat, no-repeat, repeat, no-repeat, no-repeat;
+  background-size: auto, cover, auto, auto, auto;
+  background-attachment: fixed, fixed, fixed, fixed, fixed;
+}
+
+/* 块级元素的边距一律清零，间距由布局（gap / tokens）决定 */
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, pre {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ============================================================================
+   2. 排版基线
+   ========================================================================== */
+h1 {
+  font-family: var(--f-display);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-wide);
+}
+
+h2 {
+  font-family: var(--f-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-label);
+}
+
+h3 {
+  font-family: var(--f-ui);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+
+h4, h5, h6 {
+  font-family: var(--f-ui);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+
+p {
+  color: var(--c-text-dim);
+}
+
+b, strong {
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+small {
+  font-size: var(--fs-micro);
+}
+
+/* 等宽族只用于数字 / 键位 / 小票（--f-num 已在 tokens 里声明系统字，离线可用） */
+code, kbd, samp, pre {
+  font-family: var(--f-num);
+  font-size: 0.94em;
+}
+
+a {
+  color: var(--c-mint-300);
+  text-decoration: none;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 媒体元素统一块级，避免行内间隙把布局撑出 1~4px */
+img, svg, canvas, video, audio {
+  display: block;
+  max-width: 100%;
+}
+
+img, svg, video {
+  height: auto;
+}
+
+hr {
+  margin: 0;
+  height: 1px;
+  border: 0;
+  background: var(--t-glass-3);
+}
+
+/* 焦点环以外的默认行为：鼠标点出来的焦点不描边（:focus-visible 才描） */
+:focus {
+  outline: none;
+}
+
+/* 键盘焦点：2px 琥珀描边 + tokens 里的 --sh-focus 双环（V7 验收项） */
+:focus-visible {
+  outline: 2px solid var(--c-amber-300);
+  outline-offset: 2px;
+  box-shadow: var(--sh-focus);
+}
+
+/* 选中态：琥珀底 + 反白字，与主色保持一致 */
+::selection {
+  background: var(--c-amber-300);
+  color: var(--c-text-ink);
+  text-shadow: none;
+}
+
+/* ============================================================================
+   3. 表单元素基线（外观细节在 components.css 的 .c-input / .c-select / .c-range）
+   ========================================================================== */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+select {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* 占位符是可读提示（例：endpoint 示例地址），按 §7.1 V5 的 4.5:1 门槛用 --c-text-dim；
+   --c-text-mute（4.34:1）只留给真禁用态与纯装饰。 */
+::placeholder {
+  color: var(--c-text-dim);
+  opacity: 1;
+}
+
+/* 文件选择框：系统原生的那截按钮无法完全重绘，只压暗文字与尺寸 */
+input[type="file"] {
+  max-width: 100%;
+  min-height: var(--hit-target);   /* V4：input 也是交互元素，热区不缩 */
+  font-size: var(--fs-small);
+  color: var(--c-text-dim);
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  min-height: 32px;
+  font: inherit;
+  color: var(--c-text);
+  background: var(--t-glass-2);
+  border: var(--br-hair);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: var(--t-glass-3);
+}
+
+[hidden] {
+  display: none;
+}
+
+/* ============================================================================
+   4. 滚动条（细 + 玻璃感）
+   标准属性在 html 上（见 §1），这里补 WebKit 的伪元素细节。
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--t-glass-3);
+  border-radius: var(--r-pill);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-ink-400);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner,
+::-webkit-resizer {
+  background: transparent;
+}
+
+/* ============================================================================
+   5. 应用骨架几何
+   ★ 全部用 :where()（特异性 0），任何后置样式（screens.css / adventure-ui.css /
+     以后 Lead 直接在 index.html 或组件里写的规则）都能直接覆盖，不留优先权地雷。
+   ========================================================================== */
+:where(#app) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--w-rail);
+  grid-template-rows: var(--h-topbar) minmax(0, 1fr) var(--h-footer);
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* 顶栏横跨整行 */
+:where(.app-topbar, #app-topbar) {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+/* 舞台：第 1 列第 2 行；所有 HUD 浮层靠它定位 */
+:where(#stage) {
+  position: relative;
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;   /* 舞台内浮层的层叠上下文，避免溢出到面板/顶栏 */
+}
+
+:where(#stage canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 2D 画布默认不参与显示；main.js 的 setRenderMode() 会写行内 display 覆盖本行 */
+:where(#canvas2d) {
+  display: none;
+}
+
+/* 调音台：第 2 列第 2 行 */
+:where(#panel) {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 底栏横跨整行 */
+:where(.app-footer, #app footer) {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  min-width: 0;
+}
+
+/* 版本戳 #build-tag（.footer__build）在底栏里，样式见 hud.css §9；
+   它不再是 fixed 浮层（fixed 版本会压住 #panel，V6 判红）。 */
+
+/* ============================================================================
+   6. 首帧骨架 #boot-gate（main.js 在 boot 结束时移除 body.is-booting）
+   ----------------------------------------------------------------------------
+   静态品牌页：JS 未就绪时也不会是黑屏/白闪，且不会和 canvas 抢焦点。
+   ========================================================================== */
+#boot-gate {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-screen);
+  display: grid;
+  place-items: center;
+  padding: var(--s-6);
+  text-align: center;
+  color: var(--c-text-dim);
+  background-color: var(--c-ink-900);
+  background-image:
+    var(--tex-grain),
+    var(--tex-groove),
+    var(--tex-specular),
+    radial-gradient(900px 620px at 50% 34%, var(--t-mint-glow), transparent 66%);
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
+  background-size: auto, auto, cover, auto;
+  transition: opacity var(--m-screen) var(--e-out), visibility var(--m-screen);
+}
+
+/* 首帧骨架只在 boot 期间存在；is-booting 一移除就彻底隐藏（不占位、不吃点击） */
+body:not(.is-booting) #boot-gate {
+  display: none;
+}
+
+#boot-gate .boot-gate__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+}
+
+#boot-gate .boot-gate__mark {
+  font-family: var(--f-display);
+  font-size: var(--fs-d2);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-hero);
+  color: var(--c-amber-300);
+  text-shadow: var(--sh-glow-amber);
+}
+
+#boot-gate .boot-gate__zh {
+  font-family: var(--f-cjk);
+  font-size: var(--fs-body);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-mint-300);
+}
+
+#boot-gate .boot-gate__line {
+  position: relative;
+  width: 220px;
+  height: 2px;
+  margin-top: var(--s-2);
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--t-glass-2);
+}
+
+#boot-gate .boot-gate__line > i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--c-amber-500), var(--c-amber-300));
+  transform-origin: left center;
+  animation: boot-line 1400ms var(--e-out) infinite;
+}
+
+@keyframes boot-line {
+  0%   { transform: scaleX(0.06); opacity: 0.55; }
+  55%  { transform: scaleX(0.72); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0.25; }
+}
+
+#boot-gate .boot-gate__hint {
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+
+/* ============================================================================
+   7. 减少动效降级（--m-* 令牌在 tokens.css 的 reduce 分支里已压到 1ms；
+      这里再关掉本层自带的循环动画与平滑滚动）
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  #boot-gate .boot-gate__line > i {
+    animation: none;
+    transform: scaleX(1);
+    opacity: 0.85;
+  }
+}
+
+/* ============================================================================
+   8. 视口档位（用户追加需求「各种大大小小的 UI」）
+   ----------------------------------------------------------------------------
+   ★ 只覆盖"需要随视口变化"的令牌，其余一律沿用 ui/tokens.css 的真相源。
+   ★ 用 :root 覆盖而不是给每个组件写死像素：--w-rail 一处改，骨架网格
+     （#app 的 minmax(0,1fr) var(--w-rail)）与 #panel 宽度自动同步，不会错位。
+   档位（与 ui/hud.css §16 的断点一一对应，边界不留 1px 破口）：
+     ≥1800      大屏：调音台 460、字号上探一档（大屏不留大片空白）
+     ≥1440      主基线：tokens 默认（调音台 420）
+     1024–1439  笔记本：调音台 360
+     ≤1023.98   抽屉（由 hud.css 接管定位）
+   ========================================================================== */
+@media (min-width: 1800px) {
+  :root {
+    --w-rail: 460px;
+
+    /* 字号上探一档：只抬"面"的层级（大标题/数字/正文），微字保持不变以免过密 */
+    --fs-d1: 48px;
+    --fs-d2: 36px;
+    --fs-h1: 24px;
+    --fs-h2: 18px;
+    --fs-body: 15px;
+    --fs-small: 13px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  :root {
+    --w-rail: 360px;
+  }
+}
+
+/* ============================================================================
+   9. 说明
+   组件级的无障碍偏好（prefers-contrast 等）写在 components.css / hud.css 里，
+   本文件只负责地基：重置、文档气质、焦点/选中/滚动条、骨架几何、首帧骨架、视口档位。
+   ========================================================================== */

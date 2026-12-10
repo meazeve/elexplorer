@@ -1,0 +1,678 @@
+{
+ "url": "http://127.0.0.1:8000/index.html",
+ "cdpPort": 9500,
+ "measuredAt": "2026-11-17T02:52:38.465Z",
+ "phases": {
+  "atLoad": {
+   "nav": [
+    {
+     "name": "http://127.0.0.1:8000/index.html",
+     "type": "navigate",
+     "transferSize": 23246,
+     "encodedBodySize": 22946,
+     "decodedBodySize": 22946,
+     "duration": 294.8,
+     "domContentLoaded": 31.5,
+     "loadEventEnd": 294.8
+    }
+   ],
+   "res": [
+    {
+     "name": "http://127.0.0.1:8000/main.js?v=1794883958195",
+     "initiatorType": "script",
+     "transferSize": 51532,
+     "encodedBodySize": 51232,
+     "decodedBodySize": 51232,
+     "duration": 6.9,
+     "startTime": 30.8,
+     "responseEnd": 37.7
+    },
+    {
+     "name": "http://127.0.0.1:8000/chartgen.js",
+     "initiatorType": "script",
+     "transferSize": 4435,
+     "encodedBodySize": 4135,
+     "decodedBodySize": 4135,
+     "duration": 21.4,
+     "startTime": 149.5,
+     "responseEnd": 170.9
+    },
+    {
+     "name": "http://127.0.0.1:8000/judge.js",
+     "initiatorType": "script",
+     "transferSize": 6347,
+     "encodedBodySize": 6047,
+     "decodedBodySize": 6047,
+     "duration": 23.4,
+     "startTime": 149.5,
+     "responseEnd": 172.9
+    },
+    {
+     "name": "http://127.0.0.1:8000/chartfromaudio.js",
+     "initiatorType": "script",
+     "transferSize": 6407,
+     "encodedBodySize": 6107,
+     "decodedBodySize": 6107,
+     "duration": 26.1,
+     "startTime": 149.8,
+     "responseEnd": 175.9
+    },
+    {
+     "name": "http://127.0.0.1:8000/timing.js",
+     "initiatorType": "script",
+     "transferSize": 3560,
+     "encodedBodySize": 3260,
+     "decodedBodySize": 3260,
+     "duration": 35,
+     "startTime": 149.9,
+     "responseEnd": 184.9
+    },
+    {
+     "name": "http://127.0.0.1:8000/chartformat.js",
+     "initiatorType": "script",
+     "transferSize": 9644,
+     "encodedBodySize": 9344,
+     "decodedBodySize": 9344,
+     "duration": 40.3,
+     "startTime": 150,
+     "responseEnd": 190.3
+    },
+    {
+     "name": "http://127.0.0.1:8000/npc_engine.js",
+     "initiatorType": "script",
+     "transferSize": 18020,
+     "encodedBodySize": 17720,
+     "decodedBodySize": 17720,
+     "duration": 46.9,
+     "startTime": 150.2,
+     "responseEnd": 197.1
+    },
+    {
+     "name": "http://127.0.0.1:8000/npc_brain.js",
+     "initiatorType": "script",
+     "transferSize": 27927,
+     "encodedBodySize": 27627,
+     "decodedBodySize": 27627,
+     "duration": 51.9,
+     "startTime": 150.3,
+     "responseEnd": 202.2
+    },
+    {
+     "name": "http://127.0.0.1:8000/scene3d.js",
+     "initiatorType": "script",
+     "transferSize": 29337,
+     "encodedBodySize": 29037,
+     "decodedBodySize": 29037,
+     "duration": 59.3,
+     "startTime": 150.3,
+     "responseEnd": 209.6
+    },
+    {
+     "name": "http://127.0.0.1:8000/tutorial.js",
+     "initiatorType": "script",
+     "transferSize": 4427,
+     "encodedBodySize": 4127,
+     "decodedBodySize": 4127,
+     "duration": 57.6,
+     "startTime": 150.4,
+     "responseEnd": 208
+    },
+    {
+     "name": "http://127.0.0.1:8000/bgm.js",
+     "initiatorType": "script",
+     "transferSize": 4911,
+     "encodedBodySize": 4611,
+     "decodedBodySize": 4611,
+     "duration": 61.7,
+     "startTime": 150.4,
+     "responseEnd": 212.1
+    },
+    {
+     "name": "http://127.0.0.1:8000/opening.js",
+     "initiatorType": "script",
+     "transferSize": 20657,
+     "encodedBodySize": 20357,
+     "decodedBodySize": 20357,
+     "duration": 72.3,
+     "startTime": 150.4,
+     "responseEnd": 222.7
+    },
+    {
+     "name": "http://127.0.0.1:8000/auth.js",
+     "initiatorType": "script",
+     "transferSize": 7979,
+     "encodedBodySize": 7679,
+     "decodedBodySize": 7679,
+     "duration": 72.8,
+     "startTime": 150.7,
+     "responseEnd": 223.5
+    },
+    {
+     "name": "http://127.0.0.1:8000/ui.js",
+     "initiatorType": "script",
+     "transferSize": 13829,
+     "encodedBodySize": 13529,
+     "decodedBodySize": 13529,
+     "duration": 73.8,
+     "startTime": 150.8,
+     "responseEnd": 224.6
+    },
+    {
+     "name": "http://127.0.0.1:8000/dance_lib.js",
+     "initiatorType": "script",
+     "transferSize": 4510,
+     "encodedBodySize": 4210,
+     "decodedBodySize": 4210,
+     "duration": 75.1,
+     "startTime": 150.8,
+     "responseEnd": 225.9
+    },
+    {
+     "name": "http://127.0.0.1:8000/dialogue_template.js",
+     "initiatorType": "script",
+     "transferSize": 7843,
+     "encodedBodySize": 7543,
+     "decodedBodySize": 7543,
+     "duration": 30.6,
+     "startTime": 199.2,
+     "responseEnd": 229.8
+    },
+    {
+     "name": "http://127.0.0.1:8000/vendor/three.module.js",
+     "initiatorType": "script",
+     "transferSize": 1326316,
+     "encodedBodySize": 1326016,
+     "decodedBodySize": 1326016,
+     "duration": 49.3,
+     "startTime": 211.8,
+     "responseEnd": 261.1
+    },
+    {
+     "name": "http://127.0.0.1:8000/vendor/GLTFLoader.js",
+     "initiatorType": "script",
+     "transferSize": 113490,
+     "encodedBodySize": 113190,
+     "decodedBodySize": 113190,
+     "duration": 38.6,
+     "startTime": 211.9,
+     "responseEnd": 250.5
+    },
+    {
+     "name": "http://127.0.0.1:8000/character.js",
+     "initiatorType": "script",
+     "transferSize": 14175,
+     "encodedBodySize": 13875,
+     "decodedBodySize": 13875,
+     "duration": 22.7,
+     "startTime": 212,
+     "responseEnd": 234.7
+    },
+    {
+     "name": "http://127.0.0.1:8000/vendor/BufferGeometryUtils.js",
+     "initiatorType": "script",
+     "transferSize": 33593,
+     "encodedBodySize": 33293,
+     "decodedBodySize": 33293,
+     "duration": 9.6,
+     "startTime": 252.9,
+     "responseEnd": 262.5
+    }
+   ],
+   "readyState": "complete",
+   "resourceCount": 20,
+   "imgs": []
+  },
+  "settled": {
+   "nav": [
+    {
+     "name": "http://127.0.0.1:8000/index.html",
+     "type": "navigate",
+     "transferSize": 23246,
+     "encodedBodySize": 22946,
+     "decodedBodySize": 22946,
+     "duration": 294.8,
+     "domContentLoaded": 31.5,
+     "loadEventEnd": 294.8
+    }
+   ],
+   "res": [
+    {
+     "name": "http://127.0.0.1:8000/main.js?v=1794883958195",
+     "initiatorType": "script",
+     "transferSize": 51532,
+     "encodedBodySize": 51232,
+     "decodedBodySize": 51232,
+     "duration": 6.9,
+     "startTime": 30.8,
+     "responseEnd": 37.7
+    },
+    {
+     "name": "http://127.0.0.1:8000/chartgen.js",
+     "initiatorType": "script",
+     "transferSize": 4435,
+     "encodedBodySize": 4135,
+     "decodedBodySize": 4135,
+     "duration": 21.4,
+     "startTime": 149.5,
+     "responseEnd": 170.9
+    },
+    {
+     "name": "http://127.0.0.1:8000/judge.js",
+     "initiatorType": "script",
+     "transferSize": 6347,
+     "encodedBodySize": 6047,
+     "decodedBodySize": 6047,
+     "duration": 23.4,
+     "startTime": 149.5,
+     "responseEnd": 172.9
+    },
+    {
+     "name": "http://127.0.0.1:8000/chartfromaudio.js",
+     "initiatorType": "script",
+     "transferSize": 6407,
+     "encodedBodySize": 6107,
+     "decodedBodySize": 6107,
+     "duration": 26.1,
+     "startTime": 149.8,
+     "responseEnd": 175.9
+    },
+    {
+     "name": "http://127.0.0.1:8000/timing.js",
+     "initiatorType": "script",
+     "transferSize": 3560,
+     "encodedBodySize": 3260,
+     "decodedBodySize": 3260,
+     "duration": 35,
+     "startTime": 149.9,
+     "responseEnd": 184.9
+    },
+    {
+     "name": "http://127.0.0.1:8000/chartformat.js",
+     "initiatorType": "script",
+     "transferSize": 9644,
+     "encodedBodySize": 9344,
+     "decodedBodySize": 9344,
+     "duration": 40.3,
+     "startTime": 150,
+     "responseEnd": 190.3
+    },
+    {
+     "name": "http://127.0.0.1:8000/npc_engine.js",
+     "initiatorType": "script",
+     "transferSize": 18020,
+     "encodedBodySize": 17720,
+     "decodedBodySize": 17720,
+     "duration": 46.9,
+     "startTime": 150.2,
+     "responseEnd": 197.1
+    },
+    {
+     "name": "http://127.0.0.1:8000/npc_brain.js",
+     "initiatorType": "script",
+     "transferSize": 27927,
+     "encodedBodySize": 27627,
+     "decodedBodySize": 27627,
+     "duration": 51.9,
+     "startTime": 150.3,
+     "responseEnd": 202.2
+    },
+    {
+     "name": "http://127.0.0.1:8000/scene3d.js",
+     "initiatorType": "script",
+     "transferSize": 29337,
+     "encodedBodySize": 29037,
+     "decodedBodySize": 29037,
+     "duration": 59.3,
+     "startTime": 150.3,
+     "responseEnd": 209.6
+    },
+    {
+     "name": "http://127.0.0.1:8000/tutorial.js",
+     "initiatorType": "script",
+     "transferSize": 4427,
+     "encodedBodySize": 4127,
+     "decodedBodySize": 4127,
+     "duration": 57.6,
+     "startTime": 150.4,
+     "responseEnd": 208
+    },
+    {
+     "name": "http://127.0.0.1:8000/bgm.js",
+     "initiatorType": "script",
+     "transferSize": 4911,
+     "encodedBodySize": 4611,
+     "decodedBodySize": 4611,
+     "duration": 61.7,
+     "startTime": 150.4,
+     "responseEnd": 212.1
+    },
+    {
+     "name": "http://127.0.0.1:8000/opening.js",
+     "initiatorType": "script",
+     "transferSize": 20657,
+     "encodedBodySize": 20357,
+     "decodedBodySize": 20357,
+     "duration": 72.3,
+     "startTime": 150.4,
+     "responseEnd": 222.7
+    },
+    {
+     "name": "http://127.0.0.1:8000/auth.js",
+     "initiatorType": "script",
+     "transferSize": 7979,
+     "encodedBodySize": 7679,
+     "decodedBodySize": 7679,
+     "duration": 72.8,
+     "startTime": 150.7,
+     "responseEnd": 223.5
+    },
+    {
+     "name": "http://127.0.0.1:8000/ui.js",
+     "initiatorType": "script",
+     "transferSize": 13829,
+     "encodedBodySize": 13529,
+     "decodedBodySize": 13529,
+     "duration": 73.8,
+     "startTime": 150.8,
+     "responseEnd": 224.6
+    },
+    {
+     "name": "http://127.0.0.1:8000/dance_lib.js",
+     "initiatorType": "script",
+     "transferSize": 4510,
+     "encodedBodySize": 4210,
+     "decodedBodySize": 4210,
+     "duration": 75.1,
+     "startTime": 150.8,
+     "responseEnd": 225.9
+    },
+    {
+     "name": "http://127.0.0.1:8000/dialogue_template.js",
+     "initiatorType": "script",
+     "transferSize": 7843,
+     "encodedBodySize": 7543,
+     "decodedBodySize": 7543,
+     "duration": 30.6,
+     "startTime": 199.2,
+     "responseEnd": 229.8
+    },
+    {
+     "name": "http://127.0.0.1:8000/vendor/three.module.js",
+     "initiatorType": "script",
+     "transferSize": 1326316,
+     "encodedBodySize": 1326016,
+     "decodedBodySize": 1326016,
+     "duration": 49.3,
+     "startTime": 211.8,
+     "responseEnd": 261.1
+    },
+    {
+     "name": "http://127.0.0.1:8000/vendor/GLTFLoader.js",
+     "initiatorType": "script",
+     "transferSize": 113490,
+     "encodedBodySize": 113190,
+     "decodedBodySize": 113190,
+     "duration": 38.6,
+     "startTime": 211.9,
+     "responseEnd": 250.5
+    },
+    {
+     "name": "http://127.0.0.1:8000/character.js",
+     "initiatorType": "script",
+     "transferSize": 14175,
+     "encodedBodySize": 13875,
+     "decodedBodySize": 13875,
+     "duration": 22.7,
+     "startTime": 212,
+     "responseEnd": 234.7
+    },
+    {
+     "name": "http://127.0.0.1:8000/vendor/BufferGeometryUtils.js",
+     "initiatorType": "script",
+     "transferSize": 33593,
+     "encodedBodySize": 33293,
+     "decodedBodySize": 33293,
+     "duration": 9.6,
+     "startTime": 252.9,
+     "responseEnd": 262.5
+    },
+    {
+     "name": "http://127.0.0.1:8000/health",
+     "initiatorType": "fetch",
+     "transferSize": 1588,
+     "encodedBodySize": 1288,
+     "decodedBodySize": 1288,
+     "duration": 6.1,
+     "startTime": 385.9,
+     "responseEnd": 392
+    },
+    {
+     "name": "http://127.0.0.1:8000/models/opening/luxi_opt.glb",
+     "initiatorType": "fetch",
+     "transferSize": 3941220,
+     "encodedBodySize": 3940920,
+     "decodedBodySize": 3940920,
+     "duration": 463.6,
+     "startTime": 414.9,
+     "responseEnd": 878.5
+    },
+    {
+     "name": "http://127.0.0.1:8000/models/opening/aliu_opt.glb",
+     "initiatorType": "fetch",
+     "transferSize": 3797056,
+     "encodedBodySize": 3796756,
+     "decodedBodySize": 3796756,
+     "duration": 500.7,
+     "startTime": 415.2,
+     "responseEnd": 915.9
+    },
+    {
+     "name": "http://127.0.0.1:8000/models/opening/lingyue_opt.glb",
+     "initiatorType": "fetch",
+     "transferSize": 3575544,
+     "encodedBodySize": 3575244,
+     "decodedBodySize": 3575244,
+     "duration": 502.8,
+     "startTime": 415.3,
+     "responseEnd": 918.1
+    },
+    {
+     "name": "http://127.0.0.1:8000/models/opening/shard_opt.glb",
+     "initiatorType": "fetch",
+     "transferSize": 2690696,
+     "encodedBodySize": 2690396,
+     "decodedBodySize": 2690396,
+     "duration": 469.1,
+     "startTime": 415.5,
+     "responseEnd": 884.6
+    },
+    {
+     "name": "http://127.0.0.1:8000/models/opening/note_full_opt.glb",
+     "initiatorType": "fetch",
+     "transferSize": 3380496,
+     "encodedBodySize": 3380196,
+     "decodedBodySize": 3380196,
+     "duration": 503.9,
+     "startTime": 415.5,
+     "responseEnd": 919.4
+    },
+    {
+     "name": "http://127.0.0.1:8000/models/dance/luxi_dance_Hip_Hop_Dancing.glb",
+     "initiatorType": "fetch",
+     "transferSize": 11783032,
+     "encodedBodySize": 11782732,
+     "decodedBodySize": 11782732,
+     "duration": 273.5,
+     "startTime": 4455.6,
+     "responseEnd": 4729.1
+    }
+   ],
+   "readyState": "complete",
+   "resourceCount": 27,
+   "imgs": []
+  }
+ },
+ "consoleErrors": [],
+ "phase1_to_settled_ms": 5172,
+ "summary": {
+  "htmlDoc": {
+   "name": "http://127.0.0.1:8000/index.html",
+   "transferSize": 23246,
+   "duration": 294.8,
+   "domContentLoaded": 31.5,
+   "loadEventEnd": 294.8
+  },
+  "totalTransferBytes": 30901817,
+  "totalTransferMB": 29.47,
+  "resourceCount": 27,
+  "coverRequests": [],
+  "coverBytes": 0,
+  "coverSharePct": 0,
+  "imageRequests": [],
+  "glbCount": 6,
+  "glbBytes": 29168044,
+  "glbSharePct": 94.39,
+  "glbs": [
+   {
+    "name": "/models/dance/luxi_dance_Hip_Hop_Dancing.glb",
+    "bytes": 11783032,
+    "MB": 11.24,
+    "startMs": 4455.6,
+    "endMs": 4729.1,
+    "durationMs": 273.5
+   },
+   {
+    "name": "/models/opening/luxi_opt.glb",
+    "bytes": 3941220,
+    "MB": 3.76,
+    "startMs": 414.9,
+    "endMs": 878.5,
+    "durationMs": 463.6
+   },
+   {
+    "name": "/models/opening/aliu_opt.glb",
+    "bytes": 3797056,
+    "MB": 3.62,
+    "startMs": 415.2,
+    "endMs": 915.9,
+    "durationMs": 500.7
+   },
+   {
+    "name": "/models/opening/lingyue_opt.glb",
+    "bytes": 3575544,
+    "MB": 3.41,
+    "startMs": 415.3,
+    "endMs": 918.1,
+    "durationMs": 502.8
+   },
+   {
+    "name": "/models/opening/note_full_opt.glb",
+    "bytes": 3380496,
+    "MB": 3.22,
+    "startMs": 415.5,
+    "endMs": 919.4,
+    "durationMs": 503.9
+   },
+   {
+    "name": "/models/opening/shard_opt.glb",
+    "bytes": 2690696,
+    "MB": 2.57,
+    "startMs": 415.5,
+    "endMs": 884.6,
+    "durationMs": 469.1
+   }
+  ],
+  "others": [
+   {
+    "name": "/vendor/three.module.js",
+    "initiator": "script",
+    "bytes": 1326316,
+    "ms": 49.3
+   },
+   {
+    "name": "/vendor/GLTFLoader.js",
+    "initiator": "script",
+    "bytes": 113490,
+    "ms": 38.6
+   },
+   {
+    "name": "/main.js",
+    "initiator": "script",
+    "bytes": 51532,
+    "ms": 6.9
+   },
+   {
+    "name": "/vendor/BufferGeometryUtils.js",
+    "initiator": "script",
+    "bytes": 33593,
+    "ms": 9.6
+   },
+   {
+    "name": "/scene3d.js",
+    "initiator": "script",
+    "bytes": 29337,
+    "ms": 59.3
+   },
+   {
+    "name": "/npc_brain.js",
+    "initiator": "script",
+    "bytes": 27927,
+    "ms": 51.9
+   },
+   {
+    "name": "/opening.js",
+    "initiator": "script",
+    "bytes": 20657,
+    "ms": 72.3
+   },
+   {
+    "name": "/npc_engine.js",
+    "initiator": "script",
+    "bytes": 18020,
+    "ms": 46.9
+   },
+   {
+    "name": "/character.js",
+    "initiator": "script",
+    "bytes": 14175,
+    "ms": 22.7
+   },
+   {
+    "name": "/ui.js",
+    "initiator": "script",
+    "bytes": 13829,
+    "ms": 73.8
+   },
+   {
+    "name": "/chartformat.js",
+    "initiator": "script",
+    "bytes": 9644,
+    "ms": 40.3
+   },
+   {
+    "name": "/auth.js",
+    "initiator": "script",
+    "bytes": 7979,
+    "ms": 72.8
+   },
+   {
+    "name": "/dialogue_template.js",
+    "initiator": "script",
+    "bytes": 7843,
+    "ms": 30.6
+   },
+   {
+    "name": "/chartfromaudio.js",
+    "initiator": "script",
+    "bytes": 6407,
+    "ms": 26.1
+   },
+   {
+    "name": "/judge.js",
+    "initiator": "script",
+    "bytes": 6347,
+    "ms": 23.4
+   }
+  ]
+ }
+}

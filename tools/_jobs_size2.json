@@ -1,0 +1,6 @@
+﻿[
+ {"out":"assets/concept/_wip/_sz_3072x1024.png","prompt":"a single smooth matte grey sphere on plain white background","model":"Tongyi-MAI/Z-Image-Turbo","size":"3072x1024","seed":11,"note":"size probe"},
+ {"out":"assets/concept/_wip/_sz_2560x1024.png","prompt":"a single smooth matte grey sphere on plain white background","model":"Tongyi-MAI/Z-Image-Turbo","size":"2560x1024","seed":11,"note":"size probe"},
+ {"out":"assets/concept/_wip/_sz_2048x1536.png","prompt":"a single smooth matte grey sphere on plain white background","model":"Tongyi-MAI/Z-Image-Turbo","size":"2048x1536","seed":11,"note":"size probe"},
+ {"out":"assets/concept/_wip/_sz_1024x1536.png","prompt":"a single smooth matte grey sphere on plain white background","model":"Tongyi-MAI/Z-Image-Turbo","size":"1024x1536","seed":11,"note":"size probe"}
+]

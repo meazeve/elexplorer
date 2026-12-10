@@ -1,0 +1,20 @@
+# 含明文密钥，绝不提交
+llm.config.json
+llm.config.json.*
+tools/ai3d.config.json
+tools/ai2d.config.json
+# 本地产物 / 备份
+*.bak
+serve.py.bak-keyfix
+# 本地实测产物
+qa/shots/
+qa/.cdp.lock
+node_modules/
+*.log
+# NPC MCP：搜索凭据与本地状态（记忆/关系值），绝不提交
+mcp/.env
+mcp/state/
+
+# 构建工具产物
+_build_release.py
+_manifest.json

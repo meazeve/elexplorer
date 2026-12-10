@@ -1,0 +1,50 @@
+[
+ {
+  "out": "D:\\Users\\pyz86\\Desktop\\AI产品\\无事发生\\assets\\concept\\scene_components\\_cand\\c1_bar_counter__batch2_s3214.png",
+  "prompt": "a single wooden tavern bar counter with a back bar shelf, long dark oak counter with brass foot rail, shelf behind holding rows of bottles and small barrels, cyan glowing bottle labels, isolated prop. stylized game concept art, painted illustration, cool indigo palette #1b2340, luminescent cyan #6fe6ff emissive accents, weathered stone and brushed brass materials, soft volumetric light, clean silhouette, single object centered, plain neutral background, no text, no watermark, orthographic-friendly 3/4 view. asset turnaround reference for image-to-3D reconstruction: exactly one object, the whole object fully inside the frame with at least 10 percent empty margin on all four sides, perfectly centered, plain flat neutral mid-grey studio background, even ambient lighting, no cast shadow, no floor, no ground plane, no reflection, no text, no letters, no watermark, no logo, no multiple objects, no collage, no grid, no border, no frame.",
+  "negative": "text, letters, words, watermark, signature, logo, caption, multiple objects, collage, grid of images, border, frame, mockup, split panels, people, characters, creature, cast shadow, drop shadow, ground shadow, floor, landscape background, sky, clouds, motion blur, depth of field, bokeh, low quality, jpeg artifacts, cropped, out of frame, duplicate objects, mirror reflection, chromatic aberration",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "size": "1024x1024",
+  "seed": 3214,
+  "steps": 8,
+  "guidance": 3.0,
+  "max_wait_s": 1800,
+  "note": "c1_bar_counter batch2 cand0"
+ },
+ {
+  "out": "D:\\Users\\pyz86\\Desktop\\AI产品\\无事发生\\assets\\concept\\scene_components\\_cand\\b3_graffiti_wall__batch2_s4045.png",
+  "prompt": "a single freestanding brick wall panel with spray-painted neon graffiti of abstract musical notes and sound waves, string of warm light bulbs hanging along the top edge, weathered red-brown bricks, isolated prop, whole wall visible. stylized game concept art, painted illustration, cool indigo palette #1b2340, luminescent cyan #6fe6ff emissive accents, weathered stone and brushed brass materials, soft volumetric light, clean silhouette, single object centered, plain neutral background, no text, no watermark, orthographic-friendly 3/4 view. asset turnaround reference for image-to-3D reconstruction: exactly one object, the whole object fully inside the frame with at least 10 percent empty margin on all four sides, perfectly centered, plain flat neutral mid-grey studio background, even ambient lighting, no cast shadow, no floor, no ground plane, no reflection, no text, no letters, no watermark, no logo, no multiple objects, no collage, no grid, no border, no frame.",
+  "negative": "text, letters, words, watermark, signature, logo, caption, multiple objects, collage, grid of images, border, frame, mockup, split panels, people, characters, creature, cast shadow, drop shadow, ground shadow, floor, landscape background, sky, clouds, motion blur, depth of field, bokeh, low quality, jpeg artifacts, cropped, out of frame, duplicate objects, mirror reflection, chromatic aberration",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "size": "1024x1536",
+  "seed": 4045,
+  "steps": 8,
+  "guidance": 3.0,
+  "max_wait_s": 1800,
+  "note": "b3_graffiti_wall batch2 cand1"
+ },
+ {
+  "out": "D:\\Users\\pyz86\\Desktop\\AI产品\\无事发生\\assets\\concept\\scene_components\\_cand\\c2_record_player__batch2_s3963.png",
+  "prompt": "a single vintage vinyl record player, wooden plinth with brass corner trim, one spinning black vinyl record with cyan glowing grooves, slim brass tonearm, single small brass speaker grille, isolated prop. stylized game concept art, painted illustration, cool indigo palette #1b2340, luminescent cyan #6fe6ff emissive accents, weathered stone and brushed brass materials, soft volumetric light, clean silhouette, single object centered, plain neutral background, no text, no watermark, orthographic-friendly 3/4 view. asset turnaround reference for image-to-3D reconstruction: exactly one object, the whole object fully inside the frame with at least 10 percent empty margin on all four sides, perfectly centered, plain flat neutral mid-grey studio background, even ambient lighting, no cast shadow, no floor, no ground plane, no reflection, no text, no letters, no watermark, no logo, no multiple objects, no collage, no grid, no border, no frame.",
+  "negative": "text, letters, words, watermark, signature, logo, caption, multiple objects, collage, grid of images, border, frame, mockup, split panels, people, characters, creature, cast shadow, drop shadow, ground shadow, floor, landscape background, sky, clouds, motion blur, depth of field, bokeh, low quality, jpeg artifacts, cropped, out of frame, duplicate objects, mirror reflection, chromatic aberration",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "size": "1024x1024",
+  "seed": 3963,
+  "steps": 8,
+  "guidance": 3.0,
+  "max_wait_s": 1800,
+  "note": "c2_record_player batch2 cand0"
+ },
+ {
+  "out": "D:\\Users\\pyz86\\Desktop\\AI产品\\无事发生\\assets\\concept\\scene_components\\_cand\\s3_island_flat__fix1_s5724.png",
+  "prompt": "a single low flat disc-shaped floating island seen from a slightly high angle, wide shallow pancake profile with a thin rocky rim and thin layered stone underside, broad flat grass top surface, isolated prop, whole island visible with wide empty margins. stylized game concept art, painted illustration, cool indigo palette #1b2340, luminescent cyan #6fe6ff emissive accents, weathered stone and brushed brass materials, soft volumetric light, clean silhouette, single object centered, plain neutral background, no text, no watermark, orthographic-friendly 3/4 view. asset turnaround reference for image-to-3D reconstruction: exactly one object, the whole object fully inside the frame with at least 10 percent empty margin on all four sides, perfectly centered, plain flat neutral mid-grey studio background, even ambient lighting, no cast shadow, no floor, no ground plane, no reflection, no text, no letters, no watermark, no logo, no multiple objects, no collage, no grid, no border, no frame.",
+  "negative": "text, letters, words, watermark, signature, logo, caption, multiple objects, collage, grid of images, border, frame, mockup, split panels, people, characters, creature, cast shadow, drop shadow, ground shadow, floor, landscape background, sky, clouds, motion blur, depth of field, bokeh, low quality, jpeg artifacts, cropped, out of frame, duplicate objects, mirror reflection, chromatic aberration",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "size": "1024x1024",
+  "seed": 5724,
+  "steps": 8,
+  "guidance": 3.0,
+  "max_wait_s": 1800,
+  "note": "s3_island_flat fix1 cand1"
+ }
+]

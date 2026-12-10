@@ -1,0 +1,22 @@
+[
+ {
+  "name": "npc5_static",
+  "model": "models/generated/npc5_rigged_clean.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 6,
+    "dist": 2.0,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 14,
+    "dist": 2.0,
+    "bg": "dark"
+   }
+  ]
+ }
+]

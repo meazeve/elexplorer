@@ -1,0 +1,440 @@
+{
+ "_meta": {
+  "title": "第二轮 UI 素材（《琉璃留声》Crystalline Gramophone）· 任务清单",
+  "author": "art · task-4b",
+  "date": "2026-11-18",
+  "channel": "ModelScope 异步任务接口 + Tongyi-MAI/Z-Image-Turbo",
+  "pipeline": "ui2_gen.py 生图(纯白底) -> ui2_finalize.py 复用 tools/cutout_alpha.py 抠透明 -> alpha/RGBA/IoU/包围盒/色相 指标校验 -> _manifest_ui2.json",
+  "design_tokens": "ui/tokens.css：琥珀 #ffc46b / 薄荷 #58e6d9 / 紫水晶 #a98cff / 玫瑰 #ff5c7c / 墨底 #10131f",
+  "rules": [
+   "逐张出图，禁止 sheet（上一轮 8/9 疑似同字形的教训）",
+   "要横向长条就用横向画布（上一轮 button_tristate 的教训：方形画布会把横条画成竖条）",
+   "target 是交付尺寸；downscale_to 是 finalize 时缩放到该宽度后按比例算高，必须与 target 等比",
+   "seed 逐张写死，便于 --only 复现同一张"
+  ],
+  "groups": {
+   "note": "音符皮肤，256×256 透明底，单主体居中",
+   "judge": "判定字，640×160 透明底，横向画布 4:1 出图",
+   "rank": "评级字母，256×320 透明底，竖版画布 0.8:1 出图",
+   "keycap": "键帽，128×128 透明底",
+   "deco": "装饰件"
+  },
+  "order_note": "lead 二次调整后的顺序：评级→装饰→键帽→判定字；音符组已出 4 张后停止（deferred=true）",
+  "size_note": "交付 256/128 的素材用 512x512 出图（2~4 倍超采样），避免队列忙时 209s/张；ui2_note_tap_amber_v1 是首张已按 1024x1024 出的，保留原尺寸",
+  "note": "本文件 = 第一轮玻璃风格（style=glass）交付清单，19 条全部已出；原 3 张 deferred 音符已移交 tools/ui2_jobs_variants.json（task-7 补出）"
+ },
+ "jobs": [
+  {
+   "name": "ui2_rank_s_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_s_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "downscale_to": 256,
+   "seed": 12011,
+   "hue_target_deg": 36,
+   "expect_letters": 1,
+   "purpose": "评级 S（结算页 128px 大字母，琥珀，最高评价）",
+   "display_size": "128×160px（结算页 --fs-d1 档）",
+   "css_kind": "single",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 S，单一字母，粗壮无衬线字形，曲线圆润转折利落，字高约占画面高度 62%，水平垂直居中；字母为立体玻璃水晶质感：正面为琥珀金 #ffc46b 到 #ffe7c4 的通透渐变，笔画内部自发光，朝向观察者的棱面有一线冷白高光，字母侧面有极窄的深压 #f5a63f 折面表现厚度。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,小花,星星,徽章,盾牌",
+   "slot": "rank_s",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_rank_a_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_a_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "downscale_to": 256,
+   "seed": 12012,
+   "hue_target_deg": 174,
+   "expect_letters": 1,
+   "purpose": "评级 A（结算页 128px 大字母，薄荷）",
+   "display_size": "128×160px",
+   "css_kind": "single",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 A，单一字母，粗壮无衬线字形，两侧撇斜直、横杠清晰，字高约占画面高度 62%，水平垂直居中；字母为立体玻璃水晶质感：正面为薄荷青 #58e6d9 到 #d6fffa 的通透渐变，笔画内部自发光，朝向观察者的棱面有一线冷白高光，字母侧面有极窄的深压 #16897f 折面表现厚度。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,小花,星星,徽章,盾牌",
+   "slot": "rank_a",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_rank_b_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_b_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "downscale_to": 256,
+   "seed": 12013,
+   "hue_target_deg": 255,
+   "expect_letters": 1,
+   "purpose": "评级 B（结算页 128px 大字母，紫水晶）",
+   "display_size": "128×160px",
+   "css_kind": "single",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 B，单一字母，粗壮无衬线字形，左侧竖笔挺直、右侧两段圆弧饱满，字高约占画面高度 62%，水平垂直居中；字母为立体玻璃水晶质感：正面为紫水晶色 #a98cff 到 #cbb6ff 的通透渐变，笔画内部自发光，朝向观察者的棱面有一线冷白高光，字母侧面有极窄的深压 #5b3fa8 折面表现厚度。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,小花,星星,徽章,盾牌",
+   "slot": "rank_b",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_rank_c_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_c_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "downscale_to": 256,
+   "seed": 12014,
+   "hue_target_deg": 227,
+   "expect_letters": 1,
+   "purpose": "评级 C（结算页 128px 大字母，银灰低饱和，最低档但非失败）",
+   "display_size": "128×160px",
+   "css_kind": "single",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 C，单一字母，粗壮无衬线字形，右侧开口大而清晰，字高约占画面高度 62%，水平垂直居中；字母为立体玻璃水晶质感：正面为银灰蓝 #a8b0cc 到 #d9deec 的通透渐变（低饱和冷灰），笔画内部自发光，朝向观察者的棱面有一线冷白高光，字母侧面有极窄的深压灰色折面表现厚度。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,小花,星星,徽章,盾牌",
+   "slot": "rank_c",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_vinyl_disc_v1",
+   "group": "deco",
+   "out": "assets/ui2/raw/ui2_vinyl_disc_v1.png",
+   "size": "1024x1024",
+   "target": [
+    512,
+    512
+   ],
+   "downscale_to": 512,
+   "seed": 12020,
+   "hue_target_deg": 36,
+   "purpose": "唱片盘装饰（启动页 boot 缓慢旋转 12s/圈；结算页背景）",
+   "display_size": "220~420px，建议 opacity 0.5~0.8 叠在墨底上",
+   "css_kind": "single",
+   "prompt": "黑胶唱片的正面俯视图 UI 装饰素材：正圆盘面，盘面为深墨 #10131f 近乎黑的暗色，布满一圈圈极细的同心沟槽（沟槽给出低对比的冷白细线），中央是琥珀金 #ffc46b 的圆形标签区，标签上有一道极淡的同心圆环，正中心有细小的轴孔，盘面右上方有一道冷白高光弧线表现黑胶的光泽。必须是完美正圆、左右上下对称。纯白 #ffffff 背景，圆盘居中约占画面 92%，不要文字、不要音符、不要唱臂、不要投影、不要边框。",
+   "negative": "文字,字母,数字,音符,唱臂,唱片机,盒子,多个唱片,椭圆,变形圆,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊",
+   "slot": "vinyl_disc",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_frame_corner_v1",
+   "group": "deco",
+   "out": "assets/ui2/raw/ui2_frame_corner_v1.png",
+   "size": "512x512",
+   "target": [
+    256,
+    256
+   ],
+   "downscale_to": 256,
+   "seed": 12021,
+   "hue_target_deg": 36,
+   "purpose": "切角玻璃的角部装饰（左上角原样，其余三角用 CSS scaleX(-1)/scaleY(-1) 镜像）",
+   "display_size": "16~32px，压在 .c-card 的 --shard 切角处",
+   "css_kind": "single",
+   "prompt": "面板切角的角部装饰件 UI 素材：一个 L 形转角，对应面板的左上角——一条水平细棱与一条竖直细棱在左上以 45 度斜切相连形成切角，棱线为琥珀金 #ffc46b 的细发光线，棱线内侧有一线冷白高光，转角内侧是极薄的一层半透明玻璃面（非常淡），整体干净利落像水晶磨边。只有一个左上转角，直角朝向左上，纯白 #ffffff 背景，主体居中约占画面 62%，四周留白，不要完整方框、不要四个角、不要文字、不要投影。",
+   "negative": "完整方框,矩形边框,四个角,多个角,图案,花纹,文字,字母,数字,水印,投影,深色背景,彩色背景,渐变背景,噪点,低分辨率,模糊,照片,房间",
+   "slot": "frame_corner",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_vu_face_v1",
+   "group": "deco",
+   "out": "assets/ui2/raw/ui2_vu_face_v1.png",
+   "size": "1024x512",
+   "target": [
+    512,
+    256
+   ],
+   "downscale_to": 512,
+   "seed": 12022,
+   "hue_target_deg": 36,
+   "purpose": "VU 表盘底纹（调音台 trust/favor/tension 三块 VU 表的公用面盘底图）",
+   "display_size": "120~200px 宽，作为 VU 表的 background",
+   "css_kind": "single",
+   "prompt": "VU 电平表表盘的底纹 UI 素材，横版宽幅：一块深墨 #10131f 的半透明玻璃表盘面，边缘一圈极细的冷白高光折光，面盘上半部沿一条缓慢上翘的弧线排列均匀的细刻度线共约 11 条（左侧短、右侧略长），刻度线为琥珀金 #ffc46b 细线，右侧末端三条刻度改为玫瑰红 #ff5c7c 表现红区，刻度弧线下方留出大块空白电平区，面盘上有一道极淡的从左上到右下的玻璃高光斜带。不要指针、不要数字、不要文字、不要完整外框。纯白 #ffffff 背景，表盘居中占画面约 88%，四周留白。",
+   "negative": "指针,数字,字母,文字,刻度数字,完整外框,粗边框,螺丝,人物,手,投影,深色背景,彩色背景,渐变背景,噪点,低分辨率,模糊,照片,表盘指针",
+   "slot": "vu_face",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_keycap_d_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_d_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "downscale_to": 128,
+   "seed": 12015,
+   "expect_letters": 1,
+   "purpose": "键帽 D（home 键，底栏按键提示与教学指引）",
+   "display_size": "28~44px（--hit-target 44px 对齐）",
+   "css_kind": "single",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，键帽顶面为深墨玻璃 #10131f，四边一圈薄荷青 #58e6d9 发光细描边，描边内一线冷白高光折面表现玻璃厚度，键帽顶面正中央有一枚大写英文字母 D，字母为冷白色发光无衬线粗体。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,超出画面的键帽,小写字母,单词",
+   "slot": "keycap_d",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_keycap_f_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_f_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "downscale_to": 128,
+   "seed": 12016,
+   "expect_letters": 1,
+   "purpose": "键帽 F（左侧 2 轨）",
+   "display_size": "28~44px",
+   "css_kind": "single",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，键帽顶面为深墨玻璃 #10131f，四边一圈薄荷青 #58e6d9 发光细描边，描边内一线冷白高光折面表现玻璃厚度，键帽顶面正中央有一枚大写英文字母 F，字母为冷白色发光无衬线粗体。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,超出画面的键帽,小写字母,单词",
+   "slot": "keycap_f",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_keycap_j_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_j_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "downscale_to": 128,
+   "seed": 12017,
+   "expect_letters": 1,
+   "purpose": "键帽 J（右侧 2 轨）",
+   "display_size": "28~44px",
+   "css_kind": "single",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，键帽顶面为深墨玻璃 #10131f，四边一圈薄荷青 #58e6d9 发光细描边，描边内一线冷白高光折面表现玻璃厚度，键帽顶面正中央有一枚大写英文字母 J，字母为冷白色发光无衬线粗体，J 的下勾清楚。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,超出画面的键帽,小写字母,单词",
+   "slot": "keycap_j",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_keycap_k_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_k_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "downscale_to": 128,
+   "seed": 12018,
+   "expect_letters": 1,
+   "purpose": "键帽 K（右侧 2 轨）",
+   "display_size": "28~44px",
+   "css_kind": "single",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，键帽顶面为深墨玻璃 #10131f，四边一圈薄荷青 #58e6d9 发光细描边，描边内一线冷白高光折面表现玻璃厚度，键帽顶面正中央有一枚大写英文字母 K，字母为冷白色发光无衬线粗体。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,超出画面的键帽,小写字母,单词",
+   "slot": "keycap_k",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_keycap_e_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_e_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "downscale_to": 128,
+   "seed": 12019,
+   "expect_letters": 1,
+   "purpose": "键帽 E（交互键，琥珀强调，冒险模式 adv-pickup-prompt / 教学 tut-key）",
+   "display_size": "28~44px",
+   "css_kind": "single",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，键帽顶面为深墨玻璃 #10131f，四边一圈琥珀金 #ffc46b 发光描边（比常规键更亮，带一圈极淡的外发光），描边内一线冷白高光折面表现玻璃厚度，键帽顶面正中央有一枚大写英文字母 E，字母为琥珀金发光无衬线粗体。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,超出画面的键帽,小写字母,单词",
+   "slot": "keycap_e",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_judge_perfect_v1",
+   "group": "judge",
+   "out": "assets/ui2/raw/ui2_judge_perfect_v1.png",
+   "size": "1024x256",
+   "target": [
+    640,
+    160
+   ],
+   "downscale_to": 640,
+   "seed": 12008,
+   "hue_target_deg": 36,
+   "expect_text": "PERFECT",
+   "expect_letters": 7,
+   "purpose": "判定字 PERFECT（琥珀白，判定线正上方 72px 弹出 120ms）",
+   "display_size": "建议 320×80px（上限 640×160）",
+   "css_kind": "single",
+   "prompt": "宽幅横排 UI 文字素材：纯白 #ffffff 背景上只有一个英文单词 PERFECT，全部大写，拼写严格为 P E R F E C T 七个字母，字母间距均匀，粗体无衬线字形，笔画粗壮转折清晰，字高约占横幅高度 62%，水平垂直居中；字形为玻璃水晶质感：笔画内部是琥珀金 #ffc46b 到 #ffe7c4 的发光渐变，笔画边缘一线冷白高光与细折面，字整体微微发亮。整张图只有这一个单词，不要第二个单词、不要中文、不要数字、不要副标题、不要装饰条、不要边框、不要卡片底、不要投影。",
+   "negative": "拼写错误,变形字母,缺笔画,多余字母,小写字母,第二个单词,句子,中文,数字,水印,签名,副标题,装饰条,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,多行",
+   "slot": "judge_perfect",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_judge_good_v1",
+   "group": "judge",
+   "out": "assets/ui2/raw/ui2_judge_good_v1.png",
+   "size": "1024x256",
+   "target": [
+    640,
+    160
+   ],
+   "downscale_to": 640,
+   "seed": 12009,
+   "hue_target_deg": 174,
+   "expect_text": "GOOD",
+   "expect_letters": 4,
+   "purpose": "判定字 GOOD（薄荷，判定线正上方 72px）",
+   "display_size": "建议 320×80px（上限 640×160）",
+   "css_kind": "single",
+   "prompt": "宽幅横排 UI 文字素材：纯白 #ffffff 背景上只有一个英文单词 GOOD，全部大写，拼写严格为 G O O D 四个字母，字母间距均匀，粗体无衬线字形，笔画粗壮转折清晰，字高约占横幅高度 62%，水平垂直居中；字形为玻璃水晶质感：笔画内部是薄荷青 #58e6d9 到 #d6fffa 的发光渐变，笔画边缘一线冷白高光与细折面。整张图只有这一个单词，不要第二个单词、不要中文、不要数字、不要副标题、不要装饰条、不要边框、不要卡片底、不要投影。",
+   "negative": "拼写错误,变形字母,缺笔画,多余字母,小写字母,第二个单词,句子,中文,数字,水印,签名,副标题,装饰条,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,多行",
+   "slot": "judge_good",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_judge_miss_v1",
+   "group": "judge",
+   "out": "assets/ui2/raw/ui2_judge_miss_v1.png",
+   "size": "1024x256",
+   "target": [
+    640,
+    160
+   ],
+   "downscale_to": 640,
+   "seed": 12010,
+   "hue_target_deg": 348,
+   "expect_text": "MISS",
+   "expect_letters": 4,
+   "purpose": "判定字 MISS（玫瑰，判定线正上方 72px）",
+   "display_size": "建议 320×80px（上限 640×160）",
+   "css_kind": "single",
+   "prompt": "宽幅横排 UI 文字素材：纯白 #ffffff 背景上只有一个英文单词 MISS，全部大写，拼写严格为 M I S S 四个字母，字母间距均匀，粗体无衬线字形，笔画粗壮转折清晰，字高约占横幅高度 62%，水平垂直居中；字形为玻璃水晶质感：笔画内部是玫瑰红 #ff5c7c 的发光渐变，笔画边缘一线冷白高光与细折面。整张图只有这一个单词，不要第二个单词、不要中文、不要数字、不要副标题、不要装饰条、不要边框、不要卡片底、不要投影。",
+   "negative": "拼写错误,变形字母,缺笔画,多余字母,小写字母,第二个单词,句子,中文,数字,水印,签名,副标题,装饰条,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,多行",
+   "slot": "judge_miss",
+   "style": "glass",
+   "kind": "asset"
+  },
+  {
+   "name": "ui2_note_tap_amber_v1",
+   "group": "note",
+   "out": "assets/ui2/raw/ui2_note_tap_amber_v1.png",
+   "size": "1024x1024",
+   "target": [
+    256,
+    256
+   ],
+   "downscale_to": 256,
+   "seed": 12001,
+   "hue_target_deg": 36,
+   "purpose": "单点音符皮肤·琥珀（玩家/世界语义，4 键音游主轨）",
+   "display_size": "40~64px（音符尺寸上限受 --w-lane 92px 约束）",
+   "css_kind": "single",
+   "prompt": "节奏音游的单点音符图标（tap note）：一枚多面水晶宝石切面的圆盘，八边切面，顶面有冷白高光折面，内部有琥珀金 #ffc46b 自发光并把切面边缘照成薄亮的一线，深压色 #f5a63f 收在切面根部，另外有一道水平的冷白高光斜带横过盘面，整体像打磨过的琉璃。只有一个主体，正面平视，纯白 #ffffff 背景，主体居中约占画面 62%，四周留白，不要投影、不要文字、不要卡片底、不要圆角矩形底、不要边框。",
+   "negative": "阴影,投影,地面阴影,倒影,多个物体,重复主体,文字,字母,数字,水印,签名,人物,手,写实照片,3D 透视,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,卡片底,圆角矩形底,按钮",
+   "slot": "note_tap",
+   "style": "glass",
+   "kind": "asset",
+   "colorway": "amber"
+  },
+  {
+   "name": "ui2_note_tap_mint_v1",
+   "group": "note",
+   "out": "assets/ui2/raw/ui2_note_tap_mint_v1.png",
+   "size": "512x512",
+   "target": [
+    256,
+    256
+   ],
+   "downscale_to": 256,
+   "seed": 12002,
+   "hue_target_deg": 174,
+   "purpose": "单点音符皮肤·薄荷（律析/系统语义，用于 2 轨或特殊谱面）",
+   "display_size": "40~64px",
+   "css_kind": "single",
+   "prompt": "节奏音游的单点音符图标（tap note）：一枚多面水晶宝石切面的圆盘，八边切面，顶面有冷白高光折面，内部有薄荷青 #58e6d9 自发光并把切面边缘照成薄亮的一线，深压色 #16897f 收在切面根部，另外有一道水平的冷白高光斜带横过盘面，整体像打磨过的琉璃。只有一个主体，正面平视，纯白 #ffffff 背景，主体居中约占画面 62%，四周留白，不要投影、不要文字、不要卡片底、不要圆角矩形底、不要边框。",
+   "negative": "阴影,投影,地面阴影,倒影,多个物体,重复主体,文字,字母,数字,水印,签名,人物,手,写实照片,3D 透视,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,卡片底,圆角矩形底,按钮",
+   "slot": "note_tap",
+   "style": "glass",
+   "kind": "asset",
+   "colorway": "mint"
+  },
+  {
+   "name": "ui2_note_tap_violet_v1",
+   "group": "note",
+   "out": "assets/ui2/raw/ui2_note_tap_violet_v1.png",
+   "size": "512x512",
+   "target": [
+    256,
+    256
+   ],
+   "downscale_to": 256,
+   "seed": 12003,
+   "hue_target_deg": 255,
+   "purpose": "单点音符皮肤·紫水晶（记忆/探索语义，隐藏曲与冒险 3 轨）",
+   "display_size": "40~64px",
+   "css_kind": "single",
+   "prompt": "节奏音游的单点音符图标（tap note）：一枚多面水晶宝石切面的圆盘，八边切面，顶面有冷白高光折面，内部有紫水晶色 #a98cff 自发光并把切面边缘照成薄亮的一线，深压色 #5b3fa8 收在切面根部，另外有一道水平的冷白高光斜带横过盘面，整体像打磨过的琉璃。只有一个主体，正面平视，纯白 #ffffff 背景，主体居中约占画面 62%，四周留白，不要投影、不要文字、不要卡片底、不要圆角矩形底、不要边框。",
+   "negative": "阴影,投影,地面阴影,倒影,多个物体,重复主体,文字,字母,数字,水印,签名,人物,手,写实照片,3D 透视,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,卡片底,圆角矩形底,按钮",
+   "slot": "note_tap",
+   "style": "glass",
+   "kind": "asset",
+   "colorway": "violet"
+  },
+  {
+   "name": "ui2_note_hold_head_v1",
+   "group": "note",
+   "out": "assets/ui2/raw/ui2_note_hold_head_v1.png",
+   "size": "512x512",
+   "target": [
+    256,
+    256
+   ],
+   "downscale_to": 256,
+   "seed": 12004,
+   "hue_target_deg": 36,
+   "purpose": "长按音符头部（熔融带的顶帽，下缘平直可与 hold-body 无缝拼接）",
+   "display_size": "宽 40~64px，高度按 1:1 画布等比",
+   "css_kind": "single",
+   "prompt": "节奏音游长按音符（hold note）的头部：一根竖直玻璃胶囊带的顶端，顶缘是饱满的整圆弧帽，底缘被水平平直切断（方便往下无缝接长条），胶囊内部为琥珀金 #ffc46b 半透明玻璃内胆并自发光，顶缘有一线极亮冷白高光，侧缘为深压色 #c9752b 细描边，内胆里有一道更亮的水平细亮线表现熔融。只有一个主体，正面平视，竖直构型，纯白 #ffffff 背景，主体居中，左右与上方留白，不要投影、不要文字、不要卡片底、不要边框。",
+   "negative": "阴影,投影,倒影,多个物体,重复主体,文字,字母,数字,水印,人物,写实照片,3D 透视,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,横向长条,整条长条,双端圆头,按钮",
+   "slot": "note_hold_head",
+   "style": "glass",
+   "kind": "asset"
+  }
+ ]
+}

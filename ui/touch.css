@@ -1,0 +1,230 @@
+/* ============================================================================
+   Elexplorer · 电子探索 —— 顶层音游虚拟按键（移动端触屏层）
+   《琉璃留声》 Crystalline Gramophone · 规格见 docs/MOBILE_TOUCH_SPEC.md §二/四
+   ----------------------------------------------------------------------------
+   ★ 只在 html[data-input="touch"] 时显示；桌面/未识别一律隐藏。
+     开关由 adventure/input_mode.js 写 html[data-input]，本文件只是纯显示层，
+     不承载任何交互逻辑（tap/hold 派发由音游层 teammate 负责）。
+
+   ★ 命名：根容器 .touch-keys；按键统一 .touch-key，按语义加修饰符：
+       轨：  .touch-key--lane0 / lane1 / lane2 / lane3
+       元操作：.touch-key--pause / restart / protest / hidden / gem
+       滑动（若保留舞台 swipe 则按键可选）：.touch-key--slide-<dir>
+
+   ★ 唯一颜色/字阶/间距来源：ui/tokens.css。本文件**不允许出现字面色值**
+     （#hex / rgb() / hsl()），一律 var(--c-*) / var(--t-*) / var(--sh-*) / var(--r-*)。
+
+   ★ 材质与冒险层 .touch-ctl/.tc-btn 同族（冷玻璃 + 琥珀强调、圆角、按压反馈），
+     但不改其文件；桌面/冒险态与顶层音游互不干扰。
+   ========================================================================== */
+
+/* 显隐门禁：仅触摸态显示（桌面 / JS 未跑时彻底隐藏） */
+html:not([data-input="touch"]) .touch-keys { display: none !important; }
+html[data-input="touch"] .touch-keys { display: block; }
+
+/* ============================================================================
+   一、根容器
+   ========================================================================== */
+html[data-input="touch"] .touch-keys {
+  /* 顶层音游舞台之上的独立浮层；冒险层盖住音游主体，故本层 z 低于冒险层(#adv-layer:9000) */
+  z-index: var(--z-modal, 80);
+
+  font-family: var(--f-ui);
+  color: var(--c-text);
+  letter-spacing: var(--ls-label);
+
+  /* 禁触屏默认手势 + 防误选 + 去高亮（整个层，子件继承） */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 一切按键统一基座：半透明冷玻璃、圆角、按压反馈、不抢文字选中 */
+html[data-input="touch"] .touch-key {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: var(--r-md, 10px);
+  background: linear-gradient(180deg, var(--t-glass-2), var(--t-glass-1));
+  box-shadow:
+    var(--sh-1),
+    inset 0 0 0 1px var(--t-glass-3);
+  backdrop-filter: blur(8px) saturate(1.04);
+  -webkit-backdrop-filter: blur(8px) saturate(1.04);
+
+  color: var(--c-text-dim);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+
+  transition:
+    background var(--m-fast) var(--e-out),
+    box-shadow var(--m-fast) var(--e-out),
+    color var(--m-fast) var(--e-out),
+    transform var(--m-fast) var(--e-out),
+    filter var(--m-fast) var(--e-out);
+
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 按压反馈：压下 1px + 抬亮 + 边缘亮起（琥珀灯丝） */
+html[data-input="touch"] .touch-key:active {
+  transform: translateY(1px) scale(0.98);
+  filter: brightness(1.15);
+  color: var(--c-amber-100);
+  background: linear-gradient(180deg, var(--t-glass-3), var(--t-glass-2));
+  box-shadow:
+    var(--sh-glow-amber),
+    inset 0 0 0 1px var(--c-amber-500);
+}
+
+/* ============================================================================
+   二、4 轨：底部横排，等宽，大热区（64px，≥44 最小可点区）
+   ========================================================================== */
+/* 兼容 JS 实际创建的 BEM 元素名 touch-keys__lanes（历史 CSS 写作 touch-key--lanes，
+   两者曾不匹配导致按键容器拿不到 fixed 定位、虚拟键掉进普通文档流被舞台遮住）。 */
+html[data-input="touch"] .touch-keys__lanes,
+html[data-input="touch"] .touch-key--lanes {
+  position: fixed;
+  left: max(var(--s-3, 12px), env(safe-area-inset-left, 12px));
+  right: max(var(--s-3, 12px), env(safe-area-inset-right, 12px));
+  bottom: max(var(--s-4, 16px), env(safe-area-inset-bottom, 16px));
+  display: flex;
+  gap: var(--s-2, 8px);
+  pointer-events: none;          /* 容器不吃指针，逐个键放开 */
+  z-index: var(--z-modal, 80);
+}
+
+html[data-input="touch"] .touch-key--lane0,
+html[data-input="touch"] .touch-key--lane1,
+html[data-input="touch"] .touch-key--lane2,
+html[data-input="touch"] .touch-key--lane3 {
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 64px;
+  height: 64px;
+  font-size: var(--fs-h2, 17px);
+  pointer-events: auto;          /* 从容器放开 */
+}
+
+/* 单轨键显示它对应的键名（d/f/j/k），冷玻璃中性色 */
+html[data-input="touch"] .touch-key--lane0::after { content: "D"; }
+html[data-input="touch"] .touch-key--lane1::after { content: "F"; }
+html[data-input="touch"] .touch-key--lane2::after { content: "J"; }
+html[data-input="touch"] .touch-key--lane3::after { content: "K"; }
+html[data-input="touch"] .touch-key--lane0,
+html[data-input="touch"] .touch-key--lane1,
+html[data-input="touch"] .touch-key--lane2,
+html[data-input="touch"] .touch-key--lane3 {
+  font-family: var(--f-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   三、元操作：右上角 / 上沿，小号半透明圆钮
+   ========================================================================== */
+/* 同上：兼容 JS 实际类名 touch-keys__meta（历史写作 touch-key--meta）。 */
+html[data-input="touch"] .touch-keys__meta,
+html[data-input="touch"] .touch-key--meta {
+  position: fixed;
+  top: max(var(--s-3, 12px), env(safe-area-inset-top, 12px));
+  z-index: var(--z-modal, 80);
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-body, 14px);
+}
+
+/* 右上角一排：暂停 / 重开 / 抗议 / 隐藏 / 徽章，自右向左排开 */
+html[data-input="touch"] .touch-key--pause,
+html[data-input="touch"] .touch-key--restart,
+html[data-input="touch"] .touch-key--protest,
+html[data-input="touch"] .touch-key--hidden,
+html[data-input="touch"] .touch-key--gem {
+  right: max(calc(var(--s-3, 12px) + var(--s-5, 20px) * 0), env(safe-area-inset-right, 12px));
+}
+html[data-input="touch"] .touch-key--restart { right: calc(var(--s-3, 12px) + 48px); }
+html[data-input="touch"] .touch-key--protest { right: calc(var(--s-3, 12px) + 96px); }
+html[data-input="touch"] .touch-key--hidden  { right: calc(var(--s-3, 12px) + 144px); }
+html[data-input="touch"] .touch-key--gem     { right: calc(var(--s-3, 12px) + 192px); }
+
+/* 元操作图标（纯字符，JS 不必写字面图形，避免字号混乱） */
+html[data-input="touch"] .touch-key--pause::after   { content: "❚❚"; }
+html[data-input="touch"] .touch-key--restart::after { content: "⟳"; }
+html[data-input="touch"] .touch-key--protest::after { content: "✕"; }
+html[data-input="touch"] .touch-key--hidden::after  { content: "♪"; }
+html[data-input="touch"] .touch-key--gem::after     { content: "✦"; }
+
+/* 琥珀强调：暂停/重开是高频元操作，给一点琥珀味 */
+html[data-input="touch"] .touch-key--pause,
+html[data-input="touch"] .touch-key--restart {
+  color: var(--c-amber-200);
+  box-shadow:
+    var(--sh-1),
+    inset 0 0 0 1px var(--c-amber-500);
+}
+html[data-input="touch"] .touch-key--pause:active,
+html[data-input="touch"] .touch-key--restart:active {
+  color: var(--c-amber-100);
+  box-shadow:
+    var(--sh-glow-amber),
+    inset 0 0 0 1px var(--c-amber-300);
+}
+
+/* ============================================================================
+   四、滑动键（←↑→↓，保留舞台 swipe 时可选）：右缘竖排，小圆钮
+   ========================================================================== */
+html[data-input="touch"] .touch-key--slide {
+  position: fixed;
+  right: max(var(--s-3, 12px), env(safe-area-inset-right, 12px));
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-h2, 17px);
+  pointer-events: auto;
+  z-index: var(--z-modal, 80);
+}
+/* 自底向上竖排：← ↑ → ↓ */
+html[data-input="touch"] .touch-key--slide-down  { bottom: max(var(--s-4, 16px), env(safe-area-inset-bottom, 16px)); }
+html[data-input="touch"] .touch-key--slide-up    { bottom: max(calc(var(--s-4, 16px) + var(--s-10, 72px)), calc(env(safe-area-inset-bottom, 16px) + var(--s-10, 72px))); }
+html[data-input="touch"] .touch-key--slide-left  { bottom: max(calc(var(--s-4, 16px) + var(--s-10, 72px) * 2), calc(env(safe-area-inset-bottom, 16px) + var(--s-10, 72px) * 2)); }
+html[data-input="touch"] .touch-key--slide-right { bottom: max(calc(var(--s-4, 16px) + var(--s-10, 72px) * 3), calc(env(safe-area-inset-bottom, 16px) + var(--s-10, 72px) * 3)); }
+html[data-input="touch"] .touch-key--slide-left::after  { content: "←"; }
+html[data-input="touch"] .touch-key--slide-up::after    { content: "↑"; }
+html[data-input="touch"] .touch-key--slide-right::after { content: "→"; }
+html[data-input="touch"] .touch-key--slide-down::after  { content: "↓"; }
+
+/* ============================================================================
+   五、小屏兜底：超窄手机时元操作右列可能太宽，允许换行/缩一圈
+   ========================================================================== */
+@media (max-width: 420px) {
+  html[data-input="touch"] .touch-key--meta {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  html[data-input="touch"] .touch-key--restart { right: calc(var(--s-3, 12px) + 44px); }
+  html[data-input="touch"] .touch-key--protest { right: calc(var(--s-3, 12px) + 88px); }
+  html[data-input="touch"] .touch-key--hidden  { right: calc(var(--s-3, 12px) + 132px); }
+  html[data-input="touch"] .touch-key--gem     { right: calc(var(--s-3, 12px) + 176px); }
+}
+
+/* 减少动效偏好：关闭过渡（tokens 已把动效时长降为 1ms，这里兜底去掉 transform 反馈） */
+@media (prefers-reduced-motion: reduce) {
+  html[data-input="touch"] .touch-key {
+    transition: none;
+  }
+  html[data-input="touch"] .touch-key:active {
+    transform: none;
+  }
+}

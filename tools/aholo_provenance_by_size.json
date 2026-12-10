@@ -1,0 +1,586 @@
+{
+  "task_outputs": {
+    "8195719": {
+      "bytes": 10254548,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/d7bfedee85c44688be21ec2e231599d1/textured.glb",
+      "created": 1794880280000
+    },
+    "8195706": {
+      "bytes": 15536424,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/29cc0dabaa5e4061b724402acfb2df04/textured.glb",
+      "created": 1794880276000
+    },
+    "8195649": {
+      "bytes": 10634376,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/962418a01b6340c7804b2faf2aeb9855/textured.glb",
+      "created": 1794880226000
+    },
+    "8168456": {
+      "bytes": 17921092,
+      "taskType": "auto-rig",
+      "url": "https://qhsmodel.kujiale.com/ai-generate/3/8168486-1.glb",
+      "created": 1794845308000
+    },
+    "8167000": {
+      "bytes": 11829704,
+      "taskType": "image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/d094e6e7c37a4c618017bbb1737c2664/textured.glb",
+      "created": 1794844045000
+    },
+    "8164246": {
+      "bytes": 12816668,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/a01a9bef62964e17a928656fd0e45af5/textured.glb",
+      "created": 1794842692000
+    },
+    "8160258": {
+      "bytes": 21575888,
+      "taskType": "material-transfer",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/01c62c7788fa46e893d42e599fc3fa9b/textured.glb",
+      "created": 1794840935000
+    },
+    "8160255": {
+      "bytes": 10953108,
+      "taskType": "material-transfer",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/f433ac9d98c643fca0fb99685b2528a4/textured.glb",
+      "created": 1794840933000
+    },
+    "8160247": {
+      "bytes": 11819464,
+      "taskType": "material-transfer",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/31220f446a074eb1970c9a3a0728621c/textured.glb",
+      "created": 1794840930000
+    },
+    "8160151": {
+      "bytes": 13349088,
+      "taskType": "multi-image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/d249e5bc67df4ef19c7089efdc93d5b7/textured.glb",
+      "created": 1794840848000
+    },
+    "8159882": {
+      "bytes": 11515388,
+      "taskType": "multi-image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/fc793219e1194176a5411772b2be2fe1/textured.glb",
+      "created": 1794840761000
+    },
+    "8158552": {
+      "bytes": 12009032,
+      "taskType": "multi-image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/0f6cd27d22a348f2b1a33252397d05c4/textured.glb",
+      "created": 1794840189000
+    },
+    "8150892": {
+      "bytes": 12779028,
+      "taskType": "material-transfer",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/e2d90d7cc4544e689be72fe0b86d619f/textured.glb",
+      "created": 1794836869000
+    },
+    "8150550": {
+      "urls": [
+        "https://qhmtl-cos.kujiale.com/materialtexture/99e/a73/286972c60866eaeb38009fe69c5e8634537dcea.jpg"
+      ],
+      "bytes": null,
+      "taskType": "multimodal-to-image"
+    },
+    "8144196": {
+      "bytes": 14540324,
+      "taskType": "image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/bc93710148c64afea57b3871b5a6f2f3/textured.glb",
+      "created": 1794833960000
+    },
+    "8144168": {
+      "bytes": 12394124,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/613bbb4977c0426bb309dd708fbd695e/textured.glb",
+      "created": 1794833946000
+    },
+    "8143094": {
+      "urls": [
+        "https://qhmtl-cos.kujiale.com/materialtexture/41a/dc6/2f5a97eaa30ff8d618ef5e64bacfcc001198bda.jpg"
+      ],
+      "bytes": null,
+      "taskType": "multimodal-to-image"
+    },
+    "8143031": {
+      "bytes": 13925756,
+      "taskType": "image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/f1b3a356298542799ea2d80d0ced78eb/textured.glb",
+      "created": 1794833535000
+    },
+    "8142973": {
+      "urls": [
+        "https://qhmtl-cos.kujiale.com/materialtexture/3d6/fd5/ae85f737060e5bdc49f911b6bb16dc336aa09d7.jpg"
+      ],
+      "bytes": null,
+      "taskType": "multimodal-to-image"
+    },
+    "8142828": {
+      "urls": [
+        "https://qhmtl-cos.kujiale.com/materialtexture/5a0/e2e/19a6a8ff43940917881220e0edc689d18d70284.jpg"
+      ],
+      "bytes": null,
+      "taskType": "multimodal-to-image"
+    },
+    "8142745": {
+      "bytes": 9083840,
+      "taskType": "multi-image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/04031b3d6de044b2bb324a88b44c7f58/textured.glb",
+      "created": 1794833435000
+    },
+    "8142742": {
+      "bytes": 7194928,
+      "taskType": "image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/6068745714584a7c9d3333133cadc316/textured.glb",
+      "created": 1794833434000
+    },
+    "8142666": {
+      "urls": [
+        "https://qhmtl-cos.kujiale.com/materialtexture/1ad/427/c00e247c3cb7874122bd1db94a71fd2de076f89.jpg"
+      ],
+      "bytes": null,
+      "taskType": "multimodal-to-image"
+    },
+    "8142333": {
+      "urls": [
+        "https://qhmtl-cos.kujiale.com/materialtexture/174/547/d854445f138ccf4f5a21cd7565b239ac4ac7a10.jpg"
+      ],
+      "bytes": null,
+      "taskType": "multimodal-to-image"
+    },
+    "8142220": {
+      "urls": [
+        "https://qhmtl-cos.kujiale.com/materialtexture/047/6d7/8ee20345d40899be66e242e7886081f77d88687.jpg"
+      ],
+      "bytes": null,
+      "taskType": "multimodal-to-image"
+    },
+    "8142087": {
+      "urls": [
+        "https://qhmtl-cos.kujiale.com/materialtexture/934/f97/ea3ce208589faae0967881bc371ccdc8219849e.jpg"
+      ],
+      "bytes": null,
+      "taskType": "multimodal-to-image"
+    },
+    "8135225": {
+      "bytes": 13229964,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/5aa9ab77d6794a1b95653d3a8fa06ce8/textured.glb",
+      "created": 1794830629000
+    },
+    "8102993": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Chest_Open\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/6a6f3dc3-69e8-47a0-88e7-d5ed0692d82d/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8102246": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Chest_Open\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/30553ec7-869e-46de-845b-a06fddaa8b29/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8102012": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Walk_Loop\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/127f560c-5bb3-465c-bd38-05ec4840726d/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8100314": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Walk_Loop\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/6fbcf612-1925-4917-88da-6f4c1897ef7b/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8095563": {
+      "bytes": 21579564,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/d12da807e80d4111836aabc7cc39631e/textured.glb",
+      "created": 1794821417000
+    },
+    "8094634": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Idle_Talking_Loop\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/adae354b-8475-4621-9cfa-f8d283ec98fe/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8093710": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Idle_Loop\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/3ea971fc-19b7-43d2-9204-7c27c7ae48bd/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8091832": {
+      "bytes": 44895964,
+      "taskType": "auto-rig",
+      "url": "https://qhsmodel.kujiale.com/ai-generate/3/8092302-1.glb",
+      "created": 1794820661000
+    },
+    "8089711": {
+      "bytes": 21312052,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/d60fcd7e9b75442db74f56e306c42cb1/textured.glb",
+      "created": 1794820262000
+    },
+    "8088356": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Idle_Talking_Loop\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/b61eea1f-9cb4-44e5-aa55-160705536dd3/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8087529": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Idle_Loop\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/7e18ed13-4341-4719-aefb-939b2409feb9/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8080223": {
+      "bytes": 18317164,
+      "taskType": "auto-rig",
+      "url": "https://qhsmodel.kujiale.com/ai-generate/3/8080629-1.glb",
+      "created": 1794818515000
+    },
+    "8067191": {
+      "bytes": 10735240,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/43ae7a7ee41843f08ab3944fe46c8603/textured.glb",
+      "created": 1794815944000
+    },
+    "8065611": {
+      "bytes": 5771828,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/687310c2d44c4145ad1ec55ee3f4a4e3/textured.glb",
+      "created": 1794815648000
+    },
+    "8061843": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"ClimbUp_1m\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/59f53f21-6faf-4d37-af42-9c8b588ddeef/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8061840": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Dance_Loop\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/16d25e56-d740-4e5a-afff-73f7fe6de33f/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8061836": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Walk_Loop\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/45a0d247-e5ab-40b2-a4bf-b64b63fb1efe/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8061788": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Idle_Talking_Loop\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/e9f30878-d6dd-49c9-9e44-42a7ef797b6d/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8061785": {
+      "urls": [
+        "{\"actions\":[{\"animation_id\":\"Idle_Loop\",\"status\":\"success\",\"animationGlbUrl\":\"https://qhsmodel.kujiale.com/ha/open/v1/5807830b-a15c-4f7e-9f83-d45281bf0d1e/animation.glb\"}]}"
+      ],
+      "bytes": null,
+      "taskType": "animation-retarget"
+    },
+    "8060735": {
+      "bytes": 19036008,
+      "taskType": "auto-rig",
+      "url": "https://qhsmodel.kujiale.com/ai-generate/3/8061192-1.glb",
+      "created": 1794814779000
+    },
+    "8059182": {
+      "bytes": 9701284,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/bbc52b8060514985812570a2060ca033/textured.glb",
+      "created": 1794814504000
+    },
+    "8057850": {
+      "bytes": 9077816,
+      "taskType": "image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/929932323773414694e42fa5c3558b65/textured.glb",
+      "created": 1794814210000
+    },
+    "8057849": {
+      "bytes": 11463472,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/a91955ea7f9c439897ac441e4cd4dc0b/textured.glb",
+      "created": 1794814210000
+    },
+    "8029048": {
+      "bytes": 7852668,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/266b426d664043c58e85d39ee50468b3/textured.glb",
+      "created": 1794783945000
+    },
+    "8028988": {
+      "bytes": 10247944,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/38f5cd34993740b382347606923b335f/textured.glb",
+      "created": 1794783574000
+    },
+    "8028955": {
+      "bytes": 6410476,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/e34d31117d904eff99397c5192949130/textured.glb",
+      "created": 1794783287000
+    },
+    "8018542": {
+      "bytes": 9039708,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/f39f8cee7c514016888046367fd82f59/textured.glb",
+      "created": 1794753890000
+    },
+    "8018061": {
+      "bytes": 7217052,
+      "taskType": "text-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/2fe49da27dfa47cfa26a0d3a49b00723/textured.glb",
+      "created": 1794752992000
+    },
+    "8018007": {
+      "bytes": 9175952,
+      "taskType": "image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/b123f139e59d438180722ad4e182e238/textured.glb",
+      "created": 1794752841000
+    },
+    "8017253": {
+      "bytes": 10215108,
+      "taskType": "image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/b6a9267f7d7c4d838db550ff4e10331a/textured.glb",
+      "created": 1794751711000
+    },
+    "8017029": {
+      "bytes": 10558468,
+      "taskType": "image-to-3d",
+      "url": "https://qhsmodel.kujiale.com/lux3dPbrEmbedResult/a4d143bcabb74b44a1611adcd83c891f/textured.glb",
+      "created": 1794751327000
+    }
+  },
+  "matches": [
+    {
+      "taskId": "8065611",
+      "taskType": "text-to-3d",
+      "bytes": 5771828,
+      "file": "models/blockout/baton.glb"
+    },
+    {
+      "taskId": "8028955",
+      "taskType": "text-to-3d",
+      "bytes": 6410476,
+      "file": "models/opening/crystal.glb"
+    },
+    {
+      "taskId": "8142742",
+      "taskType": "image-to-3d",
+      "bytes": 7194928,
+      "file": "models/generated/raw/stele_pil_raw.glb"
+    },
+    {
+      "taskId": "8018061",
+      "taskType": "text-to-3d",
+      "bytes": 7217052,
+      "file": "models/opening/shard.glb"
+    },
+    {
+      "taskId": "8029048",
+      "taskType": "text-to-3d",
+      "bytes": 7852668,
+      "file": "models/blockout/pillar.glb"
+    },
+    {
+      "taskId": "8018542",
+      "taskType": "text-to-3d",
+      "bytes": 9039708,
+      "file": "models/opening/note_full.glb"
+    },
+    {
+      "taskId": "8057850",
+      "taskType": "image-to-3d",
+      "bytes": 9077816,
+      "file": "models/opening/singer.glb"
+    },
+    {
+      "taskId": "8142745",
+      "taskType": "multi-image-to-3d",
+      "bytes": 9083840,
+      "file": "models/generated/raw/island_pil_raw.glb"
+    },
+    {
+      "taskId": "8018007",
+      "taskType": "image-to-3d",
+      "bytes": 9175952,
+      "file": "models/opening/lingyue.glb"
+    },
+    {
+      "taskId": "8059182",
+      "taskType": "text-to-3d",
+      "bytes": 9701284,
+      "file": "models/blockout/pendant.glb"
+    },
+    {
+      "taskId": "8017253",
+      "taskType": "image-to-3d",
+      "bytes": 10215108,
+      "file": "models/opening/aliu.glb"
+    },
+    {
+      "taskId": "8028988",
+      "taskType": "text-to-3d",
+      "bytes": 10247944,
+      "file": "models/blockout/altar.glb"
+    },
+    {
+      "taskId": "8195719",
+      "taskType": "text-to-3d",
+      "bytes": 10254548,
+      "file": "models/generated/raw/metronome_pendulum_raw.glb"
+    },
+    {
+      "taskId": "8017029",
+      "taskType": "image-to-3d",
+      "bytes": 10558468,
+      "file": "models/opening/luxi.glb"
+    },
+    {
+      "taskId": "8195649",
+      "taskType": "text-to-3d",
+      "bytes": 10634376,
+      "file": "models/generated/raw/metronome_base_raw.glb"
+    },
+    {
+      "taskId": "8067191",
+      "taskType": "text-to-3d",
+      "bytes": 10735240,
+      "file": "models/blockout/windchime.glb"
+    },
+    {
+      "taskId": "8160255",
+      "taskType": "material-transfer",
+      "bytes": 10953108,
+      "file": "models/generated/raw/matxfer_aliu.glb"
+    },
+    {
+      "taskId": "8057849",
+      "taskType": "text-to-3d",
+      "bytes": 11463472,
+      "file": "models/blockout/metronome.glb"
+    },
+    {
+      "taskId": "8160247",
+      "taskType": "material-transfer",
+      "bytes": 11819464,
+      "file": "models/generated/raw/matxfer_luxi.glb"
+    },
+    {
+      "taskId": "8167000",
+      "taskType": "image-to-3d",
+      "bytes": 11829704,
+      "file": "models/generated/raw/npc5_rigpose_raw.glb"
+    },
+    {
+      "taskId": "8158552",
+      "taskType": "multi-image-to-3d",
+      "bytes": 12009032,
+      "file": "models/generated/raw/npc4_raw.glb"
+    },
+    {
+      "taskId": "8144168",
+      "taskType": "text-to-3d",
+      "bytes": 12394124,
+      "file": "models/generated/raw/island_text_raw.glb"
+    },
+    {
+      "taskId": "8164246",
+      "taskType": "text-to-3d",
+      "bytes": 12816668,
+      "file": "models/generated/raw/npc_apose_text_raw.glb"
+    },
+    {
+      "taskId": "8135225",
+      "taskType": "text-to-3d",
+      "bytes": 13229964,
+      "file": "models/blockout/bridge_arch_glb.glb"
+    },
+    {
+      "taskId": "8160151",
+      "taskType": "multi-image-to-3d",
+      "bytes": 13349088,
+      "file": "models/generated/raw/npc4_v2_raw.glb"
+    },
+    {
+      "taskId": "8143031",
+      "taskType": "image-to-3d",
+      "bytes": 13925756,
+      "file": "models/generated/raw/stele_ai_raw.glb"
+    },
+    {
+      "taskId": "8144196",
+      "taskType": "image-to-3d",
+      "bytes": 14540324,
+      "file": "models/generated/raw/island_ai_raw.glb"
+    },
+    {
+      "taskId": "8195706",
+      "taskType": "text-to-3d",
+      "bytes": 15536424,
+      "file": "models/generated/raw/metronome_shaft_raw.glb"
+    },
+    {
+      "taskId": "8168456",
+      "taskType": "auto-rig",
+      "bytes": 17921092,
+      "file": "models/generated/npc5_rigged.glb"
+    },
+    {
+      "taskId": "8080223",
+      "taskType": "auto-rig",
+      "bytes": 18317164,
+      "file": "models/rigged/aliu_rigged.glb"
+    },
+    {
+      "taskId": "8060735",
+      "taskType": "auto-rig",
+      "bytes": 19036008,
+      "file": "models/rigged/luxi_rigged.glb"
+    },
+    {
+      "taskId": "8089711",
+      "taskType": "text-to-3d",
+      "bytes": 21312052,
+      "file": "models/opening/lingyue_apose.glb"
+    },
+    {
+      "taskId": "8160258",
+      "taskType": "material-transfer",
+      "bytes": 21575888,
+      "file": "models/generated/raw/matxfer_lingyue.glb"
+    },
+    {
+      "taskId": "8095563",
+      "taskType": "text-to-3d",
+      "bytes": 21579564,
+      "file": "models/opening/singer_apose.glb"
+    },
+    {
+      "taskId": "8091832",
+      "taskType": "auto-rig",
+      "bytes": 44895964,
+      "file": "models/rigged/lingyue_rigged.glb"
+    }
+  ],
+  "note": "字节数精确相等=强证据；未匹配到的仍保持 unknown"
+}

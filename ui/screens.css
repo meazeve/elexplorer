@@ -1,0 +1,1485 @@
+/* ============================================================================
+   ui/screens.css —— 全屏页面栈（启动 / 标题 / 选曲）与模态（暂停 / 结算）
+   设计语言：《琉璃留声》 Crystalline Gramophone · docs/UI_REDESIGN_SPEC.md §5.1–5.6
+
+   ★ 颜色 / 字阶 / 间距 / 动效一律引用 ui/tokens.css 的 var(--*)。
+     本文件不出现任何字面色值（#hex / rgb() / hsl()）。
+   ★ 类名前缀：s-（屏幕层）。真实节点（#overlay / #overlay-title / #overlay-text /
+     #btn-restart）用 `body #x` 提高特异性覆盖 hud.css 的 `#x`，但绝不动它们的
+     display 语义（main.js 用 flex|none 控制 #overlay）。
+   ★ 无障碍：禁用/锁定态不靠压暗文字表达（不用 opacity 压字），一律 ≥4.5:1。
+   ========================================================================== */
+
+/* ============================================================================
+   1. 根容器与页面骨架
+   ========================================================================== */
+#ui-root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-screen, 60);
+  pointer-events: none;          /* 空壳不挡舞台；页面自己开 pointer-events */
+  contain: layout style;
+}
+
+.s-page {
+  position: absolute;
+  inset: 0;
+  display: none;
+  box-sizing: border-box;
+  overflow: hidden;              /* V3：页面内部永不产生横向滚动 */
+  pointer-events: auto;
+  font-family: var(--f-ui);
+  color: var(--c-text);
+  background: var(--c-ink-900);
+}
+.s-page.is-active { display: flex; z-index: 1; }
+/* 退场页压在进场页下面（DOM 顺序是 boot→title→select，回退时旧页会盖住新页） */
+.s-page.is-active.is-leaving { pointer-events: none; z-index: 0; }
+
+/* 全屏页退场（§5.1：整屏 320ms 上移淡出）
+   ⚠ 兜底用途：ui/motion.css 在 screens.css 之后加载，并给了更高特异性的
+     `#ui-root > section.s-page.is-active.is-leaving { animation: ui-page-out … }`。
+     两者效果一致（都是淡出+上移），animation 会覆盖这里的 transition。
+     保留这段是为了"motion.css 缺失/被禁用"时退场依然成立。
+   前提：JS 必须先加 .is-leaving 再摘 .is-active（见 shell.js activatePage 注释），
+   否则本规则与 motion.css 的动画都不会跑（曾是死代码）。 */
+.s-page--boot.is-leaving,
+.s-page--title.is-leaving,
+.s-page--select.is-leaving {
+  opacity: 0;
+  translate: 0 -24px;
+  transition: opacity var(--m-slow) var(--e-in), translate var(--m-slow) var(--e-in);
+}
+
+/* ============================================================================
+   2. 品牌标（启动页 / 标题页共用）
+   ========================================================================== */
+.s-brand { display: flex; flex-direction: column; min-width: 0; }
+.s-brand__word {
+  font-family: var(--f-display);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-hero);
+  color: var(--c-amber-300);
+  text-shadow: var(--sh-glow-amber);
+  white-space: nowrap;
+}
+.s-brand__zh {
+  font-family: var(--f-cjk);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-mint-300);
+}
+.s-brand__meta {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+
+/* ============================================================================
+   3. 启动页 boot（§5.1）
+   ========================================================================== */
+#ui-boot {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-9);
+  background:
+    radial-gradient(120% 80% at 50% 38%, var(--t-glass-1) 0%, transparent 62%),
+    var(--c-ink-900);
+}
+/* 颗粒质感（伪元素：不占组件包围盒、也不会被判成"全屏遮挡层"） */
+#ui-boot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--tex-grain);
+  opacity: 0.6;
+}
+/* 品牌背后的琥珀暖光：让主体有存在感，但不是一块实心色 */
+#ui-boot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(760px, 82vmin);
+  height: min(760px, 82vmin);
+  translate: -50% -50%;
+  pointer-events: none;
+  border-radius: var(--r-pill);
+  background: radial-gradient(circle at 50% 50%, var(--t-amber-glow) 0%, transparent 62%);
+  opacity: 0.55;
+}
+
+/* 唱片 + 同心环：直径 ≥420px（1440 宽下约 612px），带实心填充与可见描边。
+   刻意不满屏铺开，避免被 V2 判成"全屏遮挡层"。 */
+.s-boot__field {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(620px, 68vmin);
+  height: min(620px, 68vmin);
+  translate: -50% -50%;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  /* 慢转同心环是 transform:rotate 动画：旋转后的外接矩形会撑大父级的
+     scrollWidth（实测 +106px），被判成横向溢出。环本身是正圆，旋转不改变
+     可见轮廓，所以直接在这里裁掉，视觉无损、溢出归零。 */
+  overflow: hidden;
+  border-radius: var(--r-pill);
+}
+/* 唱片本体：沟槽纹理 + 比页面底亮一档的实心填充 */
+.s-boot__field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-pill);
+  background-image: var(--tex-groove);
+  background-color: var(--c-ink-700);
+  box-shadow: inset 0 0 0 1px var(--c-ink-400), var(--sh-3);
+}
+/* 玻璃斜光 */
+.s-boot__field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-pill);
+  background-image: var(--tex-specular);
+}
+/* 12s 一圈的同心环（reduced-motion 下停）；三层环都有可见描边 */
+.s-boot__spin {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--c-ink-300);
+  animation: s-spin 12s linear infinite;
+}
+.s-boot__spin::before,
+.s-boot__spin::after {
+  content: "";
+  position: absolute;
+  border-radius: var(--r-pill);
+}
+.s-boot__spin::before { inset: 12%; border: 1px solid var(--c-ink-400); }
+.s-boot__spin::after { inset: 26%; border: 1px solid var(--c-ink-500); }
+
+@keyframes s-spin { from { rotate: 0deg; } to { rotate: 360deg; } }
+
+.s-boot__center { position: relative; z-index: 2; display: grid; place-items: center; }
+.s-brand--boot { align-items: center; text-align: center; }
+/* --fs-hero=64px，宽屏上探到 76px（§5.1 的字标需要足够体量） */
+.s-brand--boot .s-brand__word { font-size: clamp(var(--fs-hero), 5.2vw, 76px); }
+.s-brand--boot .s-brand__zh {
+  margin-top: var(--s-3);
+  font-size: var(--fs-h1);
+  font-weight: 300;
+  letter-spacing: 0.3em;
+}
+
+.s-boot__foot {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(var(--s-7), 8vh, var(--s-10));
+  translate: -50% 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.s-boot__wake {
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+}
+/* 260px 进度丝（琥珀渐变 + 1px 高光尾部） */
+.s-boot__thread {
+  position: relative;
+  width: 260px;
+  height: 2px;
+  border-radius: var(--r-pill);
+  background: var(--t-glass-2);
+  overflow: hidden;
+}
+.s-boot__thread-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: block;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--c-amber-500), var(--c-amber-300));
+  box-shadow: var(--sh-glow-amber);
+  transition: width var(--m-base) var(--e-out);
+}
+.s-boot__thread-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--c-amber-100);
+}
+.s-boot__pct {
+  font-family: var(--f-num);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+
+/* ============================================================================
+   4. 标题页 title（§5.2）
+   ========================================================================== */
+#ui-title {
+  display: none;
+  grid-template-columns: minmax(280px, 44%) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--s-8);
+  padding: clamp(var(--s-6), 6vw, var(--s-10));
+  background:
+    radial-gradient(70% 55% at 14% 26%, var(--t-glass-1) 0%, transparent 62%),
+    radial-gradient(60% 60% at 96% 92%, var(--t-violet-glow) 0%, transparent 66%),
+    var(--c-ink-900);
+}
+#ui-title.is-active { display: grid; }
+/* 玻璃斜光 + 颗粒（伪元素） */
+#ui-title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--tex-specular), var(--tex-grain);
+}
+
+.s-title__left { position: relative; min-width: 0; z-index: 1; }
+.s-brand--vert { gap: var(--s-2); align-items: flex-start; }
+.s-brand--vert .s-brand__word { font-size: clamp(34px, 4.6vw, var(--fs-hero)); }
+.s-brand--vert .s-brand__zh {
+  font-size: var(--fs-h1);
+  letter-spacing: 0.42em;
+  font-weight: 300;
+}
+.s-brand--vert .s-brand__meta { margin-top: var(--s-2); }
+
+/* 进场：字距 0.6em → --ls-hero，600ms */
+#ui-title.is-in .s-brand--vert .s-brand__word {
+  animation: s-title-brand 600ms var(--e-out) both;
+}
+@keyframes s-title-brand {
+  from { letter-spacing: 0.6em; opacity: 0; }
+  to   { letter-spacing: var(--ls-hero); opacity: 1; }
+}
+
+/* 菜单栈：每项 52px（≥44px 热区），左缘 2px 琥珀竖线，悬停右移 4px */
+.s-menu {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  width: min(420px, 100%);
+  min-width: 0;
+  justify-self: end;
+}
+.s-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 var(--s-5);
+  box-sizing: border-box;
+  text-align: left;
+  font-family: var(--f-display);
+  font-size: var(--fs-h1);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text);
+  background: var(--t-glass-1);
+  border: none;
+  border-left: 2px solid var(--c-amber-500);
+  border-radius: 0 var(--r-xs) var(--r-xs) 0;
+  cursor: pointer;
+  transition: translate var(--m-fast) var(--e-out), background var(--m-fast) var(--e-out),
+              border-color var(--m-fast) var(--e-out);
+}
+.s-menu__item:hover,
+.s-menu__item:focus-visible {
+  translate: 4px 0;
+  background: var(--t-glass-2);
+  border-left-color: var(--c-amber-300);
+}
+.s-menu__item:active { translate: 6px 0; }
+/* 唯一琥珀实心按钮 */
+.s-menu__item--primary {
+  background: var(--c-amber-300);
+  border-left-color: var(--c-amber-500);
+  color: var(--c-text-ink);
+  font-weight: 700;
+}
+.s-menu__item--primary:hover,
+.s-menu__item--primary:focus-visible { background: var(--c-amber-200); }
+
+/* 菜单项 40ms 错峰淡入 */
+#ui-title.is-in .s-menu__item {
+  animation: s-menu-in 360ms var(--e-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+@keyframes s-menu-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 底部：账号 chip + 提示 + 版本戳 */
+.s-title__foot {
+  position: absolute;
+  left: clamp(var(--s-6), 6vw, var(--s-10));
+  right: clamp(var(--s-6), 6vw, var(--s-10));
+  bottom: clamp(var(--s-5), 5vh, var(--s-8));
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-width: 0;
+  z-index: 1;
+}
+.s-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--s-6);
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  border: var(--br-mint);
+  background: var(--t-glass-1);
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  color: var(--c-mint-200);
+  white-space: nowrap;
+}
+.s-title__tip {
+  font-size: var(--fs-small);
+  color: var(--c-text-dim);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.s-title__ver {
+  margin-left: auto;
+  font-family: var(--f-num);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   5. 选曲页 select（§5.3）
+   ========================================================================== */
+#ui-select {
+  display: none;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--c-ink-800);
+}
+#ui-select.is-active { display: grid; }
+
+/* 顶栏 */
+.s-select__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: var(--h-topbar);
+  padding: 0 var(--s-6);
+  border-bottom: var(--br-hair);
+  background: var(--c-ink-900);
+  min-width: 0;
+}
+.s-select__heading {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text);
+}
+.s-select__count { font-size: var(--fs-small); color: var(--c-text-dim); white-space: nowrap; }
+.s-select__keys {
+  margin-left: auto;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s-select__keys--mobile,
+body[data-device-mode="mobile"] .s-select__keys--desktop { display: none; }
+body[data-device-mode="mobile"] .s-select__keys--mobile {
+  display: block;
+  white-space: normal;
+}
+body[data-device-mode="mobile"] .s-res__desktop-shortcut { display: none; }
+
+/* 主体：62% / 38% */
+.s-select__body {
+  display: grid;
+  grid-template-columns: 62fr 38fr;
+  min-height: 0;
+  min-width: 0;
+}
+.s-select__listwrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: var(--br-hair);
+}
+
+.s-tracks {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: var(--s-4) var(--s-5);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  overflow-y: auto;
+  overflow-x: hidden;            /* V3 */
+}
+.s-tracks__empty {
+  padding: var(--s-6);
+  border: 1px dashed var(--c-ink-300);
+  border-radius: var(--r-md);
+  color: var(--c-text-dim);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+.s-track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 60px;
+  padding: var(--s-2) var(--s-4);
+  box-sizing: border-box;
+  background: var(--t-glass-1);
+  border-left: 3px solid transparent;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  cursor: pointer;
+  transition: background var(--m-fast) var(--e-out), border-color var(--m-fast) var(--e-out),
+              scale var(--m-fast) var(--e-out);
+}
+.s-track:hover { background: var(--t-glass-2); }
+.s-track.is-sel {
+  background: var(--t-glass-2);
+  border-left-color: var(--c-amber-300);
+  scale: 1.02;
+  transform-origin: left center;
+}
+.s-track__idx {
+  font-family: var(--f-num);
+  font-size: var(--fs-small);
+  color: var(--c-text-dim);
+  min-width: 2ch;
+}
+.s-track__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.s-track__title {
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.s-track.is-sel .s-track__title { color: var(--c-amber-200); }
+.s-track__meta {
+  font-size: var(--fs-small);
+  color: var(--c-text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.s-track__right { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
+.s-track__chip {
+  padding: 2px var(--s-2);
+  border-radius: var(--r-xs);
+  border: var(--br-glass);
+  font-family: var(--f-num);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+}
+.s-track__chip--diff { color: var(--c-mint-200); border-color: var(--c-mint-500); }
+.s-track__chip--lock { color: var(--c-violet-200); border-color: var(--c-violet-500); }
+.s-track__best {
+  font-family: var(--f-num);
+  font-size: var(--fs-small);
+  color: var(--c-text);
+  white-space: nowrap;
+  min-width: 7ch;
+  text-align: right;
+}
+.s-track__best--none { color: var(--c-text-dim); }
+
+/* 锁定态：锁图标 + 紫水晶虚线描边 + 标题降一档来表达；
+   ★ 不用 opacity 压暗——禁用态文字也必须 ≥4.5:1（无障碍硬要求）。 */
+.s-track.is-locked {
+  background: var(--t-glass-1);
+  border-left: 3px dashed var(--c-violet-500);
+}
+.s-track.is-locked .s-track__title { color: var(--c-text-dim); }
+.s-track.is-locked:hover { background: var(--t-glass-2); border-left-color: var(--c-violet-300); }
+
+/* 右：详情卡（切角玻璃） */
+.s-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--s-6);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--t-glass-1);
+}
+.s-detail__cover {
+  position: relative;
+  flex: 0 0 auto;
+  height: clamp(120px, 20vh, 176px);
+  border-radius: var(--r-md);
+  background-image: var(--tex-groove), var(--tex-specular);
+  background-color: var(--c-ink-700);
+  box-shadow: inset 0 0 0 1px var(--c-ink-400), var(--sh-2);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.s-detail__disc {
+  display: block;
+  width: 62%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-pill);
+  background-image: var(--tex-groove);
+  background-color: var(--c-ink-900);
+  box-shadow: inset 0 0 0 1px var(--c-ink-300);
+  animation: s-spin 12s linear infinite;
+}
+.s-detail__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+.s-detail__artist { font-size: var(--fs-body); color: var(--c-text-dim); }
+.s-detail__meta {
+  font-family: var(--f-num);
+  font-size: var(--fs-small);
+  color: var(--c-text-dim);
+}
+
+/* 难度分段控件 */
+.s-seg {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--r-sm);
+  background: var(--t-glass-1);
+  border: var(--br-hair);
+  min-width: 0;
+}
+.s-seg__item {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--hit-target);
+  padding: 0 var(--s-2);
+  border: none;
+  border-radius: var(--r-xs);
+  background: transparent;
+  color: var(--c-text-dim);
+  font-family: var(--f-num);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  cursor: pointer;
+  transition: background var(--m-fast) var(--e-out), color var(--m-fast) var(--e-out);
+}
+.s-seg__item:hover { color: var(--c-text); background: var(--t-glass-1); }
+.s-seg__item.is-on {
+  background: var(--t-glass-3);
+  color: var(--c-amber-200);
+  box-shadow: inset 0 0 0 1px var(--c-amber-500);
+}
+
+/* 最佳成绩环 */
+.s-detail__best {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--t-glass-1);
+  min-width: 0;
+}
+.s-detail__bestlabel {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+.s-detail__bestring { width: 64px; height: 64px; flex: 0 0 auto; }
+.s-detail__besttext {
+  font-family: var(--f-num);
+  font-size: var(--fs-small);
+  color: var(--c-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.s-detail__launch { margin-top: auto; width: 100%; }
+
+/* 底部工具条 */
+.s-select__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-6);
+  border-top: var(--br-hair);
+  background: var(--c-ink-900);
+  min-width: 0;
+}
+.s-tool {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--hit-target);
+  padding: var(--s-2) var(--s-4);
+  border: var(--br-hair);
+  border-radius: var(--r-xs);
+  background: var(--t-glass-1);
+  color: var(--c-text);
+  font-family: var(--f-ui);
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  cursor: pointer;
+  transition: background var(--m-fast) var(--e-out), border-color var(--m-fast) var(--e-out);
+}
+.s-tool:hover { background: var(--t-glass-2); border-color: var(--t-glass-3); }
+/* 隐藏曲：锁定态紫水晶 */
+.s-tool--violet {
+  border: 1px solid var(--c-violet-500);
+  background: var(--t-glass-1);
+  color: var(--c-violet-200);
+  align-items: flex-start;
+}
+.s-tool--violet:hover { border-color: var(--c-violet-300); background: var(--t-violet-glow); }
+.s-tool__name { white-space: nowrap; }
+.s-tool__hint {
+  font-family: var(--f-num);
+  font-size: var(--fs-micro);
+  color: var(--c-violet-200);
+  white-space: nowrap;
+}
+.s-tool--violet[aria-disabled="true"] .s-tool__hint { color: var(--c-violet-300); }
+
+/* ============================================================================
+   6. 按钮族 / 焦点环（V4 ≥44×44，V7 focus-visible 必须可见）
+   ========================================================================== */
+.s-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hit-target);
+  padding: 0 var(--s-5);
+  box-sizing: border-box;
+  border: var(--br-glass);
+  border-radius: var(--r-xs);
+  background: var(--t-glass-2);
+  color: var(--c-text);
+  font-family: var(--f-ui);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  cursor: pointer;
+  transition: background var(--m-fast) var(--e-out), border-color var(--m-fast) var(--e-out),
+              translate var(--m-instant) var(--e-out);
+}
+.s-btn:hover { background: var(--t-glass-3); border-color: var(--t-glass-3); }
+.s-btn:active { translate: 0 1px; }
+.s-btn--primary {
+  background: var(--c-amber-300);
+  border-color: var(--c-amber-200);
+  color: var(--c-text-ink);
+}
+.s-btn--primary:hover { background: var(--c-amber-200); border-color: var(--c-amber-100); }
+.s-btn--ghost { background: transparent; }
+.s-btn--ghost:hover { background: var(--t-glass-1); }
+.s-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.s-btn:disabled:hover { background: var(--t-glass-2); }
+
+/* 焦点可见：--sh-focus 的琥珀环（outline + box-shadow 双保险，两种判据都认） */
+#ui-root .s-btn:focus-visible,
+#ui-root .s-menu__item:focus-visible,
+#ui-root .s-tool:focus-visible,
+#ui-root .s-track:focus-visible,
+#ui-root .s-seg__item:focus-visible,
+#ui-root .s-tracks:focus-visible,
+#overlay .s-btn:focus-visible,
+#overlay .s-seg__item:focus-visible,
+#overlay input:focus-visible,
+#overlay select:focus-visible,
+#overlay #btn-restart:focus-visible {
+  outline: 2px solid var(--c-amber-300);
+  outline-offset: 2px;
+  box-shadow: var(--sh-focus);
+}
+
+/* ============================================================================
+   7. 模态根 #overlay：暂停 / 结算（§5.5 / §5.6）
+      —— display 语义仍由 main.js 的 flex|none 控制，这里只重排与美化。
+   ========================================================================== */
+body #overlay {
+  position: fixed;                 /* 结算/暂停要整屏，不被 372px 的舞台列裁住 */
+  inset: 0;
+  z-index: var(--z-modal, 80);
+  display: none;                   /* 默认收起；main.js / shell 用 flex 打开 */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(var(--s-4), 4vh, var(--s-8));
+  overflow-y: auto;
+  text-align: left;
+  background: var(--t-scrim-heavy);
+  /* ★ 性能（规范 §7.1 V11）：这里**显式关掉 backdrop-filter**（包括 hud.css 给
+     #overlay 的 blur(8px)）。实测（1920×1080 暂停页 2D，qa-ui 消融实验）：
+       带全屏 backdrop-filter: blur → 28.8fps；关掉 → 60.9fps（Δ +32.1，单条就吃掉 32fps）。
+       1440×900 面积小，带 blur 也能到 60.7fps —— 所以这个 bug 在小视口测不出来。
+     暂停时主循环仍在每帧重画舞台，全屏 blur 的每帧整屏合成代价会直接把帧率压到 1/2 以下；
+     而遮罩本身已是 0.9 不透明度的 --t-scrim-heavy，模糊对观感贡献极小。
+     景深感改由"玻璃斜光 + 颗粒"两层伪元素承担（零合成开销）。
+
+     ※ 2026-11-18：已从 hud.css 源头删除；本文件的 none 是最后的保险，不是兜底过期根因。
+       （核对方式：`grep -n backdrop-filter ui/hud.css` → #overlay 处应为 none） */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-family: var(--f-ui);
+  color: var(--c-text);
+}
+/* 暂停态：**只调遮罩深浅，绝不加回 backdrop-filter**。
+   ⚠ 2026-11-18 修的 bug：这里曾有一条 `backdrop-filter: blur(8px)`（与上面刚写的
+     "为性能关掉"自相矛盾，4 行之隔），1920×1080 下把暂停页从 60.9fps 打到 28.8fps。
+     不要再加回来，也不要"只在大视口降级"——那会让 1440 长期跑在临界值附近。 */
+body #overlay.is-pause {
+  background: var(--t-scrim);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* 颗粒层（伪元素，不进组件包围盒） */
+body #overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--tex-grain);
+}
+/* hud.css 给的卡片：结果页允许更宽 */
+body #overlay .overlay-card {
+  position: relative;
+  width: 100%;
+  max-width: min(560px, 94%);
+  text-align: left;
+  background-color: var(--t-glass-2);
+  background-image: var(--tex-specular);
+  /* ★ 性能（V11）：去掉 hud.css 的 filter: drop-shadow(0 18px 38px …)。
+     实测暂停页（主循环仍在每帧重画舞台）：带 drop-shadow 29.9fps → 去掉 56.8fps。
+     大半径模糊的投影每帧都要重新合成，代价远大于观感收益；
+     改用"切角轮廓内的一线折光 + 遮罩"表达层次，零合成开销。
+
+     ⚠ 兜底性质：根因已同步 ui-core 从 hud.css 源头删除/降级该 drop-shadow。
+       若 hud.css 里 .overlay-card 已无 filter，则下面 filter:none 可删；
+       ⚠ 但请保留 clip-path（或 clip-path 换成 filter/transform 之一）——
+         本文件评级底衬的 z-index:-1 依赖 .overlay-card 形成层叠上下文。 */
+  filter: none;
+  box-shadow: inset 0 0 0 1px var(--t-glass-3);
+}
+body #overlay.is-pause .overlay-card { max-width: min(480px, 94%); }
+body #overlay.is-result .overlay-card { max-width: min(900px, 95%); }
+/* index.html 里 .overlay-actions 被搬空后不要留空行 */
+body #overlay .overlay-card > .overlay-actions:empty { display: none; }
+
+.s-modal { display: block; min-width: 0; }
+.s-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+  min-width: 0;
+}
+.s-actions .s-btn { flex: 0 1 auto; }
+
+/* 兼容节点：可见、参与排版（绝不允许 display:none） */
+body #overlay #overlay-title,
+body #overlay #overlay-text { display: block; }
+
+/* ---------- 7.1 暂停（§5.5） ---------- */
+.s-pause { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+.s-pause__head { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+body #overlay.is-pause #overlay-title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-d2);
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text);
+}
+body #overlay.is-pause #overlay-text {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  color: var(--c-text-dim);
+  white-space: pre-line;
+}
+.s-quote {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding-left: var(--s-3);
+  border-left: 2px solid var(--c-mint-300);
+  min-width: 0;
+}
+.s-quote__dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: var(--r-pill);
+  background: var(--c-mint-300);
+  box-shadow: var(--sh-glow-mint);
+}
+.s-quote__text {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-dim);
+}
+
+/* 行内设置区 */
+.s-pause__settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: var(--br-hair);
+  min-width: 0;
+}
+.s-pause__settings[hidden] { display: none; }
+.s-field { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.s-field__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.s-field__label {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+}
+.s-field__val {
+  font-family: var(--f-num);
+  font-size: var(--fs-small);
+  color: var(--c-text);
+  white-space: nowrap;
+}
+/* 字段辅助说明：用 --c-text-mute（装饰性/辅助，不承载关键判定信息） */
+.s-field__hint {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-mute);
+  line-height: var(--lh-snug);
+}
+.s-range {
+  width: 100%;
+  min-height: var(--s-5);
+  accent-color: var(--c-amber-300);
+  cursor: pointer;
+}
+.s-seg--inline { align-self: stretch; }
+.s-select {
+  width: 100%;
+  min-height: var(--hit-target);
+  padding: 0 var(--s-3);
+  border: var(--br-glass);
+  border-radius: var(--r-xs);
+  background: var(--c-ink-600);
+  color: var(--c-text);
+  font-family: var(--f-ui);
+  font-size: var(--fs-small);
+}
+
+/* ---------- 7.2 结算（§5.6） ---------- */
+.s-res {
+  display: grid;
+  grid-template-columns: minmax(132px, 168px) minmax(0, 1fr);
+  gap: var(--s-6);
+  min-width: 0;
+  align-items: start;
+}
+.s-res__rank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+  padding-top: var(--s-2);
+  position: relative;
+}
+/* NEW RECORD 紫水晶角标：扫光用 background-position 动画，不做会撑大 scrollWidth 的位移 */
+.s-res__newbest {
+  padding: 2px var(--s-3);
+  border-radius: var(--r-pill);
+  color: var(--c-text-ink);
+  background-color: var(--c-violet-300);
+  background-image: linear-gradient(100deg,
+    transparent 34%, var(--t-glass-3) 50%, transparent 66%);
+  background-size: 300% 100%;
+  background-position: 150% 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  white-space: nowrap;
+  animation: s-sweep 900ms var(--e-out) 140ms 1 both;
+}
+@keyframes s-sweep {
+  from { background-position: 150% 0; }
+  to   { background-position: -60% 0; }
+}
+
+.s-res__letter {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(64px, 10vw, 128px);
+  line-height: 0.86;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--c-amber-300);
+  text-shadow: var(--sh-glow-amber);
+}
+.s-res__letter[data-grade="s"] { color: var(--c-amber-300); }
+.s-res__letter[data-grade="a"] { color: var(--c-amber-200); }
+.s-res__letter[data-grade="b"] { color: var(--c-mint-200); }
+.s-res__letter[data-grade="c"] { color: var(--c-text-dim); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   可一键回退：整块删除即恢复纯文字评级（素材来自 assets/ui2，未经人眼复核）
+
+   设计约束（Lead 2026-11-18 裁决）：
+     · 只做「低透明度底衬」——真文字仍是唯一语义与对比度来源，最坏情况是
+       背后一团模糊的光，任何情况下评级都不可读不了。
+     · 伪元素天然不进可访问性树 → 不给 .s-res__letter 加 aria-hidden。
+     · 不改变 .s-res__letter 的盒模型 / 字号 / 行高。
+     · FAIL 不接图（失败不该被装饰得像荣誉），教程局同理。
+
+   前提（Lead 2026-11-18 裁决）：.overlay-card 必须保持 clip-path 或 filter/transform 之一
+   以形成层叠上下文，否则 z-index:-1 会沉到 #overlay 背景之下，底衬将不可见。
+   ══════════════════════════════════════════════════════════════════════════ */
+.s-res__letter { position: relative; }
+.s-res__letter::before {
+  content: "";
+  position: absolute;
+  /* 任务书 §5：底衬**不得露出容器边界外**。
+     原来用 inset:-8%/-6% 做出"比字母大一圈"的光晕，但绝对定位伪元素会撑大
+     容器的 scrollWidth（实测 +4~5px，六视口全命中"横向溢出"）。
+     改为 inset:0 + 背景图自己放大（background-size 只在 padding box 内绘制，
+     永不产生可滚动溢出），视觉上仍是"略微溢出字形"的底衬。 */
+  inset: 0;
+  z-index: -1;                    /* 压在文字之下：文字永远在上层 */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.55;                  /* 上限：不再更高 */
+  pointer-events: none;
+}
+/* 评级底衬贴图 → 走令牌 var(--tex-rank-*)：
+   · 默认值（玻璃基础款）定义在 ui/tokens.css §9.4；主题在 ui/themes/*.css 里覆盖同一变量。
+   · 这样评级字母（结算页 C 位、可见度最高）能跟着皮肤换，而布局层不再出现字面 URL。
+   · 变体缺失时的回退**不靠 CSS**（CSS 没有 url() 加载失败回退），由 ui2_assets.js 探测后
+     把 --tex-rank-* 行内改写回基础 URL；见 ui2_assets.js 的 applyTheme()/applyCssTheme()。 */
+.s-res__letter[data-grade="s"]::before { background-image: var(--tex-rank-s); }
+.s-res__letter[data-grade="a"]::before { background-image: var(--tex-rank-a); }
+.s-res__letter[data-grade="b"]::before { background-image: var(--tex-rank-b); }
+.s-res__letter[data-grade="c"]::before { background-image: var(--tex-rank-c); }
+.s-res__letter[data-grade="fail"]::before,
+.s-res__letter[data-grade="tutorial"]::before { background-image: none; }
+/* ═══════════════ 回退块结束：删到上一行即可恢复纯文字评级 ═══════════════ */
+.s-res__letter[data-grade="fail"] { color: var(--c-bad); animation: s-shake 320ms var(--e-out) 1; }
+.s-res__letter[data-grade="tutorial"] {
+  font-size: var(--fs-d1);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-mint-200);
+  text-shadow: var(--sh-glow-mint);
+}
+@keyframes s-shake {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -6px 0; }
+  50% { translate: 5px 0; }
+  75% { translate: -3px 0; }
+}
+.s-res__letter-sub {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+.s-res__acc {
+  font-family: var(--f-num);
+  font-size: var(--fs-h2);
+  color: var(--c-text-dim);
+}
+
+.s-res__data {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.s-res__head { min-width: 0; }
+body #overlay.is-result #overlay-title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  letter-spacing: var(--ls-label);
+  color: var(--c-text);
+}
+
+/* 准确率环 + 三段判定 */
+.s-res__ringrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  min-width: 0;
+}
+.s-res__ringbox {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(96px, 14vh, 132px);
+  height: clamp(96px, 14vh, 132px);
+}
+.s-res__ringval {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-num);
+  font-size: var(--fs-h1);
+  color: var(--c-text);
+}
+.s-ring { display: block; width: 100%; height: 100%; }
+.s-ring__track { stroke: var(--c-ink-400); }
+.s-ring__stopA { stop-color: var(--c-amber-300); }
+.s-ring__stopB { stop-color: var(--c-mint-300); }
+.s-ring--best .s-ring__stopA { stop-color: var(--c-amber-400); }
+
+.s-res__judges {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+.s-judge {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-1) var(--s-3);
+  background: var(--t-glass-1);
+  border-left: 2px solid var(--c-ink-300);
+  min-width: 0;
+}
+.s-judge--perfect { border-left-color: var(--c-amber-300); }
+.s-judge--good { border-left-color: var(--c-mint-300); }
+.s-judge--miss { border-left-color: var(--c-bad); }
+.s-judge__name {
+  font-family: var(--f-num);
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+}
+.s-judge--perfect .s-judge__name { color: var(--c-amber-200); }
+.s-judge--good .s-judge__name { color: var(--c-mint-200); }
+.s-judge--miss .s-judge__name { color: var(--c-bad); }
+.s-judge__val {
+  font-family: var(--f-num);
+  font-size: var(--fs-h2);
+  color: var(--c-text);
+}
+
+/* 连击 / 得分 / 距满分 */
+.s-res__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+  min-width: 0;
+}
+.s-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s-2) var(--s-3);
+  background: var(--t-glass-1);
+  border-radius: var(--r-xs);
+  min-width: 0;
+}
+.s-stat__label {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s-stat__val {
+  font-family: var(--f-num);
+  font-size: var(--fs-h2);
+  color: var(--c-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.s-stat--gap .s-stat__val { color: var(--c-text-dim); }
+
+/* 律析引文 */
+.s-quote--result { margin-top: var(--s-1); }
+
+/* 三态增量 */
+.s-res__deltas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.s-delta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  background: var(--t-glass-1);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-small);
+  min-width: 0;
+}
+.s-delta__name { color: var(--c-text-dim); white-space: nowrap; }
+.s-delta__v {
+  font-family: var(--f-num);
+  font-weight: 700;
+  color: var(--c-text-dim);
+  white-space: nowrap;
+}
+.s-delta.is-up .s-delta__v { color: var(--c-good); }
+.s-delta.is-down .s-delta__v { color: var(--c-bad); }
+.s-delta__now {
+  font-family: var(--f-num);
+  font-size: var(--fs-micro);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+}
+
+/* 本局明细（兼容正文常显） */
+.s-res__detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-top: var(--s-3);
+  border-top: var(--br-hair);
+  min-width: 0;
+}
+.s-res__detail-label {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+body #overlay.is-result #overlay-text {
+  margin: 0;
+  max-width: none;
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  color: var(--c-text-dim);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 7.3 通知（main.js 直接写 overlay 文本时兜底） ---------- */
+.s-notice { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+body #overlay .s-notice #overlay-title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-h1);
+  color: var(--c-text);
+}
+body #overlay .s-notice #overlay-text {
+  margin: 0;
+  max-width: none;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-dim);
+  white-space: pre-line;
+}
+
+/* ============================================================================
+   8. 提示 toast（§5.9）
+   ========================================================================== */
+.s-toast-layer {
+  position: fixed;
+  top: var(--s-4);
+  right: var(--s-4);
+  z-index: var(--z-toast, 90);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-2);
+  max-width: min(360px, 70vw);
+  pointer-events: none;
+}
+.s-toast {
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill);
+  border: var(--br-glass);
+  background: var(--c-ink-600);
+  color: var(--c-text);
+  font-family: var(--f-ui);
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  box-shadow: var(--sh-3);
+  opacity: 0;
+  translate: 0 -8px;
+  transition: opacity var(--m-base) var(--e-out), translate var(--m-base) var(--e-out);
+}
+.s-toast.is-in { opacity: 1; translate: 0 0; }
+.s-toast.is-out { opacity: 0; }
+.s-toast--good { border-color: var(--c-mint-500); color: var(--c-mint-200); }
+.s-toast--bad { border-color: var(--c-bad); color: var(--c-bad); }
+
+/* ============================================================================
+   9. 水晶碎裂转场（§4 transition：≤520ms，不阻塞主线程）
+   ========================================================================== */
+.s-trans {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-toast, 90) + 2);
+  overflow: hidden;
+  pointer-events: none;
+}
+.s-shard {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  background: linear-gradient(158deg, var(--t-glass-3) 0%, var(--t-glass-1) 100%);
+  border: 1px solid var(--t-glass-3);
+  will-change: transform, opacity;
+}
+.s-trans.is-burst .s-shard {
+  animation: s-shard 420ms var(--e-in) both;
+}
+@keyframes s-shard {
+  0% { opacity: 0.85; transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate3d(var(--dx, 0), var(--dy, 0), 0) rotate(var(--rot, 0deg)); }
+}
+
+/* ============================================================================
+   10. 探索模式：收起音游 HUD（setAdventureHud，§4）
+       —— 两套 HUD 打架时：音游的 combo/score/HP + 底栏键位 + 调音台全部让位。
+       用 class 驱动（body.is-adventure / html.ui-adv），不写内联样式。
+   ========================================================================== */
+body.is-adventure .app,
+html.ui-adv .app {
+  grid-template-rows: 0 minmax(0, 1fr) 0;
+  grid-template-columns: minmax(0, 1fr) 0;
+}
+body.is-adventure .app > .app-topbar,
+body.is-adventure .app > #app-topbar,
+body.is-adventure .app > .app-footer,
+body.is-adventure .app > #panel,
+html.ui-adv .app > .app-topbar,
+html.ui-adv .app > #app-topbar,
+html.ui-adv .app > .app-footer,
+html.ui-adv .app > #panel {
+  display: none;
+}
+/* 舞台内的音游 HUD（血量发丝条 / combo / score / HP / 好感 / mods / 教学指引） */
+body.is-adventure #hud-layer,
+body.is-adventure #hp-rail,
+body.is-adventure #mods,
+body.is-adventure #tut-pointer,
+html.ui-adv #hud-layer,
+html.ui-adv #hp-rail,
+html.ui-adv #mods,
+html.ui-adv #tut-pointer {
+  display: none;
+}
+
+/* ============================================================================
+   11. 断点降级（§5.0）
+   ========================================================================== */
+@media (max-width: 1180px) {
+  #ui-title { grid-template-columns: minmax(240px, 40%) minmax(0, 1fr); }
+  .s-res { grid-template-columns: minmax(112px, 140px) minmax(0, 1fr); gap: var(--s-5); }
+}
+
+/* ── 双栏 → 单栏的分界：1024 及以下一律降级为单栏 ──────────────────────────
+   （Lead 裁决：1024×768 与 900×1000 竖屏必须"列表在上 / 详情在下"。
+     1280 及以上保持 62/38 双栏。分开写是为了让 900 档的标题规则互不影响。） */
+@media (max-width: 1024px) {
+  .s-select__body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .s-select__listwrap { border-right: none; border-bottom: var(--br-hair); }
+  .s-detail { padding: var(--s-5); }
+  .s-detail__cover { height: 96px; }
+  .s-select__keys { display: none; }
+  /* 品牌字标 white-space:nowrap，在 1024 的 40% 列里会溢出 29px（实测 389 vs 360）。
+     这里按视口比例收字号，1440/1920 不受影响（它们不走这一档）。 */
+  .s-brand--vert .s-brand__word { font-size: clamp(28px, 3.4vw, 44px); }
+}
+
+@media (max-width: 900px) {
+  #ui-title { column-gap: var(--s-6); padding: var(--s-6); }
+  .s-brand--vert .s-brand__zh { font-size: var(--fs-h2); letter-spacing: 0.3em; }
+}
+
+@media (max-width: 760px) {
+  #ui-title {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: var(--s-6);
+    align-items: start;
+    padding-top: var(--s-8);
+    padding-bottom: var(--s-10);
+  }
+  .s-menu { justify-self: stretch; width: 100%; }
+  .s-menu__item { min-height: 48px; font-size: var(--fs-h2); }
+  .s-res { grid-template-columns: 1fr; gap: var(--s-4); }
+  .s-res__rank { flex-direction: row; justify-content: flex-start; gap: var(--s-3); padding-top: 0; }
+  .s-res__letter { font-size: clamp(48px, 16vw, 72px); }
+  .s-res__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s-select__tools { gap: var(--s-2); padding: var(--s-2) var(--s-4); }
+  .s-tool { padding: var(--s-1) var(--s-3); font-size: var(--fs-micro); }
+}
+
+/* ── 极窄（≤480px，含 320px 缩放场景）───────────────────────────────────────
+   WCAG 1.4.10 Reflow：这一档不许出现横向滚动。
+   审计 §4.4 实测 320px 下 #ui-modal 仍 +20px 溢出、两个元素被 #stage 裁掉：
+   `.s-res__actions > button:nth-of-type(3)`（退出到选曲 118px）与 `.s-res__detail-label`。
+   根因是 ringrow/judges/stats 里还有固定宽度的行，以及按钮 flex 不收。 */
+@media (max-width: 480px) {
+  body #overlay { padding: var(--s-3); }
+  body #overlay .overlay-card,
+  body #overlay.is-pause .overlay-card,
+  body #overlay.is-result .overlay-card { max-width: 100%; }
+
+  /* 纵向瘦身：320×640 下结算内容要尽量落在首屏内（超出的部分虽然可在 #overlay
+     内滚动，但 a11y 探针会把"藏在 #stage 之下"判成内容丢失）。 */
+  .s-res { gap: var(--s-2); }
+  .s-res__rank { padding-top: 0; gap: var(--s-1); }
+  .s-res__acc { font-size: var(--fs-small); }
+  .s-res__judges,
+  .s-res__stats,
+  .s-res__ringrow { flex-wrap: wrap; row-gap: var(--s-1); }
+  .s-res__ringrow { gap: var(--s-2); }
+  .s-res__ringbox { width: 72px; height: 72px; }
+  .s-res__ringval { font-size: var(--fs-h2); }
+  .s-res__judges { flex: 1 1 140px; min-width: 0; gap: 0; }
+  .s-judge { padding: 0 var(--s-2); }
+  .s-res__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-1); }
+  .s-stat { padding: var(--s-1) var(--s-2); }
+  .s-stat__val { font-size: var(--fs-h2); }
+  .s-quote__text { font-size: var(--fs-small); line-height: var(--lh-snug); }
+  .s-res__deltas { gap: var(--s-1); }
+  .s-delta { padding: 0 var(--s-2); font-size: var(--fs-micro); }
+  .s-res__letter { font-size: clamp(40px, 18vw, 64px); }
+  .s-actions { margin-top: var(--s-3); gap: var(--s-2); }
+  .s-res__detail { padding-top: var(--s-1); gap: 0; }
+
+  /* 按钮允许收缩并换行：不再把第 3 颗挤出可视区 */
+  .s-res__actions .s-btn,
+  .s-pause__actions .s-btn { flex: 1 1 auto; min-width: 0; }
+  .s-btn { padding: 0 var(--s-3); font-size: var(--fs-small); }
+
+  /* 明细标签与正文不再撑出宽度 */
+  .s-res__detail,
+  .s-res__detail-label,
+  body #overlay.is-result #overlay-text { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+
+  /* 选曲页/标题页在极窄下收紧内边距，避免内容顶到边缘 */
+  #ui-select .s-select__bar { padding: 0 var(--s-3); gap: var(--s-2); }
+  #ui-select .s-tracks { padding: var(--s-3); }
+  #ui-select .s-detail { padding: var(--s-3); }
+  #ui-select .s-select__tools { padding: var(--s-2) var(--s-3); }
+  #ui-title { padding: var(--s-4); }
+  .s-title__foot { left: var(--s-4); right: var(--s-4); flex-wrap: wrap; row-gap: var(--s-2); }
+  .s-title__ver { margin-left: 0; }
+  .s-boot__foot { width: 100%; padding: 0 var(--s-4); }
+  .s-boot__thread { width: min(260px, 70vw); }
+  .s-brand--boot .s-brand__word { font-size: clamp(28px, 9vw, 48px); }
+}
+
+/* ── 超窄（≤360px）：只保留"必须能用"的最小几何 ─────────────────────────── */
+@media (max-width: 360px) {
+  .s-menu__item { font-size: var(--fs-h2); padding: 0 var(--s-3); }
+  .s-track { grid-template-columns: auto minmax(0, 1fr); row-gap: var(--s-1); }
+  .s-track__right { grid-column: 1 / -1; justify-content: flex-start; }
+  .s-seg__item { padding: 0 var(--s-1); letter-spacing: 0; }
+  .s-res__rank { gap: var(--s-2); }
+  .s-res__acc { font-size: var(--fs-body); }
+}
+
+/* ══ 大屏（≥1600，含 1920×1080）：把"散"收回来，并允许 C 位放大 ══════════
+   设计判断（task-9 要点 1）：
+   · 标题页：1920 下 44% 的品牌列 + 1fr 菜单列会把两者推到屏幕两端（实测行跨度接近满宽）。
+     收成"内容容器最大 1680 + 居中 + 品牌列 40%"，让品牌与菜单重新成为一个视觉组。
+   · 选曲页：62/38 在 1920 下详情卡显得窄（封面/最佳环/难度四档都挤），改 58/42 给右侧更多空间。
+   · 结算页：评级 128px 在 1080p 上偏小，上探到 160px；卡片上限也放宽一档。 */
+@media (min-width: 1600px) {
+  #ui-title {
+    grid-template-columns: minmax(320px, 40%) minmax(0, 1fr);
+    column-gap: clamp(var(--s-8), 5vw, 96px);
+    max-width: 1680px;
+    margin-inline: auto;
+    left: 0;
+    right: 0;
+  }
+  .s-select__body { grid-template-columns: 58fr 42fr; }
+  .s-detail__cover { height: clamp(176px, 24vh, 240px); }
+  .s-res__letter { font-size: clamp(128px, 9vw, 160px); }
+  body #overlay.is-result .overlay-card { max-width: min(1040px, 92%); }
+  .s-res { grid-template-columns: minmax(168px, 208px) minmax(0, 1fr); }
+}
+
+/* ============================================================================
+   12. 减少动效（tokens.css 已把 --m-* 压到 1ms，这里再关掉循环/一次性动画）
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .s-boot__spin,
+  .s-detail__disc { animation: none; }
+  #ui-title.is-in .s-brand--vert .s-brand__word { animation: none; letter-spacing: var(--ls-hero); }
+  #ui-title.is-in .s-menu__item { animation: none; opacity: 1; transform: none; }
+  .s-res__newbest { animation: none; }
+  .s-res__letter[data-grade="fail"] { animation: none; }
+  .s-page.is-active.is-leaving { transition: none; }
+  .s-trans { display: none; }
+  .s-toast { transition: none; }
+}

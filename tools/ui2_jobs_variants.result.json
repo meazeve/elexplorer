@@ -1,0 +1,491 @@
+{
+ "generated_at": "2026-11-18T15:47:52+0800",
+ "channel": "ModelScope 异步任务接口 + Tongyi-MAI/Z-Image-Turbo",
+ "key_fp_sha256_8": "252f50cf",
+ "note": "本文件不含全文 key；key_fp 是 sha256(api_key) 前 8 位，可用于核对是哪把令牌。",
+ "total_jobs": 1,
+ "elapsed_s": 205.8,
+ "ok": 13,
+ "submit_http_code_histogram": {
+  "200": 14
+ },
+ "items": [
+  {
+   "name": "ui2_rank_s_brass_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_s_brass_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 13011,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 S，单一字母，粗壮无衬线字形，曲线圆润转折利落，字高约占画面高度 62%，水平垂直居中；字母为拉丝黄铜立体字：正面是 #c9752b 到 #ffd79a 的拉丝金属渐变，表面有细密同心拉丝纹，边缘一圈亮金色倒角高光，字母侧面有极窄暗铜 #5a3a1c 折面表现厚度，字面下半部可有一点点细小机械刻度线。不要玻璃透明、不要冷白光。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,投影,深色背景,彩色背景,渐变背景,玻璃透明,冷白高光,水墨,毛笔,噪点,低分辨率,模糊,零件堆叠,徽章,盾牌",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 S · 黄铜变体（结算页大字母）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "34538c5d-b174-4279-a587-d85d7415ec9b",
+     "poll_status": "DONE",
+     "poll_s": 305.2,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "c01f57bfa32d",
+     "kind": "url",
+     "bytes": 428238
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/b6be1460-eb92-4715-8657-969962b7d82f.png",
+   "elapsed_s": 306.0
+  },
+  {
+   "name": "ui2_rank_a_brass_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_a_brass_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 13013,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 A，单一字母，粗壮无衬线字形，两侧撇斜直、中间横杠清楚，字高约占画面高度 62%，水平垂直居中；字母为拉丝黄铜立体字：正面是 #c9752b 到 #ffd79a 的拉丝金属渐变，表面有细密同心拉丝纹，边缘一圈亮金色倒角高光，字母侧面有极窄暗铜 #5a3a1c 折面表现厚度。不要玻璃透明、不要冷白光。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,投影,深色背景,彩色背景,渐变背景,玻璃透明,冷白高光,水墨,毛笔,噪点,低分辨率,模糊,零件堆叠,徽章,盾牌",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 A · 黄铜变体",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "7e9230ae-d7b5-4964-b621-60b8035e1263",
+     "poll_status": "DONE",
+     "poll_s": 7.0,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "9568ddf1d968",
+     "kind": "url",
+     "bytes": 342924
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/18aaf4d9-f29c-491b-a0f8-2e9feb67c8f3.png",
+   "elapsed_s": 7.8
+  },
+  {
+   "name": "ui2_rank_b_brass_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_b_brass_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 13015,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 B，单一字母，粗壮无衬线字形，左侧竖笔挺直、右侧两段圆弧饱满，字高约占画面高度 62%，水平垂直居中；字母为拉丝黄铜立体字：正面是 #c9752b 到 #ffd79a 的拉丝金属渐变，表面有细密同心拉丝纹，边缘一圈亮金色倒角高光，字母侧面有极窄暗铜 #5a3a1c 折面表现厚度。不要玻璃透明、不要冷白光。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,投影,深色背景,彩色背景,渐变背景,玻璃透明,冷白高光,水墨,毛笔,噪点,低分辨率,模糊,零件堆叠,徽章,盾牌",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 B · 黄铜变体",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "2d1c69a1-77a2-43f4-814b-bd20d56eb7e7",
+     "poll_status": "DONE",
+     "poll_s": 7.0,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "c8bf81d3fd71",
+     "kind": "url",
+     "bytes": 379700
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/aec53ea2-4d23-4fa7-8c8e-26bb742edb94.png",
+   "elapsed_s": 7.9
+  },
+  {
+   "name": "ui2_rank_c_brass_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_c_brass_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 13017,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 C，单一字母，粗壮无衬线字形，右侧开口大而清楚，字高约占画面高度 62%，水平垂直居中；字母为拉丝黄铜立体字：正面是 #c9752b 到 #ffd79a 的拉丝金属渐变，表面有细密同心拉丝纹，边缘一圈亮金色倒角高光，字母侧面有极窄暗铜 #5a3a1c 折面表现厚度。不要玻璃透明、不要冷白光。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,投影,深色背景,彩色背景,渐变背景,玻璃透明,冷白高光,水墨,毛笔,噪点,低分辨率,模糊,零件堆叠,徽章,盾牌",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 C · 黄铜变体",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "6f7c3acf-37d2-41de-b733-92c2ffa75d4b",
+     "poll_status": "DONE",
+     "poll_s": 75.1,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "6a40dc008d62",
+     "kind": "url",
+     "bytes": 345178
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/3bfa313b-5874-4d0b-b6de-75b9e92b1dac.png",
+   "elapsed_s": 75.8
+  },
+  {
+   "name": "ui2_rank_s_ink_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_s_ink_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 13012,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 S，用中国毛笔书法笔触写成，笔画粗壮饱满、起笔收笔有笔锋，墨色从焦墨 #10131f 到淡墨 #6a7391 自然浓淡变化，笔画末端与边缘有飞白枯笔与自然毛糙的墨韵，整体像宣纸上写的题字。字高约占画面高度 62%，水平垂直居中。整张图只有一个字母，不要金属高光、不要玻璃透明、不要彩色渐变、不要印章、不要其他文字数字、不要边框卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,印章,水印,签名,边框,卡片底,投影,深色背景,彩色背景,金属高光,玻璃透明,霓虹,饱和度高的色,噪点,低分辨率,模糊,连笔成团",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 S · 水墨变体",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 2.8,
+     "task_id": "295d74dc-3ac1-485c-b8e6-2321beda5b08",
+     "poll_status": "DONE",
+     "poll_s": 9.2,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "e3b7a1934e4a",
+     "kind": "url",
+     "bytes": 328431
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/d5850c5e-477c-4049-a170-2da0621254f6.png",
+   "elapsed_s": 12.7
+  },
+  {
+   "name": "ui2_rank_a_ink_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_a_ink_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 13014,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 A，用中国毛笔书法笔触写成，笔画粗壮饱满、起笔收笔有笔锋，中间横杠清楚，墨色从焦墨 #10131f 到淡墨 #6a7391 自然浓淡变化，笔画末端与边缘有飞白枯笔与自然毛糙的墨韵。字高约占画面高度 62%，水平垂直居中。整张图只有一个字母，不要金属高光、不要玻璃透明、不要彩色渐变、不要印章、不要其他文字数字、不要边框卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,印章,水印,签名,边框,卡片底,投影,深色背景,彩色背景,金属高光,玻璃透明,霓虹,饱和度高的色,噪点,低分辨率,模糊,连笔成团",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 A · 水墨变体",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 1.4,
+     "task_id": "f6eb72b3-ae39-4587-b304-2309815fa112",
+     "poll_status": "TIMEOUT",
+     "poll_s": 423.3,
+     "error": "轮询超时"
+    },
+    {
+     "attempt": 2,
+     "submit_http": 200,
+     "submit_s": 0.7,
+     "task_id": "6d01168c-3fef-4a5a-9a92-194a846fa5a9",
+     "poll_status": "DONE",
+     "poll_s": 7.9,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "7a1154606ce5",
+     "kind": "url",
+     "bytes": 350447
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/0f3f36fc-d463-4562-b9fc-df95919def65.png",
+   "elapsed_s": 433.8
+  },
+  {
+   "name": "ui2_rank_b_ink_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_b_ink_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 13016,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 B，用中国毛笔书法笔触写成，笔画粗壮饱满、左侧竖笔挺直、右侧两段圆弧清楚，墨色从焦墨 #10131f 到淡墨 #6a7391 自然浓淡变化，笔画末端与边缘有飞白枯笔与自然毛糙的墨韵。字高约占画面高度 62%，水平垂直居中。整张图只有一个字母，不要金属高光、不要玻璃透明、不要彩色渐变、不要印章、不要其他文字数字、不要边框卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,印章,水印,签名,边框,卡片底,投影,深色背景,彩色背景,金属高光,玻璃透明,霓虹,饱和度高的色,噪点,低分辨率,模糊,连笔成团",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 B · 水墨变体",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 1.1,
+     "task_id": "91a7ffe4-1cfd-4448-b40f-021bf003eb68",
+     "poll_status": "DONE",
+     "poll_s": 107.9,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "daf058e2c99f",
+     "kind": "url",
+     "bytes": 344869
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/912c3134-82c0-4c84-b029-ed3a3ad87602.png",
+   "elapsed_s": 109.5
+  },
+  {
+   "name": "ui2_rank_c_ink_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_c_ink_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 13018,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 C，用中国毛笔书法笔触写成，笔画粗壮饱满、右侧开口大而清楚，墨色从焦墨 #10131f 到淡墨 #6a7391 自然浓淡变化，笔画末端与边缘有飞白枯笔与自然毛糙的墨韵。字高约占画面高度 62%，水平垂直居中。整张图只有一个字母，不要金属高光、不要玻璃透明、不要彩色渐变、不要印章、不要其他文字数字、不要边框卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,印章,水印,签名,边框,卡片底,投影,深色背景,彩色背景,金属高光,玻璃透明,霓虹,饱和度高的色,噪点,低分辨率,模糊,连笔成团",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 C · 水墨变体",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.9,
+     "task_id": "bfa7d26c-c46e-44c7-a888-66659045ee3d",
+     "poll_status": "DONE",
+     "poll_s": 241.9,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "bc15e743abf9",
+     "kind": "url",
+     "bytes": 391330
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/a059670a-27f2-4a23-875a-4c6ead21c2ef.png",
+   "elapsed_s": 243.4
+  },
+  {
+   "name": "ui2_keycap_d_brass_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_d_brass_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "seed": 13019,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，整体为拉丝黄铜材质，顶面是 #c9752b 到 #ffd79a 的拉丝金属渐变并带细密同心拉丝纹，四边一圈亮金色倒角高光，侧面暗铜 #5a3a1c，顶面正中央有一枚大写英文字母 D，字母为深色凹陷刻字（暗铜色凹槽，边缘有亮金高光形成雕刻感）。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字、不要玻璃透明。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,小写字母,单词,玻璃透明,冷白霓虹描边",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "键帽 D · 黄铜变体（教学/交互提示）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.7,
+     "task_id": "6ba0bc6b-b8ef-47f6-867e-4dc222d71211",
+     "poll_status": "DONE",
+     "poll_s": 72.7,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "488c184f68ab",
+     "kind": "url",
+     "bytes": 165598
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/d94d1a5a-60b6-4ea9-b92d-85924fadc31e.png",
+   "elapsed_s": 73.8
+  },
+  {
+   "name": "ui2_keycap_f_brass_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_f_brass_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "seed": 13020,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，整体为拉丝黄铜材质，顶面是 #c9752b 到 #ffd79a 的拉丝金属渐变并带细密同心拉丝纹，四边一圈亮金色倒角高光，侧面暗铜 #5a3a1c，顶面正中央有一枚大写英文字母 F，字母为深色凹陷刻字（暗铜色凹槽，边缘有亮金高光形成雕刻感）。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字、不要玻璃透明。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,小写字母,单词,玻璃透明,冷白霓虹描边",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "键帽 F · 黄铜变体",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.9,
+     "task_id": "05857f9c-7c38-43aa-a73b-95dc15841c48",
+     "poll_status": "DONE",
+     "poll_s": 38.2,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "57800d2fc6f0",
+     "kind": "url",
+     "bytes": 149607
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/a3e76eda-96bf-4fbb-b60a-34324c0d2381.png",
+   "elapsed_s": 39.5
+  },
+  {
+   "name": "ui2_keycap_j_brass_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_j_brass_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "seed": 13021,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，整体为拉丝黄铜材质，顶面是 #c9752b 到 #ffd79a 的拉丝金属渐变并带细密同心拉丝纹，四边一圈亮金色倒角高光，侧面暗铜 #5a3a1c，顶面正中央有一枚大写英文字母 J，字母为深色凹陷刻字（暗铜色凹槽，边缘有亮金高光形成雕刻感），J 的下勾清楚。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字、不要玻璃透明。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,小写字母,单词,玻璃透明,冷白霓虹描边",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "键帽 J · 黄铜变体",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.8,
+     "task_id": "13f27244-8717-4fae-be75-33a743b2f2c3",
+     "poll_status": "DONE",
+     "poll_s": 104.9,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "80d90836744c",
+     "kind": "url",
+     "bytes": 249390
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/fa7e52b4-e7ba-4969-ad86-3ec538d50c91.png",
+   "elapsed_s": 106.2
+  },
+  {
+   "name": "ui2_keycap_k_brass_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_k_brass_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "seed": 13022,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，整体为拉丝黄铜材质，顶面是 #c9752b 到 #ffd79a 的拉丝金属渐变并带细密同心拉丝纹，四边一圈亮金色倒角高光，侧面暗铜 #5a3a1c，顶面正中央有一枚大写英文字母 K，字母为深色凹陷刻字（暗铜色凹槽，边缘有亮金高光形成雕刻感）。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字、不要玻璃透明。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,小写字母,单词,玻璃透明,冷白霓虹描边",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "键帽 K · 黄铜变体",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.7,
+     "task_id": "c52a6640-ce4d-4b54-a22c-96175452be52",
+     "poll_status": "DONE",
+     "poll_s": 306.0,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "aef1282b30eb",
+     "kind": "url",
+     "bytes": 176560
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/076a2187-0d95-4b70-bc2b-5a22aa4d5202.png",
+   "elapsed_s": 307.2
+  },
+  {
+   "name": "ui2_keycap_e_brass_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_e_brass_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "seed": 13023,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，整体为抛光黄铜材质（比其他键更亮更光），顶面是 #b86a26 到 #ffe7c4 的高亮金属渐变，四边一圈很亮的金色倒角高光并带轻微外发光，侧面暗铜 #5a3a1c，顶面正中央有一枚大写英文字母 E，字母为凸起的亮金色浮雕字（比键面更亮，边缘有高光）。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字、不要玻璃透明。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,小写字母,单词,玻璃透明,冷白霓虹描边",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "键帽 E · 黄铜变体（交互键，比其余键更亮）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.7,
+     "task_id": "ef8c382a-0d15-4406-89b3-15c35d788570",
+     "poll_status": "DONE",
+     "poll_s": 204.3,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "ad3ac5afb747",
+     "kind": "url",
+     "bytes": 180541
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/988509fa-184e-4438-a9d7-a6265376fe39.png",
+   "elapsed_s": 205.8
+  }
+ ]
+}

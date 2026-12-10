@@ -1,0 +1,164 @@
+{
+  "model": "Gemma-4-31B-IT",
+  "routing": {
+    "cooldown_s": 60,
+    "probe_ttl_s": 30,
+    "probe_timeout_s": 3,
+    "default_total_budget_s": 180,
+    "default_try_timeout_s": 75,
+    "max_attempts": 4
+  },
+  "providers": [
+    {
+      "name": "amd-radeon",
+      "base_url": "https://developer.amd.com.cn/radeon/api/v1",
+      "api_key": "REPLACE_WITH_YOUR_KEY",
+      "models": [
+        "Gemma-4-31B-IT",
+        "Qwen3.8-27B",
+        "DeepSeek-V4.1-Flash",
+        "DeepSeek-V4-Flash",
+        "GLM-5.3-Flash",
+        "MiMo-V2.6-Flash",
+        "MiniCPM5-2B",
+        "MiniCPM-V-4.7-1B",
+        "MiniCPM-V-4.7-35B-A3B",
+        "Clef",
+        "d3",
+        "d3-flash"
+      ],
+      "families": [
+        "qwen",
+        "deepseek",
+        "glm",
+        "gemma",
+        "minicpm",
+        "mimo",
+        "custom"
+      ],
+      "auth": "bearer",
+      "priority": 10,
+      "weight": 1,
+      "enabled": true,
+      "timeout_s": 75,
+      "models_source": "GET /models 实测枚举（2026-11-17，12 个模型）",
+      "_note": "主通道 amd-radeon"
+    },
+    {
+      "name": "amd-radeon-b",
+      "base_url": "https://developer.amd.com.cn/radeon/api/v1",
+      "api_key": "REPLACE_WITH_YOUR_KEY",
+      "models": [
+        "Gemma-4-31B-IT",
+        "Qwen3.8-27B",
+        "DeepSeek-V4.1-Flash",
+        "DeepSeek-V4-Flash",
+        "GLM-5.3-Flash",
+        "MiMo-V2.6-Flash",
+        "MiniCPM5-2B",
+        "MiniCPM-V-4.7-1B",
+        "MiniCPM-V-4.7-35B-A3B",
+        "Clef",
+        "d3",
+        "d3-flash"
+      ],
+      "families": [
+        "qwen",
+        "deepseek",
+        "glm",
+        "gemma",
+        "minicpm",
+        "mimo",
+        "custom"
+      ],
+      "auth": "bearer",
+      "priority": 20,
+      "weight": 1,
+      "enabled": true,
+      "timeout_s": 75,
+      "models_source": "同 amd-radeon 网关，仅 key 不同（备选通道，2026-11-18 登记）",
+      "_note": "AI agent 备选通道 #1：同网关不同 key"
+    },
+    {
+      "name": "amd-radeon-c",
+      "base_url": "https://developer.amd.com.cn/radeon/api/v1",
+      "api_key": "REPLACE_WITH_YOUR_KEY",
+      "models": [
+        "Gemma-4-31B-IT",
+        "Qwen3.8-27B",
+        "DeepSeek-V4.1-Flash",
+        "DeepSeek-V4-Flash",
+        "GLM-5.3-Flash",
+        "MiMo-V2.6-Flash",
+        "MiniCPM5-2B",
+        "MiniCPM-V-4.7-1B",
+        "MiniCPM-V-4.7-35B-A3B",
+        "Clef",
+        "d3",
+        "d3-flash"
+      ],
+      "families": [
+        "qwen",
+        "deepseek",
+        "glm",
+        "gemma",
+        "minicpm",
+        "mimo",
+        "custom"
+      ],
+      "auth": "bearer",
+      "priority": 20,
+      "weight": 1,
+      "enabled": true,
+      "timeout_s": 75,
+      "models_source": "同 amd-radeon 网关，仅 key 不同（备选通道，2026-11-18 登记）",
+      "_note": "AI agent 备选通道 #2：同网关不同 key"
+    }
+  ],
+  "endpoint": "https://developer.amd.com.cn/radeon/api/v1/chat/completions",
+  "apiKey": "REPLACE_WITH_YOUR_KEY",
+  "_note": "示例配置：api_key 已脱敏。真实配置放本地，切勿提交。",
+  "default_model": "Gemma-4-31B-IT",
+  "non_chat_models": [
+    "d3",
+    "d3-flash",
+    "Clef"
+  ],
+  "dialogue_guidance": {
+    "primary": "Gemma-4-31B-IT",
+    "fast_fallback": "MiniCPM-V-4.7-35B-A3B",
+    "quality_fallback": "Qwen3.8-27B",
+    "avoid_for_dialogue": [
+      "Qwen3.8-27B（推理型，p50 5.2s，每次烧 149~153 reasoning tokens）",
+      "GLM-5.3-Flash（p50 9.6s，reasoning 271 tokens）",
+      "DeepSeek-V4.1-Flash（长期 at capacity，429）",
+      "DeepSeek-V4-Flash（p50 5.7s，偶发 model_concurrency_rate_limit）"
+    ],
+    "why": "对话需要 <2s 级首响；Gemma 实测 p50 1.44s 且台词有个性，是唯一同时满足「快 + 便宜 + 有角色感」的。"
+  },
+  "benchmark_2026_11_17": {
+    "method": "串行，间隔 1.2s，max_tokens=320，提示词含 JSON 要求，每模型 3 次",
+    "p50_ms": {
+      "MiniCPM-V-4.7-35B-A3B": 502,
+      "Gemma-4-31B-IT": 1438,
+      "MiMo-V2.6-Flash": 2387,
+      "Qwen3.8-27B": 5153,
+      "DeepSeek-V4-Flash": 5698,
+      "GLM-5.3-Flash": 9637
+    },
+    "p95_ms": {
+      "MiniCPM-V-4.7-35B-A3B": 1642,
+      "Gemma-4-31B-IT": 2980,
+      "MiMo-V2.6-Flash": 3432,
+      "Qwen3.8-27B": 6441,
+      "DeepSeek-V4-Flash": 7849,
+      "GLM-5.3-Flash": 13782
+    },
+    "unusable": {
+      "DeepSeek-V4.1-Flash": "长期 429 at capacity",
+      "d3-flash": "非 chat 模型（需 /v1/systemone）"
+    },
+    "rate_limit": "该账号 20 请求/分钟（并发测量会撞限流，p95 会被污染）",
+    "json_object": "全部可用，但上游要求 prompt 里必须出现 'json' 字样"
+  }
+}

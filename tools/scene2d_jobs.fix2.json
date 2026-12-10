@@ -1,0 +1,74 @@
+[
+ {
+  "out": "assets\\concept\\scene_components\\_cand\\b3_graffiti_wall__fix2_s6000.png",
+  "prompt": "a single small freestanding brick wall panel prop, a short wall section with spray-painted neon graffiti of abstract musical notes, a string of warm light bulbs along its top edge, weathered red-brown bricks, small compact wall section seen slightly from above. stylized game concept art, painted illustration, cool indigo palette #1b2340, luminescent cyan #6fe6ff emissive accents, weathered stone and brushed brass materials, soft volumetric light, clean silhouette, single object centered, plain neutral background, no text, no watermark, orthographic-friendly 3/4 view. the object is a small isolated game asset standing alone and occupying only about 50 percent of the frame width and height, completely surrounded by a wide empty plain neutral mid-grey background on every side, at least 15 percent empty margin on all four sides, perfectly centered, even ambient lighting, no cast shadow, no floor, no ground plane, no reflection, no text, no letters, no watermark, no logo, no multiple objects, no collage, no grid, no border, no frame.",
+  "negative": "text, letters, words, watermark, signature, logo, caption, multiple objects, collage, grid of images, border, frame, mockup, split panels, people, characters, cast shadow, drop shadow, ground shadow, floor, landscape background, sky, clouds, motion blur, depth of field, bokeh, low quality, cropped, out of frame, duplicate objects, mirror reflection, chromatic aberration",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "size": "1024x1024",
+  "seed": 6000,
+  "steps": 8,
+  "guidance": 3.0,
+  "max_wait_s": 1800,
+  "note": "b3_graffiti_wall fix2 cand0"
+ },
+ {
+  "out": "assets\\concept\\scene_components\\_cand\\b3_graffiti_wall__fix2_s6733.png",
+  "prompt": "a single small freestanding brick wall panel prop, a short wall section with spray-painted neon graffiti of abstract musical notes, a string of warm light bulbs along its top edge, weathered red-brown bricks, small compact wall section seen slightly from above. stylized game concept art, painted illustration, cool indigo palette #1b2340, luminescent cyan #6fe6ff emissive accents, weathered stone and brushed brass materials, soft volumetric light, clean silhouette, single object centered, plain neutral background, no text, no watermark, orthographic-friendly 3/4 view. the object is a small isolated game asset standing alone and occupying only about 50 percent of the frame width and height, completely surrounded by a wide empty plain neutral mid-grey background on every side, at least 15 percent empty margin on all four sides, perfectly centered, even ambient lighting, no cast shadow, no floor, no ground plane, no reflection, no text, no letters, no watermark, no logo, no multiple objects, no collage, no grid, no border, no frame.",
+  "negative": "text, letters, words, watermark, signature, logo, caption, multiple objects, collage, grid of images, border, frame, mockup, split panels, people, characters, cast shadow, drop shadow, ground shadow, floor, landscape background, sky, clouds, motion blur, depth of field, bokeh, low quality, cropped, out of frame, duplicate objects, mirror reflection, chromatic aberration",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "size": "1024x1024",
+  "seed": 6733,
+  "steps": 8,
+  "guidance": 3.0,
+  "max_wait_s": 1800,
+  "note": "b3_graffiti_wall fix2 cand1"
+ },
+ {
+  "out": "assets\\concept\\scene_components\\_cand\\c3_vinyl_wall__fix2_s6131.png",
+  "prompt": "a single compact framed display panel holding a few vinyl records and sleeves, one standing wooden display board with records pinned on it, thin brass pegs, cyan backlight glow, small compact panel seen slightly from above. stylized game concept art, painted illustration, cool indigo palette #1b2340, luminescent cyan #6fe6ff emissive accents, weathered stone and brushed brass materials, soft volumetric light, clean silhouette, single object centered, plain neutral background, no text, no watermark, orthographic-friendly 3/4 view. the object is a small isolated game asset standing alone and occupying only about 50 percent of the frame width and height, completely surrounded by a wide empty plain neutral mid-grey background on every side, at least 15 percent empty margin on all four sides, perfectly centered, even ambient lighting, no cast shadow, no floor, no ground plane, no reflection, no text, no letters, no watermark, no logo, no multiple objects, no collage, no grid, no border, no frame.",
+  "negative": "text, letters, words, watermark, signature, logo, caption, multiple objects, collage, grid of images, border, frame, mockup, split panels, people, characters, cast shadow, drop shadow, ground shadow, floor, landscape background, sky, clouds, motion blur, depth of field, bokeh, low quality, cropped, out of frame, duplicate objects, mirror reflection, chromatic aberration",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "size": "1024x1024",
+  "seed": 6131,
+  "steps": 8,
+  "guidance": 3.0,
+  "max_wait_s": 1800,
+  "note": "c3_vinyl_wall fix2 cand0"
+ },
+ {
+  "out": "assets\\concept\\scene_components\\_cand\\c3_vinyl_wall__fix2_s6864.png",
+  "prompt": "a single compact framed display panel holding a few vinyl records and sleeves, one standing wooden display board with records pinned on it, thin brass pegs, cyan backlight glow, small compact panel seen slightly from above. stylized game concept art, painted illustration, cool indigo palette #1b2340, luminescent cyan #6fe6ff emissive accents, weathered stone and brushed brass materials, soft volumetric light, clean silhouette, single object centered, plain neutral background, no text, no watermark, orthographic-friendly 3/4 view. the object is a small isolated game asset standing alone and occupying only about 50 percent of the frame width and height, completely surrounded by a wide empty plain neutral mid-grey background on every side, at least 15 percent empty margin on all four sides, perfectly centered, even ambient lighting, no cast shadow, no floor, no ground plane, no reflection, no text, no letters, no watermark, no logo, no multiple objects, no collage, no grid, no border, no frame.",
+  "negative": "text, letters, words, watermark, signature, logo, caption, multiple objects, collage, grid of images, border, frame, mockup, split panels, people, characters, cast shadow, drop shadow, ground shadow, floor, landscape background, sky, clouds, motion blur, depth of field, bokeh, low quality, cropped, out of frame, duplicate objects, mirror reflection, chromatic aberration",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "size": "1024x1024",
+  "seed": 6864,
+  "steps": 8,
+  "guidance": 3.0,
+  "max_wait_s": 1800,
+  "note": "c3_vinyl_wall fix2 cand1"
+ },
+ {
+  "out": "assets\\concept\\scene_components\\_cand\\d3_metronome_tower__fix2_s6262.png",
+  "prompt": "a small complete model of a tall thin metronome-shaped tower, dark stone tapered pyramid body with brass edges, thin pendulum mast on top, bands of glowing cyan musical staff on the body, the entire tower visible from base to tip. stylized game concept art, painted illustration, cool indigo palette #1b2340, luminescent cyan #6fe6ff emissive accents, weathered stone and brushed brass materials, soft volumetric light, clean silhouette, single object centered, plain neutral background, no text, no watermark, orthographic-friendly 3/4 view. the object is a small isolated game asset standing alone and occupying only about 50 percent of the frame width and height, completely surrounded by a wide empty plain neutral mid-grey background on every side, at least 15 percent empty margin on all four sides, perfectly centered, even ambient lighting, no cast shadow, no floor, no ground plane, no reflection, no text, no letters, no watermark, no logo, no multiple objects, no collage, no grid, no border, no frame.",
+  "negative": "text, letters, words, watermark, signature, logo, caption, multiple objects, collage, grid of images, border, frame, mockup, split panels, people, characters, cast shadow, drop shadow, ground shadow, floor, landscape background, sky, clouds, motion blur, depth of field, bokeh, low quality, cropped, out of frame, duplicate objects, mirror reflection, chromatic aberration",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "size": "1024x1024",
+  "seed": 6262,
+  "steps": 8,
+  "guidance": 3.0,
+  "max_wait_s": 1800,
+  "note": "d3_metronome_tower fix2 cand0"
+ },
+ {
+  "out": "assets\\concept\\scene_components\\_cand\\d3_metronome_tower__fix2_s6995.png",
+  "prompt": "a small complete model of a tall thin metronome-shaped tower, dark stone tapered pyramid body with brass edges, thin pendulum mast on top, bands of glowing cyan musical staff on the body, the entire tower visible from base to tip. stylized game concept art, painted illustration, cool indigo palette #1b2340, luminescent cyan #6fe6ff emissive accents, weathered stone and brushed brass materials, soft volumetric light, clean silhouette, single object centered, plain neutral background, no text, no watermark, orthographic-friendly 3/4 view. the object is a small isolated game asset standing alone and occupying only about 50 percent of the frame width and height, completely surrounded by a wide empty plain neutral mid-grey background on every side, at least 15 percent empty margin on all four sides, perfectly centered, even ambient lighting, no cast shadow, no floor, no ground plane, no reflection, no text, no letters, no watermark, no logo, no multiple objects, no collage, no grid, no border, no frame.",
+  "negative": "text, letters, words, watermark, signature, logo, caption, multiple objects, collage, grid of images, border, frame, mockup, split panels, people, characters, cast shadow, drop shadow, ground shadow, floor, landscape background, sky, clouds, motion blur, depth of field, bokeh, low quality, cropped, out of frame, duplicate objects, mirror reflection, chromatic aberration",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "size": "1024x1024",
+  "seed": 6995,
+  "steps": 8,
+  "guidance": 3.0,
+  "max_wait_s": 1800,
+  "note": "d3_metronome_tower fix2 cand1"
+ }
+]

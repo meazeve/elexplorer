@@ -1,0 +1,659 @@
+[qa-slot] 已占用浏览器槽位：pyz86 · D:\Users\pyz86\Desktop\AI产品\无事发生\tools\_m2a_bcd_smoke.mjs
+{
+  "url": "http://127.0.0.1:8080/index.html",
+  "rounds": [
+    {
+      "round": 1,
+      "islands": {
+        "a": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "律析 严谨 · 平静 【失声图书馆 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "a",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_a_arrive",
+            "teleports": [],
+            "visited": [
+              "a"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_a_arrive enter · a_arrive_intro started=true"
+          ],
+          "pass": true
+        },
+        "b": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "阿琉 开朗 · 平静 【街角舞台】 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "b",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_b_arrive",
+            "teleports": [
+              {
+                "from": "a",
+                "to": "b",
+                "ms": 1485,
+                "ok": true
+              }
+            ],
+            "visited": [
+              "a",
+              "b"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_b_arrive enter · b_arrive_intro started=true"
+          ],
+          "pass": true
+        },
+        "c": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "聆月 忧郁 · 平静 【回声酒馆】 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "c",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_c_arrive",
+            "teleports": [
+              {
+                "from": "a",
+                "to": "b",
+                "ms": 1485,
+                "ok": true
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "ms": 1044,
+                "ok": true
+              }
+            ],
+            "visited": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_c_arrive enter · c_arrive_intro started=true"
+          ],
+          "pass": true
+        },
+        "d": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "聆月 忧郁 · 平静 【遗迹乐台】 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "d",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_d_arrive",
+            "teleports": [
+              {
+                "from": "a",
+                "to": "b",
+                "ms": 1485,
+                "ok": true
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "ms": 1044,
+                "ok": true
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "ms": 800,
+                "ok": true
+              }
+            ],
+            "visited": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_d_arrive enter · d_arrive_intro started=true"
+          ],
+          "pass": true
+        }
+      },
+      "transitions": {
+        "a": {
+          "from": "a",
+          "to": "b",
+          "expect": "b",
+          "changed": true
+        },
+        "b": {
+          "from": "b",
+          "to": "c",
+          "expect": "c",
+          "changed": true
+        },
+        "c": {
+          "from": "c",
+          "to": "d",
+          "expect": "d",
+          "changed": true
+        }
+      },
+      "notes": [
+        {
+          "okAdv": true,
+          "okMain": true,
+          "okBtn": true
+        },
+        {
+          "inA": true
+        }
+      ],
+      "gate": {
+        "near": false,
+        "dist": 4.99,
+        "trust": 0,
+        "items": 0,
+        "eligible": false,
+        "reason": "near",
+        "rule": {
+          "npc": "luxi",
+          "radius": 3.6,
+          "minTrust": 10,
+          "minItems": 1,
+          "hintRadius": 9
+        }
+      },
+      "enterRet": {
+        "ok": true,
+        "key": "a",
+        "meshes": 22,
+        "triangles": 234978,
+        "anchors": 5,
+        "source": "web",
+        "guideDismissed": true
+      }
+    },
+    {
+      "round": 2,
+      "islands": {
+        "a": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "律析 严谨 · 平静 【失声图书馆】风 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "a",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_a_arrive",
+            "teleports": [],
+            "visited": [
+              "a"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_a_arrive enter · a_arrive_intro started=true",
+            "console.log | [islands] trig_isl_a_arrive enter · a_arrive_intro started=true"
+          ],
+          "pass": true
+        },
+        "b": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "阿琉 开朗 · 平静 【街角舞台】灯泡 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "b",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_b_arrive",
+            "teleports": [
+              {
+                "from": "a",
+                "to": "b",
+                "ms": 1386,
+                "ok": true
+              }
+            ],
+            "visited": [
+              "a",
+              "b"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_b_arrive enter · b_arrive_intro started=true",
+            "console.log | [islands] trig_isl_b_arrive enter · b_arrive_intro started=true"
+          ],
+          "pass": true
+        },
+        "c": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "聆月 忧郁 · 平静 【回声酒馆】炉火 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "c",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_c_arrive",
+            "teleports": [
+              {
+                "from": "a",
+                "to": "b",
+                "ms": 1386,
+                "ok": true
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "ms": 1048,
+                "ok": true
+              }
+            ],
+            "visited": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_c_arrive enter · c_arrive_intro started=true",
+            "console.log | [islands] trig_isl_c_arrive enter · c_arrive_intro started=true"
+          ],
+          "pass": true
+        },
+        "d": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "聆月 忧郁 · 平静 【遗迹乐台】 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "d",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_d_arrive",
+            "teleports": [
+              {
+                "from": "a",
+                "to": "b",
+                "ms": 1386,
+                "ok": true
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "ms": 1048,
+                "ok": true
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "ms": 930,
+                "ok": true
+              }
+            ],
+            "visited": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_d_arrive enter · d_arrive_intro started=true",
+            "console.log | [islands] trig_isl_d_arrive enter · d_arrive_intro started=true"
+          ],
+          "pass": true
+        }
+      },
+      "transitions": {
+        "a": {
+          "from": "a",
+          "to": "b",
+          "expect": "b",
+          "changed": true
+        },
+        "b": {
+          "from": "b",
+          "to": "c",
+          "expect": "c",
+          "changed": true
+        },
+        "c": {
+          "from": "c",
+          "to": "d",
+          "expect": "d",
+          "changed": true
+        }
+      },
+      "notes": [
+        {
+          "okAdv": true,
+          "okMain": true,
+          "okBtn": true
+        },
+        {
+          "inA": true
+        }
+      ],
+      "gate": {
+        "near": false,
+        "dist": 4.99,
+        "trust": 0,
+        "items": 0,
+        "eligible": false,
+        "reason": "near",
+        "rule": {
+          "npc": "luxi",
+          "radius": 3.6,
+          "minTrust": 10,
+          "minItems": 1,
+          "hintRadius": 9
+        }
+      },
+      "enterRet": {
+        "ok": true,
+        "key": "a",
+        "meshes": 22,
+        "triangles": 234978,
+        "anchors": 5,
+        "source": "web",
+        "guideDismissed": true
+      }
+    },
+    {
+      "round": 3,
+      "islands": {
+        "a": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "律析 严谨 · 平静 【失声图书馆 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "a",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_a_arrive",
+            "teleports": [],
+            "visited": [
+              "a"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_a_arrive enter · a_arrive_intro started=true",
+            "console.log | [islands] trig_isl_a_arrive enter · a_arrive_intro started=true",
+            "console.log | [islands] trig_isl_a_arrive enter · a_arrive_intro started=true"
+          ],
+          "pass": true
+        },
+        "b": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "阿琉 开朗 · 平静 【街角舞台】灯泡串一 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "b",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_b_arrive",
+            "teleports": [
+              {
+                "from": "a",
+                "to": "b",
+                "ms": 1281,
+                "ok": true
+              }
+            ],
+            "visited": [
+              "a",
+              "b"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_b_arrive enter · b_arrive_intro started=true",
+            "console.log | [islands] trig_isl_b_arrive enter · b_arrive_intro started=true",
+            "console.log | [islands] trig_isl_b_arrive enter · b_arrive_intro started=true"
+          ],
+          "pass": true
+        },
+        "c": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "聆月 忧郁 · 平静 【回声酒馆】 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "c",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_c_arrive",
+            "teleports": [
+              {
+                "from": "a",
+                "to": "b",
+                "ms": 1281,
+                "ok": true
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "ms": 1483,
+                "ok": true
+              }
+            ],
+            "visited": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_c_arrive enter · c_arrive_intro started=true",
+            "console.log | [islands] trig_isl_c_arrive enter · c_arrive_intro started=true",
+            "console.log | [islands] trig_isl_c_arrive enter · c_arrive_intro started=true"
+          ],
+          "pass": true
+        },
+        "d": {
+          "live": true,
+          "dialogueVisible": true,
+          "dialogue": {
+            "visible": true,
+            "text": "聆月 忧郁 · 平静 【遗迹乐台】 ↑↓/1-3 预选 回车暂定 再回车确定 空格/点击继续"
+          },
+          "runtime": {
+            "island": "d",
+            "active": true,
+            "loading": false,
+            "progress": 1,
+            "error": null,
+            "near": "anc_d_arrive",
+            "teleports": [
+              {
+                "from": "a",
+                "to": "b",
+                "ms": 1281,
+                "ok": true
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "ms": 1483,
+                "ok": true
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "ms": 1287,
+                "ok": true
+              }
+            ],
+            "visited": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          "trigLogs": [
+            "console.log | [islands] trig_isl_d_arrive enter · d_arrive_intro started=true",
+            "console.log | [islands] trig_isl_d_arrive enter · d_arrive_intro started=true",
+            "console.log | [islands] trig_isl_d_arrive enter · d_arrive_intro started=true"
+          ],
+          "pass": true
+        }
+      },
+      "transitions": {
+        "a": {
+          "from": "a",
+          "to": "b",
+          "expect": "b",
+          "changed": true
+        },
+        "b": {
+          "from": "b",
+          "to": "c",
+          "expect": "c",
+          "changed": true
+        },
+        "c": {
+          "from": "c",
+          "to": "d",
+          "expect": "d",
+          "changed": true
+        }
+      },
+      "notes": [
+        {
+          "okAdv": true,
+          "okMain": true,
+          "okBtn": true
+        },
+        {
+          "inA": true
+        }
+      ],
+      "gate": {
+        "near": false,
+        "dist": 4.99,
+        "trust": 0,
+        "items": 0,
+        "eligible": false,
+        "reason": "near",
+        "rule": {
+          "npc": "luxi",
+          "radius": 3.6,
+          "minTrust": 10,
+          "minItems": 1,
+          "hintRadius": 9
+        }
+      },
+      "enterRet": {
+        "ok": true,
+        "key": "a",
+        "meshes": 22,
+        "triangles": 234978,
+        "anchors": 5,
+        "source": "web",
+        "guideDismissed": true
+      }
+    }
+  ],
+  "islands": {
+    "a": {
+      "perRound": [
+        true,
+        true,
+        true
+      ],
+      "status": "PASS"
+    },
+    "b": {
+      "perRound": [
+        true,
+        true,
+        true
+      ],
+      "status": "PASS"
+    },
+    "c": {
+      "perRound": [
+        true,
+        true,
+        true
+      ],
+      "status": "PASS"
+    },
+    "d": {
+      "perRound": [
+        true,
+        true,
+        true
+      ],
+      "status": "PASS"
+    }
+  },
+  "steps": {
+    "adventureApi": true,
+    "exceptions": [],
+    "adventureStartupLogs": []
+  },
+  "flaky": [],
+  "trueFailures": []
+}

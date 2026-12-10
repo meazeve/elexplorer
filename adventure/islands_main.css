@@ -1,0 +1,315 @@
+/* ============================================================================
+   adventure/islands_main.css —— 四岛关卡（Phase 6）在主流程里的样式
+   ----------------------------------------------------------------------------
+   组成：
+     · .islands-main-entry   主世界里的「进入四岛」入口按钮
+     · .islands-main-layer   岛内 HUD 层（标题/锚点清单/提示/载入/黑场）
+     · .adv-layer.is-in-islands 下的覆盖规则：藏掉主世界 HUD 与覆盖层
+   约束：颜色/字阶/间距/圆角/层级全部走 ui/tokens.css 的 var(--*)；
+       本文件不写字面颜色（hex/rgb/hsl），与 adventure-ui.css 同一套纪律。
+   ========================================================================== */
+
+/* ============================================================================
+   1. 主世界入口按钮
+   ========================================================================== */
+#islands-main-entry.islands-main-entry {
+  position: absolute;
+  right: var(--s-5);
+  bottom: calc(var(--s-5) + 56px);
+  z-index: var(--z-hud);
+  /* ★ 热区 ≥44×44（2026-11-18 修）：原来 padding 8+12.5+8 = 28.5px 高，只有目标值的 65%，
+     违反 WCAG 2.5.8 与项目 --hit-target 规则。
+     因为按钮是 bottom 锚定的绝对定位，min-height 只会让它在**垂直方向向上长**，
+     底边与右边缘不动 → 视觉位置（右下角入口）不跳位。
+     同时用 inline-flex 居中，避免 44px 高时文字贴顶。 */
+  min-height: var(--hit-target);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-2) var(--s-4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, var(--c-amber-300), var(--c-amber-500));
+  box-shadow: var(--sh-2), 0 0 0 1px var(--t-glass-2) inset;
+  font: 700 var(--fs-small) / 1 var(--f-ui);
+  letter-spacing: var(--ls-label);
+  color: var(--c-ink-900);
+  cursor: pointer;
+  transition: transform var(--m-fast) var(--e-out), box-shadow var(--m-fast) var(--e-out);
+}
+#islands-main-entry.islands-main-entry:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--sh-3), var(--sh-glow-amber);
+}
+#islands-main-entry.islands-main-entry:active { transform: translateY(1px); }
+#islands-main-entry.islands-main-entry:focus-visible { outline: 2px solid var(--c-mint-300); outline-offset: 2px; }
+#islands-main-entry[hidden] { display: none; }
+
+/* 四岛入口条件面板：走到律析附近才出现，逐条显示是否达标 */
+#islands-main-gate.islands-main-gate {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--s-6) + 76px);
+  transform: translateX(-50%);
+  z-index: var(--z-hud);
+  min-width: 264px;
+  max-width: min(420px, calc(100vw - 2 * var(--s-5)));
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--c-ink-700), var(--c-ink-900));
+  box-shadow: var(--sh-3), inset 0 0 0 1px var(--t-glass-2);
+  font-family: var(--f-ui);
+  color: var(--c-text);
+  pointer-events: none;
+}
+#islands-main-gate .islands-main-gate__title {
+  margin-bottom: var(--s-2);
+  font: 700 var(--fs-small) / 1.2 var(--f-display);
+  letter-spacing: var(--ls-label);
+  color: var(--c-amber-200);
+}
+#islands-main-gate .islands-main-gate__row {
+  font-size: var(--fs-micro);
+  line-height: 1.7;
+  color: var(--c-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+#islands-main-gate .islands-main-gate__row.is-ok { color: var(--c-mint-300); }
+#islands-main-gate .islands-main-gate__hint {
+  margin-top: var(--s-2);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--t-glass-1);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+#islands-main-gate[hidden] { display: none; }
+
+/* 四岛模式下藏掉主世界的 HUD / 覆盖层（对话、提示、跑酷面板等都属 overlay） */
+.adv-layer.is-in-islands > #adv-hud,
+.adv-layer.is-in-islands > #adv-overlay { display: none; }
+
+/* ============================================================================
+   2. 岛内 HUD 层
+   ========================================================================== */
+.islands-main-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hud);
+  display: none;
+  pointer-events: none;
+  font-family: var(--f-ui);
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-snug);
+}
+.islands-main-layer.is-on { display: block; }
+
+.islm-hud {
+  position: absolute;
+  inset: var(--s-5) var(--s-5) auto var(--s-5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.islm-hud__eyebrow {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-text-dim);
+}
+.islm-hud__title {
+  margin-top: var(--s-1);
+  font: 700 var(--fs-h1) / var(--lh-tight) var(--f-display);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text);
+  text-shadow: var(--sh-2);
+}
+.islm-hud__meta {
+  margin-top: var(--s-2);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.islm-hud__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-2);
+  max-width: 46ch;
+}
+.islm-hud__keys {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-mute);
+  text-align: right;
+}
+.islm-hud__keys b { color: var(--c-amber-200); font-weight: 600; }
+
+/* 锚点清单：每岛 5 条，全部可见 → 便于验证「无死锚点」 */
+.islm-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-1) var(--s-2);
+}
+.islm-anchor {
+  padding: 2px var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--t-glass-1);
+  box-shadow: inset 0 0 0 1px var(--t-glass-2);
+  font-size: var(--fs-micro);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+}
+.islm-anchor[data-kind="puzzle"] { color: var(--c-amber-200); }
+.islm-anchor[data-kind="rhythm"] { color: var(--c-violet-200); }
+.islm-anchor[data-kind="story"] { color: var(--c-mint-200); }
+.islm-anchor.is-done { color: var(--c-mint-300); box-shadow: inset 0 0 0 1px var(--c-mint-500); }
+
+/* ============================================================================
+   3. 交互提示 / toast
+   ========================================================================== */
+.islm-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: var(--s-6);
+  transform: translate(-50%, 8px);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, var(--c-ink-600), var(--c-ink-800));
+  box-shadow: var(--sh-2), inset 0 0 0 1px var(--t-glass-2);
+  font-size: var(--fs-small);
+  color: var(--c-text);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--m-fast) var(--e-out), transform var(--m-fast) var(--e-out);
+}
+.islm-prompt.is-on { opacity: 1; transform: translate(-50%, 0); }
+.islm-prompt[hidden] { display: none; }
+.islm-prompt__key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 var(--s-1);
+  border-radius: var(--r-xs);
+  background: var(--c-amber-300);
+  color: var(--c-ink-900);
+  font: 700 var(--fs-micro) / 1 var(--f-num);
+  font-style: normal;
+}
+
+.islm-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--s-6) + 56px);
+  transform: translate(-50%, 6px);
+  max-width: min(560px, calc(100vw - 2 * var(--s-5)));
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--t-scrim);
+  box-shadow: var(--sh-2), inset 0 0 0 1px var(--t-glass-2);
+  backdrop-filter: blur(8px);
+  font-size: var(--fs-small);
+  text-align: center;
+  color: var(--c-text);
+  opacity: 0;
+  transition: opacity var(--m-fast) var(--e-out);
+}
+.islm-toast.is-on { opacity: 1; }
+.islm-toast.is-good { box-shadow: var(--sh-2), inset 0 0 0 1px var(--c-mint-500); }
+.islm-toast.is-bad { box-shadow: var(--sh-2), inset 0 0 0 1px var(--c-warn); }
+.islm-toast[hidden] { display: none; }
+
+/* ============================================================================
+   4. 载入遮罩 / 传送黑场
+   ========================================================================== */
+.islm-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: var(--z-modal);
+  background:
+    radial-gradient(ellipse at 50% 40%, var(--t-mint-glow), transparent 62%),
+    var(--t-scrim-heavy);
+  transition: opacity var(--m-screen) var(--e-out);
+}
+.islm-loading.is-hidden { opacity: 0; visibility: hidden; }
+.islm-loading__card {
+  width: min(420px, calc(100vw - 2 * var(--s-6)));
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--c-ink-600), var(--c-ink-800));
+  box-shadow: var(--sh-3), inset 0 0 0 1px var(--t-glass-2);
+  text-align: center;
+}
+.islm-loading__eyebrow {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-text-dim);
+}
+.islm-loading__title {
+  margin: var(--s-2) 0 var(--s-4);
+  font: 700 var(--fs-h1) / var(--lh-tight) var(--f-display);
+  color: var(--c-amber-200);
+}
+.islm-loading__bar {
+  position: relative;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--c-ink-900);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--t-glass-1);
+}
+.islm-loading__bar > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--c-mint-500), var(--c-amber-300));
+  transition: width var(--m-fast) linear;
+}
+.islm-loading__meta {
+  margin-top: var(--s-2);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text-dim);
+}
+
+.islm-fade {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--z-modal) + 1);
+  background: var(--c-ink-900);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--m-screen) linear;
+}
+
+/* ============================================================================
+   5. 小屏
+   ========================================================================== */
+@media (max-width: 760px) {
+  .islm-hud {
+    inset: var(--s-4) var(--s-4) auto var(--s-4);
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .islm-hud__right { align-items: flex-start; max-width: none; }
+  .islm-hud__keys { text-align: left; }
+  .islands-main-entry { right: var(--s-4); bottom: calc(var(--s-4) + 48px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .islands-main-entry,
+  .islm-prompt,
+  .islm-toast,
+  .islm-loading { transition: none; }
+}

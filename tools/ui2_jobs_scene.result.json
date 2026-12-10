@@ -1,0 +1,597 @@
+{
+ "generated_at": "2026-11-18T07:43:47+0800",
+ "channel": "ModelScope 异步任务接口 + Tongyi-MAI/Z-Image-Turbo",
+ "key_fp_sha256_8": "252f50cf",
+ "note": "本文件不含全文 key；key_fp 是 sha256(api_key) 前 8 位，可用于核对是哪把令牌。",
+ "total_jobs": 1,
+ "elapsed_s": 43.1,
+ "ok": 16,
+ "submit_http_code_histogram": {
+  "200": 16,
+  "429": 1
+ },
+ "items": [
+  {
+   "name": "ui2_bg_stage_v1",
+   "group": "bg",
+   "out": "assets/ui2/raw/ui2_bg_stage_v1.png",
+   "size": "1792x1008",
+   "target": [
+    1792,
+    1008
+   ],
+   "seed": 15001,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏内演出场景的远景背景板，电影感广角横构图。内容：一座空旷的大剧场舞台，厚重的紫蓝色薄雾弥漫在近地面，远处层层叠叠的看台与包厢只留下深色剪影轮廓，舞台上方有一束温暖的琥珀色聚光从高处斜射下来，在雾中形成可见的体积光柱，一些细微的浮尘在光柱里漂浮，舞台地面是深色石质并有极淡的湿润反光。整体中低明度但**绝不是纯黑**：暗部要能看出紫蓝与暖琥珀的色相层次和雾的通透感，暗部里要有空气与纵深，不要压成一团死黑。构图：画面上半部（上部 60%）是主要内容——看台剪影、光柱、雾层；**画面中下部（下部 40%）保持偏暗、低对比、没有锐利细节与高亮块**，这块区域要留给角色和亮色音轨使用，绝不能有亮的元素与它抢视觉。要有清晰的地平线/台口水平线与明显纵深透视，不要正中央放任何主体。不要任何文字、数字、logo、水印、UI 元素、人物或人脸。",
+   "negative": "纯黑背景,死黑,漆黑,过暗,欠曝,无细节暗部,文字,字母,数字,水印,logo,UI,界面,按钮,人物,人脸,手,特写,舞台正中央大主体,亮块在画面下部,高对比下部,噪点,低分辨率,模糊,照片拼贴,边框",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "打歌背景·演出舞台（远景背景板，贴在舞台后方）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "021cd221-3fae-478a-9b40-873dc2a08afd",
+     "poll_status": "DONE",
+     "poll_s": 49.3,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "e79589ed636a",
+     "kind": "url",
+     "bytes": 1598976
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/e5641267-31e4-4a79-b203-345ec984fb6a.png",
+   "elapsed_s": 50.5
+  },
+  {
+   "name": "ui2_bg_street_v1",
+   "group": "bg",
+   "out": "assets/ui2/raw/ui2_bg_street_v1.png",
+   "size": "1792x1008",
+   "target": [
+    1792,
+    1008
+   ],
+   "seed": 15002,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏内演出场景的远景背景板，电影感广角横构图。内容：一条雨夜的旧城街道，湿漉漉的柏油路面把路灯与远处霓虹招牌的光揉成长长的彩色反光条，霓虹招牌全部虚焦成柔和的光斑（看不清字），两侧是老建筑的深色轮廓与滴水屋檐，空气里有雨雾与水汽的柔光，远处街道消失在雾里形成纵深。整体中低明度但**绝不是纯黑**：青绿与暖橙的霓虹在暗部里要留下明显的光晕与色彩，暗部有雾感、有反光、有空气。构图：画面上半部（上部 60%）是街道纵深、灯与虚焦招牌；**画面中下部（下部 40%）保持偏暗、低对比**——路面反光要柔、不要出现高亮灯或锐利细节，这块留给角色与亮色音轨。有明显的地平线/消失点与纵深。不要任何可读文字、招牌字、数字、logo、水印、UI、人物或人脸。",
+   "negative": "纯黑背景,死黑,漆黑,过暗,欠曝,可读文字,招牌字,字母,数字,水印,logo,UI,界面,人物,人脸,手,路灯在画面下部,画面下部高亮,高对比下部,噪点,低分辨率,模糊,拼贴,边框",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "打歌背景·雨夜街道（远景背景板）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 1.7,
+     "task_id": "2aed4ea9-c838-4eeb-ab1a-194411db1a10",
+     "poll_status": "DONE",
+     "poll_s": 48.9,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "aeb45c8e8029",
+     "kind": "url",
+     "bytes": 1850480
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/41b830ca-671f-43a9-9ac8-fed1827d3aac.png",
+   "elapsed_s": 51.5
+  },
+  {
+   "name": "ui2_bg_skyscraper_v1",
+   "group": "bg",
+   "out": "assets/ui2/raw/ui2_bg_skyscraper_v1.png",
+   "size": "1792x1008",
+   "target": [
+    1792,
+    1008
+   ],
+   "seed": 15003,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏内演出场景的远景背景板，电影感广角横构图。内容：从一间高层公寓的落地窗向外观望的城市夜景——前景是深色的窗框与玻璃分割线（粗重的竖框与一道横框，形成窥视感），玻璃上有极淡的室内反射与几滴雨水，窗外是层层叠叠的城市楼群，无数细小的窗口灯光连成温暖的琥珀色与冷青色光带，远处地平线上有薄薄的雾霾与柔和的光污染辉光。整体中低明度但**绝不是纯黑**：暗部里能读出蓝紫与琥珀的色相层次、雾感与通透。构图：画面上半部（上部 60%）是窗框与远城；**画面中下部（下部 40%）是窗下的室内暗部，必须偏暗、低对比、无亮灯无锐利细节**，留作角色与音轨区域。有明确的窗框水平线与城市地平线形成纵深。不要任何文字、数字、logo、水印、UI、人物或人脸。",
+   "negative": "纯黑背景,死黑,漆黑,过暗,欠曝,文字,字母,数字,水印,logo,UI,界面,人物,人脸,手,窗下高亮,画面下部亮灯,高对比下部,噪点,低分辨率,模糊,拼贴,边框",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "打歌背景·高楼落地窗（远景背景板）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "54679228-0834-45a5-a637-a66b17f42b8b",
+     "poll_status": "DONE",
+     "poll_s": 418.9,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "6b463e13fac4",
+     "kind": "url",
+     "bytes": 1803944
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/43e39ae2-cc74-4dcd-974e-d9bdb8ae0e87.png",
+   "elapsed_s": 429.4
+  },
+  {
+   "name": "ui2_bg_cybercity_v1",
+   "group": "bg",
+   "out": "assets/ui2/raw/ui2_bg_cybercity_v1.png",
+   "size": "1792x1008",
+   "target": [
+    1792,
+    1008
+   ],
+   "seed": 15004,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏内演出场景的远景背景板，电影感广角横构图，俯瞰视角。内容：一座赛博风格的未来都市——高低错落的巨型楼群构成深色剪影森林，楼体表面流动着细窄的霓虹光带（薄荷青、紫水晶、品红），几条高架空中轨道从楼群之间穿过并带出长长的光轨，远处有巨大的广告光带虚焦成柔和的彩色光斑（不要可读文字），低空飘着一层冷色雾霭，整个城市笼罩在体积光的散射里。整体中低明度但**绝不是纯黑**：暗部要保留明显的蓝紫与青绿霓虹辉光、雾感与空气透视，绝不能压成死黑。构图：画面上半部与中部是楼群天际线、轨道、光带；**画面中下部 40% 是低处的雾与楼群底部，必须偏暗、低对比、无高亮霓虹与锐利细节**，留作角色与亮色音轨区域。有明显的天际线纵深。不要任何可读文字、数字、logo、水印、UI、人物或人脸。",
+   "negative": "纯黑背景,死黑,漆黑,过暗,欠曝,可读文字,字母,数字,水印,logo,UI,界面,人物,人脸,手,画面下部霓虹,画面下部高亮,高对比下部,噪点,低分辨率,模糊,拼贴,边框",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "打歌背景·赛博都市（远景背景板）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 7.2,
+     "task_id": "fa57fd7e-5ff9-4286-ae9e-5f2dc4421daa",
+     "poll_status": "DONE",
+     "poll_s": 13.5,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "ac2b694442e1",
+     "kind": "url",
+     "bytes": 1720639
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/ab019259-bd22-4fdd-b6ef-52dbc6406f3e.png",
+   "elapsed_s": 21.2
+  },
+  {
+   "name": "ui2_bg_lakemirror_v1",
+   "group": "bg",
+   "out": "assets/ui2/raw/ui2_bg_lakemirror_v1.png",
+   "size": "1792x1008",
+   "target": [
+    1792,
+    1008
+   ],
+   "seed": 15031,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏内演出场景的远端背景板，电影感广角横构图，极简空灵，深夜。内容：一片静止如镜的深色湖水，近乎完美的倒影映出远处层层叠叠的山峦剪影；天空是深靛蓝到墨蓝的夜色，只有极暗的云影，没有任何月光直射、没有明亮天空、没有过曝区域；水面只有极细的横向水痕，映出山影与两三点极淡的冷光星点；薄雾贴着水面浮着。整体偏暗、中低明度，但**暗部绝不是死黑**：深靛蓝与冷青的暗部要通透、有雾感、有空气层次，能读出山的轮廓与水的反射。构图：画面上半部是山与夜色；**画面中下部（下部 40%）是湖面，必须更暗、低对比、无高光反光点**，留作角色与音轨区域。有清晰的地平线与纵深。极简、留白，不要文字、数字、logo、水印、UI、人物、船或建筑。",
+   "negative": "纯黑背景,死黑,漆黑,过暗,欠曝,文字,字母,数字,水印,logo,UI,界面,人物,人脸,船,建筑,高光反光点在水面下部,高对比下部,噪点,低分辨率,模糊,拼贴,边框,波纹杂乱",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "打歌背景·镜湖（远景背景板）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 429,
+     "submit_s": 0.2,
+     "error": "HTTP 429 {\"errors\":{\"message\":\"We have to rate limit you for model Tongyi-MAI/Z-Image-Turbo. If you need higher limits, please consider other (commercial) API providers.\"},\"request_id\":\"070861cf-7988-419a-9671-3434550ebda3\"}"
+    },
+    {
+     "attempt": 2,
+     "submit_http": 200,
+     "submit_s": 2.5,
+     "task_id": "400ed0b0-4d90-4245-9373-7e059309f639",
+     "poll_status": "DONE",
+     "poll_s": 14.6,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "2344711a8349",
+     "kind": "url",
+     "bytes": 1427927
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/68e6b324-640c-45ad-b611-31bdcdb61b96.png",
+   "elapsed_s": 43.1
+  },
+  {
+   "name": "ui2_bg_memory_v1",
+   "group": "bg",
+   "out": "assets/ui2/raw/ui2_bg_memory_v1.png",
+   "size": "1792x1008",
+   "target": [
+    1792,
+    1008
+   ],
+   "seed": 15006,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏内演出场景的远景背景板，电影感广角横构图，抽象的回忆意象，没有具体地点。内容：大量大小不一的半透明玻璃碎片与薄薄的光斑漂浮在柔紫色的雾气里，碎片缓慢错落分布、彼此远近不同形成强烈景深，靠前的碎片虚焦成柔光，靠后的碎片清晰并折出一点点冷白高光，中部有极淡的光尘在飘。整体中低明度但**绝不是纯黑**：柔紫与冷青的暗部要通透、有雾、有层次，像记忆里的空气。构图：画面上半部与中部是漂浮碎片与光斑的主体分布；**画面中下部（下部 40%）保持偏暗、低对比、碎片稀疏且没有高亮碎片**，留作角色与音轨区域。没有地平线也要有明确的远近层次。不要任何文字、数字、logo、水印、UI、人物、人脸。",
+   "negative": "纯黑背景,死黑,漆黑,过暗,欠曝,文字,字母,数字,水印,logo,UI,界面,人物,人脸,手,画面下部高亮碎片,高对比下部,噪点,低分辨率,模糊,拼贴,边框,杂乱密集",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "打歌背景·回忆碎片（远景背景板，无具体场景）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "e45b6f85-3169-48b3-9fa9-63aa67302349",
+     "poll_status": "DONE",
+     "poll_s": 47.4,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "ac8cf0ef2b75",
+     "kind": "url",
+     "bytes": 1344210
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/ce52daf2-e002-4b12-8757-f02656cde398.png",
+   "elapsed_s": 49.4
+  },
+  {
+   "name": "ui2_obj_note_v1",
+   "group": "obj",
+   "out": "assets/ui2/raw/ui2_obj_note_v1.png",
+   "size": "768x768",
+   "target": [
+    512,
+    512
+   ],
+   "seed": 15007,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "单个音乐八分音符的 UI/图标素材：一枚发光的八分音符（一个实心椭圆符头 + 一根竖直符干 + 顶端一条向右下弯的符尾），整体为玻璃水晶质感，内部有琥珀金 #ffc46b 自发光，边缘一线冷白高光折面，符干上有细窄的亮线，像用琉璃雕出来的音符。只有一个主体，正面平视，纯白 #ffffff 背景，主体居中占画面约 62%，四周留出明显白边（不少于画面 8%），主体完整不被边缘裁切；不要五线谱、不要多个音符、不要地面阴影、不要投影、不要文字、不要卡片底、不要边框。",
+   "negative": "多个音符,五线谱,谱表,文字,字母,数字,水印,投影,地面阴影,倒影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,主体贴边,裁切",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "漂浮物·单八分音符（billboard 贴片，替换低模石头）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.7,
+     "task_id": "999779b4-fdd3-4462-90f6-2d8ac51815ac",
+     "poll_status": "DONE",
+     "poll_s": 7.6,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "6a6b66c0d13b",
+     "kind": "url",
+     "bytes": 231925
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/4f11cde7-0b7a-4f87-830c-6e7818998584.png",
+   "elapsed_s": 8.9
+  },
+  {
+   "name": "ui2_obj_note_beam_v1",
+   "group": "obj",
+   "out": "assets/ui2/raw/ui2_obj_note_beam_v1.png",
+   "size": "768x768",
+   "target": [
+    512,
+    512
+   ],
+   "seed": 15008,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "两个音符用符杠连起来的连音符图标素材：两枚并排的实心椭圆符头（左低右高），各有一根竖直符干，两根符干顶端被一条水平的粗符杠连在一起，整体为玻璃水晶质感，内部有薄荷青 #58e6d9 自发光，边缘一线冷白高光折面，符杠上有一道亮线。只有一个连音符主体（两枚符头 + 一条符杠，算一个整体），正面平视，纯白 #ffffff 背景，主体居中占画面约 62%，四周留出明显白边（不少于画面 8%），主体完整不被边缘裁切；不要五线谱、不要第三个音符、不要地面阴影、不要投影、不要文字、不要卡片底、不要边框。",
+   "negative": "第三个音符,多个音符,五线谱,谱表,文字,字母,数字,水印,投影,地面阴影,倒影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,主体贴边,裁切",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "漂浮物·带符杠的连音符（billboard 贴片）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 1.1,
+     "task_id": "38359199-fe16-43b5-b66c-5433f158029c",
+     "poll_status": "DONE",
+     "poll_s": 307.4,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "2c507c2c2890",
+     "kind": "url",
+     "bytes": 225387
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/2e8dae73-a5d1-4f74-9fd3-61ec4482c4d4.png",
+   "elapsed_s": 309.5
+  },
+  {
+   "name": "ui2_obj_meteor_v1",
+   "group": "obj",
+   "out": "assets/ui2/raw/ui2_obj_meteor_v1.png",
+   "size": "768x768",
+   "target": [
+    512,
+    512
+   ],
+   "seed": 15009,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏漂浮物素材：一块不规则的小陨石，表面是坑洼的暗灰色岩石质感，边缘被高温烧出几处暗红到冷蓝渐变的发光裂纹，朝右下方拖出一条短短的锥形尾焰（尾焰由冷蓝 #58e6d9 过渡到暗红，半透明发光，末端散成细小火星），陨石本体清晰厚重。单个主体，正面平视，纯白 #ffffff 背景，主体居中占画面约 60%，四周留出明显白边（不少于画面 8%），主体与尾焰完整不被边缘裁切；不要爆炸、不要大火焰、不要烟幕、不要地面阴影、不要投影、不要文字、不要卡片底、不要边框。",
+   "negative": "爆炸,大火球,烟幕,浓烟,多个陨石,陨石群,文字,字母,数字,水印,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,主体贴边,裁切,人物",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "漂浮物·小陨石带短尾焰（billboard 贴片）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 1.1,
+     "task_id": "66e77d10-76b6-4a83-a5d8-f478e2141ba9",
+     "poll_status": "DONE",
+     "poll_s": 273.4,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "79e4e97d7781",
+     "kind": "url",
+     "bytes": 351714
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/dcbb089f-20d6-4369-a97f-c9a567938a5e.png",
+   "elapsed_s": 275.1
+  },
+  {
+   "name": "ui2_obj_deadtree_v1",
+   "group": "obj",
+   "out": "assets/ui2/raw/ui2_obj_deadtree_v1.png",
+   "size": "768x768",
+   "target": [
+    512,
+    512
+   ],
+   "seed": 15010,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏漂浮物素材：一棵枯死的树的**纯剪影**——完全没有叶子，主干细瘦而弯曲，向上分出几根同样细瘦、末端略微蜷曲的枯枝，枝条末端有折断的尖角，枝干上有几处小分叉与节瘤，整体是近乎纯黑的深墨色剪影（#10131f 到 #2a3049），轮廓边缘干净利落略带毛糙的笔意，没有任何体积光、没有高光、没有纹理细节，就是一张剪影贴片。单棵枯树、一个主体，正面平视，纯白 #ffffff 背景，树完整居中占画面约 62%，四周留出明显白边（不少于画面 8%），树的顶端与根部都不允许被画布边缘裁切；不要树叶、不要多棵树、不要地面、不要土坡、不要草、不要地面阴影、不要文字、不要边框。",
+   "negative": "树叶,绿叶,森林,多棵树,树林,地面,土坡,草,石头,地面阴影,投影,树根露出地面,文字,字母,数字,水印,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,主体贴边,裁切",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "漂浮物·枯树剪影（billboard 贴片，深色剪影感）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 1.2,
+     "task_id": "9b4ef397-62bf-43e5-b9ac-faa65dc9651a",
+     "poll_status": "DONE",
+     "poll_s": 8.9,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "40ab9382319f",
+     "kind": "url",
+     "bytes": 198140
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/f74f3b63-98b1-4ff8-a872-189bded38d41.png",
+   "elapsed_s": 11.3
+  },
+  {
+   "name": "ui2_obj_crystal_v1",
+   "group": "obj",
+   "out": "assets/ui2/raw/ui2_obj_crystal_v1.png",
+   "size": "768x768",
+   "target": [
+    512,
+    512
+   ],
+   "seed": 15011,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏漂浮物素材：一块悬浮的水晶碎块，形状是多面体被敲碎后的不规则棱柱，有五六处锐利的切面与一条主棱线，内部是紫水晶色 #a98cff 的半透明渐变并自发光，切面上有冷白高光折光与一点点色散，暗部沉到 #5b3fa8。单个主体，正面平视略侧，纯白 #ffffff 背景，主体居中占画面约 58%，四周留出明显白边（不少于画面 8%），主体完整不被边缘裁切；不要底座、不要地面、不要多个水晶、不要地面阴影、不要投影、不要文字、不要卡片底、不要边框。",
+   "negative": "多个水晶,水晶簇,底座,地面,台座,地面阴影,投影,文字,字母,数字,水印,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,主体贴边,裁切",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "漂浮物·悬浮水晶碎块（billboard 贴片）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "187fa392-ca52-4c2a-a25d-3ea36d63a89f",
+     "poll_status": "DONE",
+     "poll_s": 7.3,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "218c89ff059c",
+     "kind": "url",
+     "bytes": 284137
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/2cabfe91-d0a6-4909-a532-99135cf0c0c3.png",
+   "elapsed_s": 8.2
+  },
+  {
+   "name": "ui2_obj_vinyl_frag_v1",
+   "group": "obj",
+   "out": "assets/ui2/raw/ui2_obj_vinyl_frag_v1.png",
+   "size": "768x768",
+   "target": [
+    512,
+    512
+   ],
+   "seed": 15012,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏漂浮物素材：一块从黑胶唱片上碎裂下来的碎片——扇形/不规则边缘的一段圆盘，外缘是唱片原本的圆弧，内缘是新鲜断裂的锯齿状缺口，盘面近乎纯黑 #0a0a0c 并有一圈圈细密的同心沟槽，沟槽上掠过一道冷白的高光弧线（反射光），断口断面露出一点点深灰的厚度，碎片边缘有几处极细的裂纹。单个主体，正面俯视略侧，纯白 #ffffff 背景，主体居中占画面约 60%，四周留出明显白边（不少于画面 8%），主体完整不被边缘裁切；不要完整唱片、不要唱臂、不要唱片机、不要地面阴影、不要投影、不要文字、不要边框。",
+   "negative": "完整唱片,完整圆盘,唱臂,唱片机,多个碎片,碎片群,文字,字母,数字,水印,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,主体贴边,裁切",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "漂浮物·唱片碎片（黑胶碎片，billboard 贴片）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "71677b66-8924-4b7b-9c24-98b541dc9fb9",
+     "poll_status": "DONE",
+     "poll_s": 107.3,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "87031b22e49f",
+     "kind": "url",
+     "bytes": 480805
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/46bb9ae0-0322-404e-bf17-fc839e1db035.png",
+   "elapsed_s": 111.9
+  },
+  {
+   "name": "ui2_bg_library_v1",
+   "group": "bg",
+   "out": "assets/ui2/raw/ui2_bg_library_v1.png",
+   "size": "1792x1008",
+   "target": [
+    1792,
+    1008
+   ],
+   "seed": 15021,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏内演出场景的远景背景板，电影感广角横构图。内容：一座巨大的、正在失声的图书馆内景——两侧是高得看不到顶的深色书架，书脊挤成密密麻麻的竖线并一路向纵深后退直到消失在雾里，形成强烈的透视隧洞感；高处有几处破损的窗洞，几道斜射的冷灰色尘埃光柱穿过空气落在中央的过道上，光柱里浮着极细的尘埃；地面是深灰色的石质，散落着被风掀起的散页纸张与几页翻卷的书页。整体中低明度但**绝不是纯黑**：整体偏冷灰蓝（灰调里带一点蓝），暗部要能读出书架的层次、雾感与空气透视，暗部绝不压成死黑。构图：画面上半部与纵深处是书架、光柱、窗洞；**画面中下部（下部 40%）是中央过道与地面，必须偏暗、低对比、无高亮窗光与锐利细节**，留作角色与 4 条亮音轨区域。不要任何可读文字、书名字、数字、logo、水印、UI、人物或人脸。",
+   "negative": "纯黑背景,死黑,漆黑,过暗,欠曝,可读文字,书名字,字母,数字,水印,logo,UI,界面,人物,人脸,手,画面下部高亮,地板反光点在画面下部,高对比下部,噪点,低分辨率,模糊,拼贴,边框,杂乱密集文字",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "打歌背景·失声图书馆（远景背景板，冷灰蓝）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "953121a2-21ac-4559-a8d6-aa07b157a8c6",
+     "poll_status": "DONE",
+     "poll_s": 91.7,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "bbaf6e632619",
+     "kind": "url",
+     "bytes": 1961416
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/e8fe07fd-e869-4498-9d95-b5496364ea36.png",
+   "elapsed_s": 93.4
+  },
+  {
+   "name": "ui2_bg_rooftop_v1",
+   "group": "bg",
+   "out": "assets/ui2/raw/ui2_bg_rooftop_v1.png",
+   "size": "1792x1008",
+   "target": [
+    1792,
+    1008
+   ],
+   "seed": 15022,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏内演出场景的远景背景板，电影感广角横构图。内容：夜晚的城市天台——前景是水泥天台的边缘、通风管道与一段生锈的矮护栏剪影，天台边缘立着几盏暖琥珀色的指引小灯（很小、几处暖点，是最亮的东西）；中景与远景是层层叠叠向后退去的城市楼群剪影，楼群窗口有稀疏的冷色灯光；天空是深蓝到深紫的夜色，有薄薄的流云被城市光污染映出淡淡的边缘，能看到几颗星。整体中低明度但**绝不是纯黑**：深蓝夜空要有层次与云的通透感，楼群剪影里要留出极淡的空气雾与地平线光晕。构图：画面上半部是夜空与流云，中部是楼群天际线与开阔地平线；**画面中下部（下部 40%）是水泥天台地面，必须偏暗、低对比、无高亮点与锐利细节**（指引灯不要落在这块），留作角色与 4 条亮音轨区域。有开阔地平线与明显纵深。不要任何可读文字、招牌字、数字、logo、水印、UI、人物或人脸。",
+   "negative": "纯黑背景,死黑,漆黑,过暗,欠曝,可读文字,招牌字,字母,数字,水印,logo,UI,界面,人物,人脸,手,月亮大特写,画面下部高亮,天台地面高光,高对比下部,噪点,低分辨率,模糊,拼贴,边框",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "打歌背景·天台（远景背景板，深蓝夜空+暖色指引灯）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.9,
+     "task_id": "ea42c191-69e7-4db5-8c39-edb548dfa73f",
+     "poll_status": "DONE",
+     "poll_s": 48.5,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "e1e2fe9d94d6",
+     "kind": "url",
+     "bytes": 1858198
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/2c36245b-889b-4592-b852-b9318a064245.png",
+   "elapsed_s": 52.2
+  },
+  {
+   "name": "ui2_bg_metro_v1",
+   "group": "bg",
+   "out": "assets/ui2/raw/ui2_bg_metro_v1.png",
+   "size": "1792x1008",
+   "target": [
+    1792,
+    1008
+   ],
+   "seed": 15023,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏内演出场景的远景背景板，电影感广角横构图。内容：一条废弃的地下铁道——巨大的砖石拱形隧道向纵深延伸，拱顶一段接一段形成节奏感很强的纵深透视，隧道壁上挂着几串检修灯（昏黄偏冷绿的小灯串，间隔不匀），潮湿的地面与铁轨被灯串映出细长的反光条，轨道向深处汇合消失在雾里；空气里有潮湿的雾气与一点点水汽的绿调，墙面有渗水痕迹。整体中低明度但**绝不是纯黑**：整体偏冷绿（暗部带青绿），暗部要能读出拱顶的砖石层次、雾感与隧道纵深，绝不压成死黑。构图：画面上半部是拱顶与灯串，中部是隧道消失点；**画面中下部（下部 40%）是铁轨与地面，必须偏暗、低对比，反光要柔、不要出现高亮灯或锐利细节**，留作角色与 4 条亮音轨区域。有明确的隧道消失点形成纵深。不要任何可读文字、站名、数字、logo、水印、UI、人物或人脸、列车。",
+   "negative": "纯黑背景,死黑,漆黑,过暗,欠曝,可读文字,站名,字母,数字,水印,logo,UI,界面,人物,人脸,手,列车,地铁车厢,画面下部高亮灯,铁轨强反光高光,高对比下部,噪点,低分辨率,模糊,拼贴,边框",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "打歌背景·废弃地下铁（远景背景板，冷绿潮湿）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 4.7,
+     "task_id": "31f436d9-646f-4910-9e98-850415412e02",
+     "poll_status": "DONE",
+     "poll_s": 421.8,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "e8011362d088",
+     "kind": "url",
+     "bytes": 2139686
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/0f754d96-ed99-40dc-b0ad-3169725c441e.png",
+   "elapsed_s": 436.5
+  },
+  {
+   "name": "ui2_bg_ruins_hall_v1",
+   "group": "bg",
+   "out": "assets/ui2/raw/ui2_bg_ruins_hall_v1.png",
+   "size": "1792x1008",
+   "target": [
+    1792,
+    1008
+   ],
+   "seed": 15024,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "游戏内演出场景的远景背景板，电影感广角横构图。内容：一座已成遗迹的旧音乐厅内景——穹顶破碎出几处不规则的破口，几道明亮但柔和的冷色天光从破口斜斜落下，在空气中形成清晰的光柱，光柱里有浓密的浮尘；下方是一排排向远处延伸的空座席（只剩深色的座席剪影与断裂的扶手），座席之间长着极少量干枯的植物；舞台方向的墙面是温暖的旧石色与残存的暗金装饰线，被天光照出暖色反光，与冷色天光在画面里形成暖冷交界的对比。整体中低明度但**绝不是纯黑**：暖橘灰与冷青灰在暗部里要并存、有雾气与尘埃的通透感，绝不压成死黑。构图：画面上半部与中部是破碎穹顶、光柱、空座席与纵深；**画面中下部（下部 40%）是座席与地面的暗部，必须偏暗、低对比、无天光落点与锐利细节**，留作角色与 4 条亮音轨区域。有明显纵深与地平线。不要任何可读文字、数字、logo、水印、UI、人物或人脸。",
+   "negative": "纯黑背景,死黑,漆黑,过暗,欠曝,可读文字,字母,数字,水印,logo,UI,界面,人物,人脸,手,观众,画面下部天光落点,画面下部高亮,高对比下部,噪点,低分辨率,模糊,拼贴,边框",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "打歌背景·遗迹音乐厅（远景背景板，暖冷交界：冷天光+暖石材）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 24.8,
+     "task_id": "28dc2056-35d2-4717-9c35-e62165f50362",
+     "poll_status": "DONE",
+     "poll_s": 47.5,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "b2e64d152c0d",
+     "kind": "url",
+     "bytes": 1901683
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/5a6c5d33-2b81-4443-8ce3-a1f7a85b1afc.png",
+   "elapsed_s": 72.9
+  }
+ ]
+}

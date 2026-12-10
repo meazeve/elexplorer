@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Elexplorer · 电子探索</title>
+  <!--
+    ★ UI 重做后的样式入口。顺序有依赖，别调换：
+    tokens（唯一真相源）→ base（重置/纹理）→ components（组件族）→ hud（舞台与调音台）
+    → screens（全屏页：标题/选曲/暂停/结算）→ adventure（探索模式）
+    规范见 docs/UI_REDESIGN_SPEC.md
+  -->
+  <link rel="stylesheet" href="./ui/tokens.css" />
+  <link rel="stylesheet" href="./ui/base.css" />
+  <link rel="stylesheet" href="./ui/components.css" />
+  <link rel="stylesheet" href="./ui/hud.css" />
+  <link rel="stylesheet" href="./ui/screens.css" />
+  <link rel="stylesheet" href="./adventure/adventure-ui.css" />
+  <!-- 顶层音游虚拟按键（移动端触屏层）：仅 html[data-input="touch"] 显示；放在 adventure 之后、motion 之前 -->
+  <link rel="stylesheet" href="./ui/touch.css" />
+  <!-- 顺序固定在最后：交互态/动效 → 无障碍增强。两者都只"追加状态规则"，不改结构。 -->
+  <link rel="stylesheet" href="./ui/motion.css" />
+  <link rel="stylesheet" href="./ui/a11y.css" />
+  <!-- 对话框统一关闭按钮（×）：配套 ui/dialog-close.js 动态注入，放最后保证层级 -->
+  <link rel="stylesheet" href="./ui/dialog-close.css" />
+  <!-- 立绘收集体系（图鉴）：独立层，自己在 body 上建 #ui-gallery / #ui-gallery-detail -->
+  <link rel="stylesheet" href="./ui/gallery.css" />
+  <!-- 谱面编辑器（E 键，运行时由 main.js 建 #bn-chart-editor）：样式归本文件，JS 只留结构 -->
+  <link rel="stylesheet" href="./ui/editor.css" />
+</head>
+<body class="is-booting">
+
+  <!-- 首帧骨架：JS 尚未就绪时的静态品牌页；boot 结束移除 body.is-booting 后隐藏 -->
+  <div id="boot-gate" aria-hidden="true">
+    <div class="boot-gate__inner">
+      <div class="boot-gate__mark">ELEXPLORER</div>
+      <div class="boot-gate__zh">电子探索</div>
+      <div class="boot-gate__line"><i></i></div>
+      <div class="boot-gate__hint">正在唤醒世界之音</div>
+    </div>
+  </div>
+
+  <div id="app" class="app">
+
+    <!-- ══════════ 顶栏：品牌 / 账号。玩法数值不在这里（在舞台的 hud-layer） ══════════ -->
+    <header class="app-topbar" id="app-topbar">
+      <div class="brand">
+        <span class="brand__mark">ELEXPLORER</span>
+        <span class="brand__zh">电子探索</span>
+      </div>
+      <div class="topbar__right">
+        <button class="topbar__btn c-btn c-btn--ghost c-btn--icon" id="btn-top-gallery"
+                type="button" title="立绘图鉴（L）" aria-label="立绘图鉴">图鉴</button>
+        <button class="topbar__btn c-btn c-btn--ghost c-btn--icon" id="btn-top-settings"
+                type="button" title="设置（Tab → 设置）" aria-label="设置">设置</button>
+        <button class="topbar__btn c-btn c-btn--ghost c-btn--icon" id="btn-top-account"
+                type="button" title="账号" aria-label="账号">账号</button>
+        <div id="account-chip">未登录</div>
+      </div>
+    </header>
+
+    <!-- ══════════ 舞台：3D/2D 画布 + HUD 浮层 + 模态根 ══════════ -->
+    <section id="stage" aria-label="音游舞台">
+      <!-- 纯视觉画布：对读屏隐藏（a11y 审计 §4.1 D） -->
+      <canvas id="canvas3d" aria-hidden="true"></canvas>
+      <canvas id="canvas2d" aria-hidden="true"></canvas>
+
+      <!-- 血量发丝条：宽度由 main.js updateHud 写 #hp-fill -->
+      <div id="hp-rail" aria-hidden="true"><div id="hp-fill"></div></div>
+
+      <!-- 游戏中 HUD 浮层（只读显示，pointer-events:none）。
+           4 个数值是视觉反馈、每帧变化 → aria-hidden，避免读屏被刷屏（a11y 审计 §4.6） -->
+      <div id="hud-layer" class="hud-layer">
+        <div class="hud-chip hud-chip--combo">
+          <b id="combo" aria-hidden="true">0</b><i>COMBO</i>
+        </div>
+        <div class="hud-chip hud-chip--score">
+          <b id="score" aria-hidden="true">0</b><i>SCORE</i>
+        </div>
+        <div class="hud-chip hud-chip--health">
+          <b id="health" aria-hidden="true">100%</b><i>HP</i>
+        </div>
+        <div class="hud-chip hud-chip--rel">
+          <b id="relationship" aria-hidden="true">50</b><i>好感</i>
+        </div>
+        <!-- 对局暂停按钮：右上角，调用 togglePause()；仅 is-playing 时可点 -->
+        <button id="btn-pause" class="hud-pause" type="button" aria-label="暂停（Esc）" title="暂停（Esc）">
+          <span class="hud-pause__ico" aria-hidden="true">❚❚</span>
+        </button>
+      </div>
+
+      <!-- 律析对话气泡：台词要能被读屏播报（polite） -->
+      <div id="bubble" role="status" aria-live="polite"></div>
+      <!-- 她在本局对你做了什么（mods 芯片） -->
+      <div id="mods"></div>
+      <!-- 判定浮动字 -->
+      <div id="floats"></div>
+      <!-- 教学指引 -->
+      <div id="tut-pointer"><span id="tut-hand">👆</span><span id="tut-key"></span></div>
+
+      <!-- 模态根：暂停 / 结算 / 失败。display 由 main.js 用 flex|none 控制，别改语义 -->
+      <div id="overlay">
+        <div class="overlay-card c-panel">
+          <div id="overlay-title"></div>
+          <div id="overlay-text"></div>
+          <div class="overlay-actions">
+            <button id="btn-restart" class="c-btn c-btn--primary" type="button">再来一局 (Space)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 调音台：律析的量化状态 / 曲目 / 成绩 / 设置 / 账号 ══════════ -->
+    <aside id="panel" aria-label="调音台">
+      <button id="panel-toggle" title="收起/展开侧栏（\ 或 Tab）" aria-label="收起/展开侧栏">▸</button>
+
+      <!-- tab ↔ tabpanel 配对（a11y 审计 §4.1 B）：id + aria-controls，
+           roving tabindex 由 ui.js 的 setTab() 维护（选中 0、其余 -1） -->
+      <nav class="tabs" role="tablist" aria-label="调音台分页" aria-orientation="vertical">
+        <button class="tab" role="tab" data-tab="npc" id="tab-npc" aria-controls="panel-npc" aria-selected="true"><span class="tab__ico">◉</span><span class="tab__txt">律析</span></button>
+        <button class="tab" role="tab" data-tab="chart" id="tab-chart" aria-controls="panel-chart" aria-selected="false"><span class="tab__ico">♪</span><span class="tab__txt">曲目</span></button>
+        <button class="tab" role="tab" data-tab="score" id="tab-score" aria-controls="panel-score" aria-selected="false"><span class="tab__ico">▤</span><span class="tab__txt">成绩</span></button>
+        <button class="tab" role="tab" data-tab="settings" id="tab-settings" aria-controls="panel-settings" aria-selected="false"><span class="tab__ico">⚙</span><span class="tab__txt">设置</span></button>
+        <button class="tab" role="tab" data-tab="account" id="tab-account" aria-controls="panel-account" aria-selected="false"><span class="tab__ico">◍</span><span class="tab__txt">账号</span></button>
+      </nav>
+
+      <div class="tab-body">
+
+        <!-- ─────── 律析（AI NPC 可量化状态 / 记忆 / 计划 / 审计） ─────── -->
+        <section class="panel-section active" data-panel="npc" role="tabpanel" id="panel-npc" aria-labelledby="tab-npc" tabindex="0">
+          <h3 class="c-label">可量化状态</h3>
+
+          <div class="c-meter" data-meter="trust">
+            <div class="c-meter__head">
+              <span class="c-meter__name">信任 trust</span>
+              <span class="c-meter__val" id="v-trust">50</span>
+            </div>
+            <div class="c-meter__track">
+              <div class="c-meter__ticks" aria-hidden="true"></div>
+              <div class="c-meter__fill" id="m-trust"></div>
+            </div>
+          </div>
+
+          <div class="c-meter" data-meter="favor">
+            <div class="c-meter__head">
+              <span class="c-meter__name">好感 favor</span>
+              <span class="c-meter__val" id="v-favor">50</span>
+            </div>
+            <div class="c-meter__track">
+              <div class="c-meter__ticks" aria-hidden="true"></div>
+              <div class="c-meter__fill" id="m-favor"></div>
+            </div>
+          </div>
+
+          <div class="c-meter" data-meter="tension">
+            <div class="c-meter__head">
+              <span class="c-meter__name">张力 tension</span>
+              <span class="c-meter__val" id="v-tension">20</span>
+            </div>
+            <div class="c-meter__track">
+              <div class="c-meter__ticks" aria-hidden="true"></div>
+              <div class="c-meter__fill" id="m-tension"></div>
+            </div>
+          </div>
+
+          <h3 class="c-label">她记得什么</h3>
+          <div id="memory" class="c-hint"></div>
+
+          <h3 class="c-label">她的本局计划（模型生成）</h3>
+          <div id="plan-state" class="c-hint">本地规则模式：没有调用模型。</div>
+
+          <h3 class="c-label">决策日志（可校验）</h3>
+          <div class="c-hint c-hint--tight">每条都写明「做了什么 / 是否放行 / 凭什么」</div>
+          <div id="audit"></div>
+        </section>
+
+        <!-- ─────── 曲目 ─────── -->
+        <section class="panel-section" data-panel="chart" role="tabpanel" id="panel-chart" aria-labelledby="tab-chart" tabindex="0">
+          <h3 class="c-label">选择谱面</h3>
+          <button class="c-btn c-btn--primary c-btn--block" id="btn-start" type="button">开始一局（随机谱）</button>
+          <button class="c-btn c-btn--ghost c-btn--block" id="btn-adventure" type="button">探索模式（第三人称）</button>
+          <div class="c-row">
+            <button class="c-btn c-btn--ghost" id="btn-hidden" type="button">隐藏曲 (H)</button>
+            <button class="c-btn c-btn--ghost" id="btn-gem" type="button">讨要徽章 (G)</button>
+          </div>
+          <div class="c-msg" id="npc-request-msg"></div>
+
+          <h3 class="c-label">投入音乐自动出谱</h3>
+          <label class="c-hint"><input type="checkbox" id="chart-ai" /> AI 编排建议（可选；发送节拍摘要，不上传音频，可能产生费用）</label>
+          <input type="file" id="audio-file" accept="audio/*" aria-label="选择音频文件（自动出谱）" />
+          <div class="c-hint" id="chart-ai-status"></div>
+          <div class="c-hint" id="audio-status">未选曲 → 随机谱 BPM 160 / 30 秒</div>
+
+          <h3 class="c-label">加载 .osu 谱面</h3>
+          <input type="file" id="osu-file" accept=".osu,text/plain" aria-label="选择 .osu 谱面文件" />
+          <div class="c-hint" id="osu-status">参考 osu! 谱面格式，需配合节拍器游玩</div>
+          <div class="c-row">
+            <button class="c-btn c-btn--ghost" id="bms-export" type="button">导出 .bms</button>
+          </div>
+        </section>
+
+        <!-- ─────── 成绩 ─────── -->
+        <section class="panel-section" data-panel="score" role="tabpanel" id="panel-score" aria-labelledby="tab-score" tabindex="0">
+          <h3 class="c-label">本账号历史</h3>
+          <div id="score-list" class="c-hint">还没有记录。</div>
+        </section>
+
+        <!-- ─────── 设置 ─────── -->
+        <section class="panel-section" data-panel="settings" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" tabindex="0">
+          <h3 class="c-label">操作模式</h3>
+          <label class="c-field" for="device-mode">设备与操作提示</label>
+          <select id="device-mode" class="c-select">
+            <option value="auto">自动识别</option>
+            <option value="desktop">电脑端</option>
+            <option value="mobile">手机端</option>
+          </select>
+          <div class="c-hint" id="device-mode-hint" aria-live="polite"></div>
+
+          <h3 class="c-label">判定偏移</h3>
+          <input type="range" id="offset-slider" min="-100" max="100" step="5" value="0" aria-label="判定偏移（毫秒）" />
+          <div class="c-hint" id="offset-val">判定偏移 0 ms</div>
+          <div class="c-hint c-hint--mute">音频输出延迟补偿 · 正值=判定偏晚 · 负值=偏早</div>
+
+          <h3 class="c-label">皮肤</h3>
+          <div class="c-theme-picker" role="radiogroup" aria-label="界面皮肤">
+            <button type="button" class="c-theme" role="radio" aria-checked="true" tabindex="0" data-theme="glass-amber"><i class="c-theme__swatch" style="--swatch: var(--c-amber-300)"></i><span class="c-theme__label">琉璃留声<span>玻璃 · 琥珀</span></span></button>
+            <button type="button" class="c-theme" role="radio" aria-checked="false" tabindex="-1" data-theme="brass-gramophone"><i class="c-theme__swatch" style="--swatch: var(--c-amber-500)"></i><span class="c-theme__label">黄铜留声机<span>暖木 · 黄铜</span></span></button>
+            <button type="button" class="c-theme" role="radio" aria-checked="false" tabindex="-1" data-theme="ink-porcelain"><i class="c-theme__swatch" style="--swatch: var(--c-mint-300)"></i><span class="c-theme__label">水墨青瓷<span>冷瓷 · 朱砂</span></span></button>
+            <button type="button" class="c-theme" role="radio" aria-checked="false" tabindex="-1" data-theme="neon-spectrum"><i class="c-theme__swatch" style="--swatch: var(--c-violet-300)"></i><span class="c-theme__label">频谱霓虹<span>深空紫 · 霓虹</span></span></button>
+          </div>
+          <div class="c-hint" id="theme-hint" aria-live="polite">切换即时生效，不需要刷新；选择会记住。</div>
+
+          <h3 class="c-label">画面</h3>
+          <label class="c-field" for="render-mode">渲染模式</label>
+          <select id="render-mode" class="c-select">
+            <option value="3d">3D 舞台（three.js）</option>
+            <option value="2d">2D 兼容模式</option>
+          </select>
+          <div class="c-hint c-hint--mute">3D 默认 · 2D 兼容低端设备</div>
+
+          <h3 class="c-label">音符造型</h3>
+          <select id="note-style" class="c-select">
+            <option value="music">立体音符 ♪（默认）</option>
+            <option value="gem">宝石</option>
+            <option value="star">星星</option>
+            <option value="crystal">水晶</option>
+          </select>
+
+          <h3 class="c-label">背景音乐</h3>
+          <input type="range" id="bgm-vol" min="0" max="100" step="5" value="35" aria-label="背景音乐音量" />
+          <div class="c-hint" id="bgm-vol-val">BGM 音量 35%（菜单/教学时播放，开局自动静音）</div>
+
+          <h3 class="c-label">教学</h3>
+          <div class="c-row"><button class="c-btn c-btn--ghost" id="btn-tutorial" type="button">重玩第一关 · 新手教程</button></div>
+
+          <h3 class="c-label">NPC 模型（OpenAI 兼容）<span class="c-tag c-tag--muted">高级</span></h3>
+          <div class="c-advanced">
+            <div class="c-hint" id="llm-status">检测中…</div>
+            <label class="c-field" for="llm-endpoint">Endpoint（走本地代理时留空）</label>
+            <input type="text" id="llm-endpoint" class="c-input" placeholder="/llm/chat 或 http://127.0.0.1:8080"
+                   aria-label="NPC 模型 Endpoint（走本地代理时留空）" />
+            <label class="c-field" for="llm-model">模型名</label>
+            <input type="text" id="llm-model" class="c-input" placeholder="Qwen3.8-27B" aria-label="NPC 模型名" />
+            <div class="c-row"><button class="c-btn c-btn--ghost" id="llm-save" type="button">保存</button></div>
+            <div class="c-msg" id="llm-msg"></div>
+            <div class="c-hint c-hint--foot">
+              模型只负责"想出要做什么"，所有行动仍要过规则层校验；校验不通过会被丢弃并回落本地规则。
+            </div>
+          </div>
+        </section>
+
+        <!-- ─────── 账号 ─────── -->
+        <section class="panel-section" data-panel="account" role="tabpanel" id="panel-account" aria-labelledby="tab-account" tabindex="0">
+          <h3 class="c-label">当前账号</h3>
+          <div class="c-kv"><span>登录状态</span><span id="acc-state">未登录</span></div>
+          <div class="c-kv"><span>存档归属</span><span id="acc-ns">—</span></div>
+
+          <h3 class="c-label">登录 / 注册</h3>
+          <label class="c-field" for="acc-user">用户名</label>
+          <input type="text" id="acc-user" class="c-input" autocomplete="username" />
+          <label class="c-field" for="acc-pass">密码（≥6 位）</label>
+          <input type="password" id="acc-pass" class="c-input" autocomplete="current-password" />
+          <div class="c-row">
+            <button class="c-btn c-btn--primary" id="btn-login" type="button">登录</button>
+            <button class="c-btn c-btn--ghost" id="btn-register" type="button">注册</button>
+          </div>
+          <div class="c-msg" id="acc-msg"></div>
+          <div class="c-row">
+            <button class="c-btn c-btn--ghost" id="btn-guest" type="button">游客进入</button>
+            <button class="c-btn c-btn--ghost" id="btn-logout" type="button">退出登录</button>
+          </div>
+          <div class="c-row">
+            <button class="c-btn c-btn--ghost c-btn--danger" id="btn-wipe" type="button">清空本账号数据</button>
+          </div>
+          <div class="c-hint c-hint--foot">
+            密码用 WebCrypto PBKDF2-SHA256 加盐散列后存在本机，不上传。<br />
+            她的记忆、三维关系值、成绩都按账号隔离——换账号等于换一个人的记忆。
+          </div>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- ══════════ 底栏：按键提示（开局后淡出）+ FPS ══════════ -->
+    <footer class="app-footer">
+      <span class="footer__hint footer__hint--mobile">音头到线点按；长音到线按住，音尾到线松手；方向音符从所在轨朝箭头滑动或短划，音头到线松手</span>
+      <span class="footer__hint footer__hint--desktop"><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd> 单点/长按</span>
+      <span class="footer__hint footer__hint--desktop"><kbd>←↑→↓</kbd> 滑动</span>
+      <span class="footer__hint footer__hint--desktop"><kbd>Space</kbd> 开始</span>
+      <span class="footer__hint footer__hint--desktop"><kbd>Esc</kbd> 暂停</span>
+      <span class="footer__hint footer__hint--desktop"><kbd>R</kbd> 重试</span>
+      <span class="footer__hint footer__hint--desktop"><kbd>X</kbd> 抗议</span>
+      <span class="footer__hint footer__hint--desktop"><kbd>H</kbd> 隐藏曲</span>
+      <span class="footer__hint footer__hint--desktop"><kbd>G</kbd> 徽章</span>
+      <span class="footer__hint footer__hint--desktop"><kbd>Tab</kbd> 切面板 / 展开侧栏</span>
+      <span class="footer__hint footer__hint--desktop"><kbd>\</kbd> 收起/展开侧栏</span>
+      <span class="footer__fps" id="fps"></span>
+      <!-- 版本戳：放进底栏（不再 fixed 浮在调音台上方，避免与 #panel 重叠） -->
+      <span class="footer__build" id="build-tag">BUILD v4 · 2026-11-18 · UI 重做</span>
+    </footer>
+  </div>
+
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+  <script type="module" src="./ui/theme-loader.js"></script>
+  <script type="module" src="./ui/device-mode.js"></script>
+  <!-- 对话框统一关闭按钮：自包含模块，自己监听 DOMContentLoaded / DOM 变化 -->
+  <script type="module" src="./ui/dialog-close.js"></script>
+  <!--
+    缓存破坏：ES 模块会被浏览器强缓存，直接刷新可能仍加载旧 JS（表现为"改了没生效"）。
+    下面用时间戳查询串强制重新拉取 main.js 及其依赖链。
+    如果改了代码但界面没变化，请 Ctrl+Shift+R 强制刷新，或确认右下角版本号已更新。
+  -->
+  <script>
+    window.__BUILD__ = '2026-11-18-v4-ui';
+    (function () {
+      var v = '?v=' + Date.now();
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.src = './main.js' + v;
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

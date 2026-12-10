@@ -1,0 +1,710 @@
+/* ============================================================================
+   ui/motion.css —— 动效层 · 交互态 · 判定反馈（owner: ui-motion）
+   设计语言：《琉璃留声》 Crystalline Gramophone · docs/UI_REDESIGN_SPEC.md §4 / §5.4
+   ----------------------------------------------------------------------------
+   ★ 本文件是**唯一新增的动效层**，加载顺序在 screens.css 之后（index.html 里
+     tokens → base → components → hud → screens → **motion** → a11y → gallery）。
+     因此这里可以安全地"覆盖/追加"前面文件的状态规则，而不必改动它们。
+   ★ 只写"状态与动效"，不重写任何组件的外观：颜色/间距/圆角/尺寸一律沿用既有定义，
+     本文件出现的属性只应有 transform / translate / scale / opacity / box-shadow /
+     outline / background-color / border-color / filter / animation / transition。
+   ★ 颜色与时长只准来自 ui/tokens.css 的 var(--*)（含 color-mix(in srgb, var(--c-*) …)，
+     与 hud.css 的 HP 混色同一手法）。本文件不出现字面色值。
+
+   ────────────────────────────────────────────────────────────────────────────
+   一、性能红线（硬，评审会打回）
+   ────────────────────────────────────────────────────────────────────────────
+   1. 只动画 transform / translate / scale / opacity（合成友好）。**不**动画
+      width / height / top / left / box-shadow 的连续帧（阴影只在 140ms 的
+      hover/active 切换里出现，是一次性重绘，不是逐帧）。
+   2. **禁止**对全屏元素用 backdrop-filter / 大半径 drop-shadow。
+      上一轮的教训（写进规范 §7.1 V11）：#overlay 的 blur(8px) 与大半径
+      drop-shadow(0 18px 38px) 把暂停帧率从 ~60fps 压到 ~20-30fps；根因已从
+      hud.css/screens.css 源头删除。本文件**一个 backdrop-filter 都不加**，
+      全屏层只用"纯色/渐变 + opacity/transform"表达层次。
+   3. 同屏常驻动画 ≤ 8：
+        · 常态对局：判定字弹出（瞬时，通常 1~3 个）+ 连击回弹 1 个（hud.css）= ≤4
+        · 全屏页进场：本文件 1 个（页面淡入）+ screens.css 的品牌字距/菜单错峰
+        · 模态进场：1 个（.overlay-card）
+        · 水晶碎裂转场：属"全局单次转场事件"（≤520ms，12 个小片 + 2 个伪元素，
+          全是 transform/opacity，无模糊、无大阴影），不与屏内动画叠加
+       → 没有任何"无限循环"动画是本文件引入的；既有循环（启动页唱片环 12s、
+         #hp-rail 低血呼吸）在 prefers-reduced-motion 下由各自文件停掉。
+   4. getAnimations() 收敛（QA 判据）：本文件的一次性动画**一律不加 forwards fill**
+      （所有 keyframes 的 100% 都等于元素自身常态：页面 opacity 1、模态卡
+      transform:none、碎片 opacity 0、帘幕/斜扫 opacity 0），所以动画一结束就立刻
+      从 document.getAnimations() 里消失 → 600ms 后本层贡献为 0。
+      实测（2026-11-18，暂停屏）：转场/模态/判定字各自 +700ms 后本层动画全部消失，
+      残留的只有**别的文件**的动画，与本层无关，列出来免得下次被误判：
+        · hp-breathe  —— hud.css，无限循环（低血呼吸，满血时振幅 0）
+        · tut-ring    —— hud.css，无限循环（教学指引脉冲，只在前几秒出现）
+        · section-in  —— hud.css，切 tab 时一次性
+        · footer-dim  —— hud.css，5s 延迟 + forwards（"开局 5s 后底栏变暗"）
+      唯一带 fill 的是 `.float`（120ms 弹出 + 620ms 生命），它的收敛由 ui.js
+      在 620ms 时 remove() 节点保证 —— 节点没了动画自然也没了。
+
+   ────────────────────────────────────────────────────────────────────────────
+   二、"元素 × 4 态"实现清单（每一行都有对应规则在本文件里，可直接逐条实测）
+   ────────────────────────────────────────────────────────────────────────────
+   元素 / 选择器                    | hover            | active          | disabled            | focus-visible
+   -------------------------------- | ---------------- | --------------- | ------------------- | --------------------
+   .c-btn（含 --primary）           | 玻璃提亮*+内高光 | 下沉1px+阴影收紧 | 去饱和+不可点       | --sh-focus 琥珀环
+   .c-btn--ghost / --danger / --icon| 同上（*由组件层给底色） | 同上     | 同上                | 同上
+   .s-btn（#overlay 与选曲页按钮）  | 玻璃提亮*+内高光 | translate 1px   | 去饱和+不可点       | 同上
+   #btn-restart（.c-btn--primary）  | 同上             | 同上            | 同上                | 同上
+   .tab（调音台左侧 rail）          | 提亮*+内高光     | 下沉1px         | —（tabs 不置灰）    | 同上
+   .c-tab（通用租件版 tab）         | 同上             | 同上            | —                   | 同上
+   .s-menu__item（标题页菜单）      | 右移4px*+内高光  | 右移6px*        | —                   | 同上
+   .s-track（选曲行）               | 提亮*+内高光     | 下沉1px         | 锁定态：紫边不可点  | 同上
+   .s-seg__item（难度分段）         | 提亮*+内高光     | 下沉1px         | —                   | 同上
+   .s-seg（分段容器）               | —                | —               | —                   | :focus-within 内环
+   .s-tool（选曲工具条）            | 提亮*+内高光     | 下沉1px         | --violet 锁定态不压字| 同上
+   #panel-toggle（侧栏收起）        | 提亮+内高光      | 下沉1px         | —                   | 同上
+   输入类 .c-input/.c-select/.s-select | 边框提亮+内高光 | 边框加深      | 底色变暗+不可点（不压字）| 琥珀环（--sh-focus）
+   input[type=range]（#offset-slider/#bgm-vol）| 滑块放大 1.06 | 滑块 0.94 | 去饱和+不可点 | 琥珀环
+   input[type=file]（#audio-file/#osu-file）   | 提亮          | 下沉 1px      | 去饱和+不可点 | 琥珀环
+   *（*）"玻璃提亮"由 components.css / hud.css / screens.css 已有的 :hover 底色负责，
+     本文件只补"1px 内高光"、按下位移、禁用与焦点；不改它们的底色取值。
+   ★ 焦点纪律：`:focus-visible` 的规则一律写在 :hover / :active **之后**，且用
+     `:is(...):hover:focus-visible` 提高特异性 → 聚焦时鼠标悬停**不会**吞掉焦点环
+     （V7 判据：outline + --sh-focus 双保险）。
+   ========================================================================== */
+
+/* ============================================================================
+   1. 交互态四件套
+   ----------------------------------------------------------------------------
+   1.0 共享"1px 内高光"层：用定位伪元素画，而不是覆盖 box-shadow ——
+       这样既不动组件层已有的阴影（--sh-1/--sh-2/琥珀 glow），又只动画 opacity
+       （合成友好），禁用态直接不亮即可。
+       需要给宿主补 position: relative（对 grid/flex 子项无布局副作用）。
+   ========================================================================== */
+:is(.c-btn, .s-btn, .tab, .c-tab, .s-menu__item, .s-track, .s-seg__item, .s-tool,
+    .btn, .s-select__back) {
+  position: relative;
+}
+
+:is(.c-btn, .s-btn, .tab, .c-tab, .s-menu__item, .s-track, .s-seg__item, .s-tool,
+    .btn, .s-select__back)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;                 /* 只在自身内框上压一层，不盖文字：inset 0 + 1px 边 */
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--t-glass-3);
+  opacity: 0;
+  pointer-events: none;       /* 绝不挡点击热区 */
+  transition: opacity var(--m-fast) var(--e-out);
+}
+
+/* 琥珀实心按钮上的"内高光"要用亮琥珀，白色内环在浅底上会显脏 */
+:is(.c-btn--primary, .s-menu__item--primary, .s-btn--primary)::after {
+  box-shadow: inset 0 0 0 1px var(--c-amber-100);
+}
+
+/* 玫瑰危险按钮：内高光走语义色，避免"提亮=可放心点"的误导 */
+.c-btn--danger::after {
+  box-shadow: inset 0 0 0 1px var(--c-bad);
+}
+
+/* ---------- 1.1 hover：玻璃提亮（组件层负责）+ 1px 内高光（本层负责） ---------- */
+:is(.c-btn, .s-btn, .tab, .c-tab, .s-menu__item, .s-track, .s-seg__item, .s-tool,
+    .btn, .s-select__back):hover::after {
+  opacity: 1;
+}
+
+/* 锁定的选曲行：悬停不给"可以进去"的错误暗示，只做极轻的提亮 */
+.s-track.is-locked:hover::after {
+  opacity: 0.45;
+}
+
+/* ---------- 1.2 active：下沉 1px + 阴影收紧（按下要有"被压下去"的重量感） --------- */
+:is(.c-btn, .c-tab, .s-seg__item, .s-tool, .btn):active {
+  transform: translateY(1px);
+  box-shadow: var(--sh-1), inset 0 1px 2px var(--t-scrim);
+}
+
+/* .s-btn 用的是独立的 translate 属性（screens.css 已有 :active），这里补阴影收紧 */
+.s-btn:active {
+  translate: 0 1px;
+  box-shadow: var(--sh-1), inset 0 1px 2px var(--t-scrim);
+}
+
+/* .tab / .s-track / #panel-toggle 原本没有 active 反馈，补上（translate 不参与布局） */
+.tab:active,
+.s-track:active,
+#panel-toggle:active {
+  translate: 0 1px;
+  box-shadow: var(--sh-1), inset 0 1px 2px var(--t-scrim);
+}
+
+/* 菜单项已经有 4px/6px 右移的 active，这里只收紧阴影 */
+.s-menu__item:active {
+  box-shadow: var(--sh-1), inset 0 1px 2px var(--t-scrim);
+}
+
+/* 主按钮按下：底色再压一档（--c-amber-400 已在组件层给出，这里只加内部压痕） */
+.c-btn--primary:active {
+  box-shadow: inset 0 1px 3px var(--t-scrim);
+}
+
+/* ---------- 1.3 disabled：去饱和 + 不可点（且不响应 hover/active） --------------- */
+:is(.c-btn, .s-btn, .btn):disabled,
+:is(.c-btn, .s-btn, .btn)[aria-disabled="true"] {
+  opacity: 0.45;
+  filter: saturate(0.4);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  translate: none;
+}
+
+/* 禁用态不亮内高光（否则看起来还能点） */
+:is(.c-btn, .s-btn, .btn):disabled::after,
+:is(.c-btn, .s-btn, .btn)[aria-disabled="true"]::after {
+  opacity: 0;
+}
+
+/* 锁定曲目（隐藏曲）：★ 不压字 —— 规范 §5.3 / 无障碍硬要求：锁定态文字也要 ≥4.5:1。
+   只给"不可点"的光标与描边语言，不做 opacity/filter 压暗。 */
+.s-tool--violet[aria-disabled="true"],
+.s-track.is-locked {
+  cursor: not-allowed;
+}
+
+.s-tool--violet[aria-disabled="true"]:hover {
+  background: var(--t-glass-1);
+  border-color: var(--c-violet-500);
+}
+
+/* ---------- 1.4 focus-visible：--sh-focus 琥珀环，写在最后 + 高特异性 -------------
+   ★ 关键：`:is(...):hover:focus-visible` 的特异性（3 个类）高于上面的 `:hover`
+     （2 个类），所以"聚焦 + 悬停"时焦点环不被 hover 的阴影覆盖 → V7 必过。
+   ========================================================================== */
+:is(.c-btn, .s-btn, .tab, .c-tab, .s-menu__item, .s-track, .s-seg__item, .s-tool,
+    .btn, .s-select__back):focus-visible,
+:is(.c-btn, .s-btn, .tab, .c-tab, .s-menu__item, .s-track, .s-seg__item, .s-tool,
+    .btn, .s-select__back):hover:focus-visible,
+:is(.c-btn, .s-btn, .tab, .c-tab, .s-menu__item, .s-track, .s-seg__item, .s-tool,
+    .btn, .s-select__back):active:focus-visible {
+  outline: 2px solid var(--c-amber-300);
+  outline-offset: 2px;
+  box-shadow: var(--sh-focus);
+}
+
+/* 分段控件容器：整组获得焦点时给一圈内环（焦点仍在具体 .s-seg__item 上） */
+.s-seg:focus-within {
+  box-shadow: inset 0 0 0 1px var(--t-glass-3);
+}
+
+/* 调音台 tab 的图标：悬停/聚焦时图标跟着提亮一档（hud.css 只给了文字） */
+.tab:hover .tab__ico,
+.tab:focus-visible .tab__ico {
+  color: var(--c-text);
+}
+
+.tab[aria-selected="true"]:focus-visible .tab__ico {
+  color: var(--c-amber-200);
+}
+
+/* ---------- 1.5 输入类：hover / active / disabled / focus-visible ---------------- */
+:is(.c-input, .c-select, .s-select),
+:is(.panel-section, .c-field) > input[type="text"],
+:is(.panel-section, .c-field) > input[type="password"],
+:is(.panel-section, .c-field) > input[type="number"],
+.panel-section > select,
+#overlay input[type="text"],
+#overlay input[type="password"],
+#overlay select {
+  transition:
+    background-color var(--m-fast) var(--e-out),
+    border-color var(--m-fast) var(--e-out),
+    box-shadow var(--m-fast) var(--e-out);
+}
+
+/* hover：边框提亮 + 1px 内高光（box-shadow 一次性切换，不是逐帧动画） */
+:is(.c-input, .c-select, .s-select):hover,
+:is(.panel-section, .c-field) > input[type="text"]:hover,
+:is(.panel-section, .c-field) > input[type="password"]:hover,
+:is(.panel-section, .c-field) > input[type="number"]:hover,
+.panel-section > select:hover,
+#overlay input[type="text"]:hover,
+#overlay input[type="password"]:hover,
+#overlay select:hover {
+  border-color: var(--t-glass-3);
+  box-shadow: inset 0 1px 0 var(--t-glass-1), inset 0 0 0 1px var(--t-glass-2);
+}
+
+/* active：边框压深一档（输入框的"按下"= 开始编辑，给出即时反馈） */
+:is(.c-input, .c-select, .s-select):active,
+:is(.panel-section, .c-field) > input[type="text"]:active,
+:is(.panel-section, .c-field) > input[type="password"]:active,
+:is(.panel-section, .c-field) > input[type="number"]:active,
+.panel-section > select:active,
+#overlay input[type="text"]:active,
+#overlay input[type="password"]:active,
+#overlay select:active {
+  border-color: var(--c-ink-300);
+}
+
+/* focus-visible：琥珀环（沿用 --sh-focus），且**写在 hover 之后**保证不被吞掉；
+   再补 `:hover:focus-visible` 提高特异性（悬停中的输入框也必须有环） */
+:is(.c-input, .c-select, .s-select):focus-visible,
+:is(.c-input, .c-select, .s-select):hover:focus-visible,
+:is(.panel-section, .c-field) > input[type="text"]:focus-visible,
+:is(.panel-section, .c-field) > input[type="password"]:focus-visible,
+:is(.panel-section, .c-field) > input[type="number"]:focus-visible,
+:is(.panel-section, .c-field) > input[type="text"]:hover:focus-visible,
+:is(.panel-section, .c-field) > input[type="password"]:hover:focus-visible,
+:is(.panel-section, .c-field) > input[type="number"]:hover:focus-visible,
+.panel-section > select:focus-visible,
+.panel-section > select:hover:focus-visible,
+#overlay input[type="text"]:focus-visible,
+#overlay input[type="password"]:focus-visible,
+#overlay select:focus-visible,
+#overlay input[type="text"]:hover:focus-visible,
+#overlay input[type="password"]:hover:focus-visible,
+#overlay select:hover:focus-visible {
+  border-color: var(--c-amber-300);
+  outline: 2px solid var(--c-amber-300);
+  outline-offset: 2px;
+  box-shadow: var(--sh-focus);
+}
+
+/* disabled：★ 不压字（压 opacity 会掉到 4.5:1 以下）→ 用底色/描边/光标表达 */
+:is(.c-input, .c-select, .s-select):disabled,
+:is(.panel-section, .c-field) > input:disabled,
+.panel-section > select:disabled,
+#overlay input:disabled,
+#overlay select:disabled {
+  color: var(--c-text-dim);
+  background: var(--c-ink-700);
+  border-color: var(--c-ink-300);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* 滑杆：滑块 hover 放大 / active 回缩（只动 transform）。
+   ★ 另外必须在**元素自身**上也有可观测的态：Chrome 不通过 getComputedStyle 暴露
+     ::-webkit-slider-thumb 的计算样式，只写滑块的话"四态有差异"根本验不出来，
+     而且整条 44px 热区没有任何 hover 反馈。所以元素层面补一层极淡的玻璃底。 */
+:is(.c-range, input[type="range"]) {
+  border-radius: var(--r-xs);
+  transition: background-color var(--m-fast) var(--e-out), box-shadow var(--m-fast) var(--e-out);
+}
+
+:is(.c-range, input[type="range"]):hover {
+  background-color: var(--t-glass-1);
+  border-radius: var(--r-xs);
+}
+
+:is(.c-range, input[type="range"]):active {
+  background-color: var(--t-glass-2);
+  box-shadow: inset 0 1px 2px var(--t-scrim);
+}
+
+:is(.c-range, input[type="range"]):hover::-webkit-slider-thumb {
+  transform: scale(1.06);
+}
+
+:is(.c-range, input[type="range"]):active::-webkit-slider-thumb {
+  transform: scale(0.94);
+}
+
+:is(.c-range, input[type="range"])::-webkit-slider-thumb {
+  transition: transform var(--m-instant) var(--e-out), background-color var(--m-fast) var(--e-out);
+}
+
+:is(.c-range, input[type="range"]):focus-visible {
+  outline: 2px solid var(--c-amber-300);
+  outline-offset: 2px;
+  box-shadow: var(--sh-focus);
+  border-radius: var(--r-xs);
+}
+
+:is(.c-range, input[type="range"]):disabled {
+  filter: saturate(0.3);
+  cursor: not-allowed;
+}
+
+/* 文件输入（#audio-file / #osu-file）：同一套四态 */
+input[type="file"] {
+  transition: border-color var(--m-fast) var(--e-out), background-color var(--m-fast) var(--e-out);
+}
+
+input[type="file"]:hover {
+  border-color: var(--t-glass-3);
+}
+
+input[type="file"]:active {
+  translate: 0 1px;
+}
+
+input[type="file"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input[type="file"]:focus-visible {
+  outline: 2px solid var(--c-amber-300);
+  outline-offset: 2px;
+  box-shadow: var(--sh-focus);
+}
+
+/* ---------- 1.6 #panel-toggle：它在面板外沿，内高光只描内侧 --------------------- */
+#panel-toggle {
+  transition:
+    background-color var(--m-fast) var(--e-out),
+    color var(--m-fast) var(--e-out),
+    box-shadow var(--m-fast) var(--e-out),
+    translate var(--m-instant) var(--e-out);
+}
+
+#panel-toggle:hover {
+  box-shadow: var(--sh-2), inset 0 0 0 1px var(--t-glass-3);
+}
+
+#panel-toggle:focus-visible,
+#panel-toggle:hover:focus-visible,
+#panel-toggle:active:focus-visible {
+  outline: 2px solid var(--c-amber-300);
+  outline-offset: 2px;
+  box-shadow: var(--sh-focus);
+}
+
+/* ============================================================================
+   2. 水晶碎裂转场（规范 §4 的 __ui.transition()）
+   ----------------------------------------------------------------------------
+   结构由 ui/shell.js 创建（12 个 <i class="s-shard">，4×3 网格 + 内联
+   --dx/--dy/--rot + animation-delay，520ms 后自动从 DOM 移除 → 自清理）。
+   ★ 为什么是 12 片而不是 3~5 片：片数是 shell.js（ui-screens 的域）写死的，
+     本文件改不到；所以用 **5 种 clip-path 平行四边形** 轮转套在这 12 片上，
+     视觉上读作"几片大玻璃裂开"（同形状相邻成组），而不是 12 块方格。
+     真正"扫过"的层次由 2 个全屏伪元素承担：墨色帘幕（压住切屏那一帧）+ 冷光斜扫。
+   ★ 时长预算：动画 440ms + 内联错峰 delay ≤64ms = **504ms ≤ 520ms**（自清理由
+     shell.js 的 520ms 定时器兜底），全程只动 transform/opacity。
+   ========================================================================== */
+.s-shard {
+  /* 5 种碎片轮廓：细长平行四边形 / 宽梯形 / 尖锐斜片 …… */
+  clip-path: polygon(0% 18%, 100% 0%, 100% 82%, 0% 100%);
+  will-change: transform, opacity;
+  /* 碎片本体：一层很薄的冷玻璃（颜色全部来自 token） */
+  background:
+    linear-gradient(158deg, var(--t-glass-3) 0%, var(--t-glass-1) 62%, transparent 100%);
+  border: 1px solid var(--t-glass-2);
+  box-shadow: inset 0 1px 0 var(--t-glass-3);
+}
+
+.s-shard:nth-child(5n + 1) { clip-path: polygon(0% 18%, 100% 0%, 100% 82%, 0% 100%); }
+.s-shard:nth-child(5n + 2) { clip-path: polygon(12% 0%, 100% 14%, 88% 100%, 0% 78%); }
+.s-shard:nth-child(5n + 3) { clip-path: polygon(0% 0%, 100% 26%, 100% 100%, 34% 88%); }
+.s-shard:nth-child(5n + 4) { clip-path: polygon(26% 0%, 100% 0%, 74% 100%, 0% 100%); }
+.s-shard:nth-child(5n)     { clip-path: polygon(0% 34%, 66% 0%, 100% 66%, 34% 100%); }
+
+@keyframes ui-shatter {
+  0% {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) rotate(var(--rot, 0deg)) scale(1.05);
+  }
+}
+
+.s-trans.is-burst .s-shard {
+  animation: ui-shatter 440ms var(--e-in);
+}
+
+/* 墨色帘幕：切屏那一帧的"世界还没接上"由它遮住（淡入淡出，不动布局） */
+@keyframes ui-curtain {
+  0% { opacity: 0; }
+  26% { opacity: 0.62; }
+  100% { opacity: 0; }
+}
+
+.s-trans::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--c-ink-900);
+  opacity: 0;
+  pointer-events: none;
+  animation: ui-curtain 360ms var(--e-out);
+}
+
+/* 冷光斜扫：一条 42% 宽的玻璃高光带，从左侧扫到右侧（只动 transform/opacity） */
+@keyframes ui-scan {
+  0% {
+    opacity: 0;
+    transform: translate3d(-130%, 0, 0) skewX(-12deg);
+  }
+  30% { opacity: 0.85; }
+  100% {
+    opacity: 0;
+    transform: translate3d(320%, 0, 0) skewX(-12deg);
+  }
+}
+
+.s-trans::after {
+  content: "";
+  position: absolute;
+  top: -12%;
+  left: 0;
+  z-index: 2;
+  width: 42%;
+  height: 124%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    var(--t-glass-1) 42%,
+    var(--t-glass-3) 50%,
+    var(--t-glass-1) 58%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  animation: ui-scan 420ms var(--e-out);
+}
+
+/* ============================================================================
+   3. 判定与连击反馈（§5.4）
+   ----------------------------------------------------------------------------
+   .float 的真实 DOM 由 ui.js 生成：`class="float float--perfect|--good|--miss|--neutral"`，
+   并且 ui.js 每帧写 style.left / style.top / style.opacity（620ms 生命周期）。
+   ★ 因此本文件**只用 transform 做弹出**，不碰 opacity —— CSS animation 会压过
+     内联样式，若这里动画 opacity 就会把 ui.js 的淡出/移除逻辑搞坏。
+   ★ 120ms 弹出 + 200ms 淡出："弹出"= ui-float-pop（transform scale，--e-pop）；
+     "淡出"的尾巴由 ui-float-fade 在 **420ms→620ms** 段完成（620ms 与 ui.js
+     的移除时刻一致），两段拼起来就是规范要的 120 + 200。
+   ========================================================================== */
+@keyframes ui-float-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.72);
+    opacity: 0.6;
+  }
+  62% { transform: translate(-50%, -50%) scale(1.06); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes ui-float-fade {
+  0%, 68% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 三档判定各给一个"重量差"：PERFECT/GOOD 用 --e-pop 弹，MISS 用 --e-in 只轻轻一沉。
+   ★ `.float--neutral`（系统提示）刻意**不挂**这套动画：它不该抢判定节奏。 */
+.float--perfect {
+  animation: ui-float-pop 120ms var(--e-pop) both, ui-float-fade 620ms var(--e-out) both;
+}
+
+.float--good {
+  animation: ui-float-pop 120ms var(--e-pop) both, ui-float-fade 620ms var(--e-out) both;
+}
+
+.float--miss {
+  animation: ui-float-pop 120ms var(--e-in) both, ui-float-fade 620ms var(--e-out) both;
+}
+
+/* 连击回弹：#combo.is-pop 的 1.06 回弹关键帧在 hud.css（ui-core 已实现，
+   main.js 只负责 remove/re-add 触发），本文件**不再叠一层动画**（会互相覆盖），
+   只在这里定格时长，防止将来有人把令牌改慢后回弹变"黏"。 */
+#combo.is-pop {
+  animation-duration: 120ms;
+}
+
+/* 连击里程碑全屏闪（§5.4：一次 8% 琥珀）。
+   ★ 触发钩子 `body.is-flare` 目前**没有任何 JS 设置**（main.js 的
+     triggerComboFlare 自己建了一个带内联样式的临时 overlay）。所以这条规则是
+     "就绪但惰性"的：谁拿到 50/100/200 里程碑时给 <body> 加 .is-flare、下一帧
+     移除，就能得到一次符合规范的 8% 琥珀闪（不建 DOM、不动布局）。 */
+@keyframes ui-flare {
+  0% { opacity: 0; }
+  22% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+body.is-flare::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-toast);
+  pointer-events: none;
+  background: color-mix(in srgb, var(--c-amber-300) 8%, transparent);
+  opacity: 0;
+  animation: ui-flare 240ms var(--e-out);
+}
+
+/* ============================================================================
+   4. 模态进场（#overlay 的暂停 / 结算卡）
+   ----------------------------------------------------------------------------
+   切角卡从 scale(.96) + 下移 12px 收到常态，320ms --e-out。
+   ★ 退场**不**动画 display：main.js/shell.js 用 style.display = 'none' 兜底关闭，
+     规范 §3 的 display 语义不动（这里也绝不写 display 属性做过渡）。
+   ★ 顺带修一个层叠上下文问题：screens.css 的评级底衬（.s-res__letter::before，
+     z-index:-1）依赖 .overlay-card 形成层叠上下文；而 screens.css 已经把
+     filter 关成 none、也没给 clip-path。这里补 isolation: isolate（不改变任何
+     视觉，只确保负 z-index 子元素落在卡片内部而不是整屏遮罩之下）。
+   ========================================================================== */
+@keyframes ui-modal-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 暂停页 / 结算页：规范 §5.5 §5.6 指定的两个模态，各自显式一条（便于 grep 与逐屏验收）。
+   0% 是 scale(.96) + 下移 12px，100% 收到常态 —— 320ms（--m-slow）--e-out。 */
+#overlay.is-pause .overlay-card,
+#overlay.is-result .overlay-card {
+  isolation: isolate;
+  animation: ui-modal-in var(--m-slow) var(--e-out);
+}
+
+/* 兜底：main.js 自己把 #overlay 打开并直接写文本（不挂 .is-pause/.is-result）时，
+   也走同一段进场，避免"啪一下蹦出来"。特异性低于上面两条，不会互相打架。 */
+#overlay .overlay-card {
+  isolation: isolate;
+  animation: ui-modal-in var(--m-slow) var(--e-out);
+}
+
+/* 模态背后的遮罩不要闪：只做一次 160ms 的淡入（opacity，不碰 backdrop-filter） */
+@keyframes ui-scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#overlay {
+  animation: ui-scrim-in var(--m-fast) var(--e-out);
+}
+
+/* ============================================================================
+   5. 页面栈切换（#ui-root > section）
+   ----------------------------------------------------------------------------
+   320ms 交叉淡入：进场的 section 淡入 + 轻微上移落位。
+   ★ 只用 opacity / transform，**绝不动 display**（.s-page 的 display:none↔flex
+     由 screens.css 的 .is-active 控制，动画它等于把 QA 的可见性判据搞坏）。
+   ★ #ui-root.is-showing 那层墨底是"交叉"的另一半：全屏页期间 ui-root 铺一层
+     --c-ink-900 做底，进场的页面在它上面淡入 → 不会在 320ms 里透出后面的游戏
+     舞台（is-showing 只在有全屏页时存在，showPlay/showPause/showResults 会移除）。
+   ★ 退场：screens.css 已有 .s-page.is-leaving 的淡出规则，但 shell.js 的
+     activatePage() 会先 hidePagesInstant() 把上一页的 .is-active 摘掉（→ display:none），
+     所以那条退场规则目前是**死代码**。真要"进出都淡"，需要 ui-screens 在
+     activatePage 里先加 .is-leaving 再摘 .is-active；这属于他们的域，本文件不动，
+     已写进交付报告。
+   ========================================================================== */
+#ui-root.is-showing {
+  background: var(--c-ink-900);
+}
+
+@keyframes ui-page-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ui-page-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* 真进场（有 .is-active 的那个 section） */
+#ui-root > section.is-active {
+  animation: ui-page-in var(--m-slow) var(--e-out);
+}
+
+/* 兜底：万一哪天退场不再由 display 兜底（shell.js 改成保留 .is-active），
+   这条会立刻生效，让"出"也有淡出；在当前实现下它不会被匹配到，无副作用。 */
+#ui-root > section.s-page.is-active.is-leaving {
+  animation: ui-page-out var(--m-slow) var(--e-in) both;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   6. 动效偏好降级
+   ----------------------------------------------------------------------------
+   规范 §2「prefers-reduced-motion」：时长全部降到 1ms、禁止无限循环。
+   tokens.css 已把 --m-instant/fast/base/slow/screen 全压到 1ms，因此上面所有用
+   令牌的 transition/animation 会自动变成 1ms；这里只需要处理**写死的时长**
+   （120/440/360/420/620/240ms）与循环动画。
+   ★ 特例（有意为之，写进报告）：屏幕切换在 reduced-motion 下降级成 **120ms
+     纯 opacity 淡入**（规范 §7.1 与任务书都要求"降级为 120ms 淡入淡出"），
+     不再有任何位移/碎片/斜扫。这是唯一一处"不是 1ms"的动效，因为它是转场本身
+     的降级形态，而不是装饰动效。
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  /* 判定字：只保留极短的透明度变化，不弹不缩 */
+  :is(.float--perfect, .float--good, .float--miss) {
+    animation: ui-float-fade 1ms linear both;
+  }
+
+  /* 模态：直接落到终态 */
+  #overlay .overlay-card,
+  #overlay {
+    animation-duration: 1ms;
+  }
+
+  /* 转场：整层不生成视觉（shell.js 在 reducedMotion() 下也直接 return，
+     两道保险）；若将来它改成生成，这里也只剩一次 1ms 的闪 */
+  .s-trans,
+  .s-trans::before,
+  .s-trans::after {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+
+  .s-shard {
+    animation: none;
+    opacity: 0;
+  }
+
+  /* 里程碑闪光：不闪（避免光敏风险），但保留钩子 */
+  body.is-flare::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  /* 页面切换：120ms 纯淡入（转场降级形态，见上方注释） */
+  @keyframes ui-page-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  #ui-root > section.is-active {
+    animation: ui-page-in 120ms linear;
+  }
+
+  /* 按下位移类：全部取消（位移是最容易引起不适的一类） */
+  :is(.c-btn, .c-tab, .s-seg__item, .s-tool, .btn):active,
+  .s-btn:active,
+  .tab:active,
+  .s-track:active,
+  #panel-toggle:active,
+  input[type="file"]:active {
+    transform: none;
+    translate: none;
+  }
+
+  /* 悬停/聚焦仍旧要"看得见"（无障碍），但切换是瞬时的 */
+  :is(.c-btn, .s-btn, .tab, .c-tab, .s-menu__item, .s-track, .s-seg__item, .s-tool,
+      .btn, .s-select__back)::after {
+    transition: none;
+  }
+}
+
+/* 触屏/无悬停设备：hover 不该"粘住"（按下反馈由 :active 承担） */
+@media (hover: none) {
+  :is(.c-btn, .s-btn, .tab, .c-tab, .s-menu__item, .s-track, .s-seg__item, .s-tool,
+      .btn, .s-select__back):hover::after {
+    opacity: 0;
+  }
+}

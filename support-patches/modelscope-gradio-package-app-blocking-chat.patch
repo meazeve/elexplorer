@@ -1,0 +1,20 @@
+--- a/modelscope-gradio-package/app.py
++++ b/modelscope-gradio-package/app.py
+@@ -16,6 +16,7 @@
+ from fastapi import FastAPI, Request
+ from fastapi.responses import JSONResponse, RedirectResponse
+ from fastapi.staticfiles import StaticFiles
++from starlette.concurrency import run_in_threadpool
+ import gradio as gr
+ 
+ import llm_router
+@@ -98,7 +99,8 @@
+             messages.append({"role": "system", "content": "输出必须是合法 JSON 对象（json only）。"})
+     if not any(provider.api_key for provider in ROUTER.providers):
+         return json_error(503, "LLM provider key is not configured")
+-    result = ROUTER.chat(
++    result = await run_in_threadpool(
++        ROUTER.chat,
+         messages=messages,
+         model=payload.get("model"),
+         temperature=payload.get("temperature", 0.8),

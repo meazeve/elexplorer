@@ -1,0 +1,173 @@
+{
+  "items": [
+    {
+      "taskId": 8095563,
+      "status": 3,
+      "created": 1794821417000,
+      "lastModified": 1794821771000,
+      "consumedCredits": 20,
+      "taskType": "text-to-3d",
+      "version": "g1"
+    },
+    {
+      "taskId": 8094634,
+      "status": 3,
+      "created": 1794821173000,
+      "lastModified": 1794821183000,
+      "consumedCredits": 6,
+      "taskType": "animation-retarget"
+    },
+    {
+      "taskId": 8093710,
+      "status": 3,
+      "created": 1794820989000,
+      "lastModified": 1794820997000,
+      "consumedCredits": 6,
+      "taskType": "animation-retarget"
+    },
+    {
+      "taskId": 8091832,
+      "status": 3,
+      "created": 1794820661000,
+      "lastModified": 1794820787000,
+      "consumedCredits": 15,
+      "taskType": "auto-rig"
+    },
+    {
+      "taskId": 8089711,
+      "status": 3,
+      "created": 1794820262000,
+      "lastModified": 1794820583000,
+      "consumedCredits": 20,
+      "taskType": "text-to-3d",
+      "version": "g1"
+    },
+    {
+      "taskId": 8088356,
+      "status": 3,
+      "created": 1794820008000,
+      "lastModified": 1794820013000,
+      "consumedCredits": 6,
+      "taskType": "animation-retarget"
+    },
+    {
+      "taskId": 8087529,
+      "status": 3,
+      "created": 1794819861000,
+      "lastModified": 1794819870000,
+      "consumedCredits": 6,
+      "taskType": "animation-retarget"
+    },
+    {
+      "taskId": 8086097,
+      "status": 4,
+      "created": 1794819607000,
+      "lastModified": 1794819719000,
+      "consumedCredits": 0,
+      "taskType": "auto-rig"
+    },
+    {
+      "taskId": 8080223,
+      "status": 3,
+      "created": 1794818515000,
+      "lastModified": 1794818683000,
+      "consumedCredits": 15,
+      "taskType": "auto-rig"
+    },
+    {
+      "taskId": 8067191,
+      "status": 3,
+      "created": 1794815944000,
+      "lastModified": 1794816233000,
+      "consumedCredits": 20,
+      "taskType": "text-to-3d",
+      "version": "g1"
+    },
+    {
+      "taskId": 8065611,
+      "status": 3,
+      "created": 1794815648000,
+      "lastModified": 1794815931000,
+      "consumedCredits": 20,
+      "taskType": "text-to-3d",
+      "version": "g1"
+    },
+    {
+      "taskId": 8061843,
+      "status": 3,
+      "created": 1794814989000,
+      "lastModified": 1794815002000,
+      "consumedCredits": 6,
+      "taskType": "animation-retarget"
+    },
+    {
+      "taskId": 8061840,
+      "status": 3,
+      "created": 1794814988000,
+      "lastModified": 1794814998000,
+      "consumedCredits": 6,
+      "taskType": "animation-retarget"
+    },
+    {
+      "taskId": 8061836,
+      "status": 3,
+      "created": 1794814987000,
+      "lastModified": 1794814992000,
+      "consumedCredits": 6,
+      "taskType": "animation-retarget"
+    },
+    {
+      "taskId": 8061788,
+      "status": 3,
+      "created": 1794814979000,
+      "lastModified": 1794814989000,
+      "consumedCredits": 6,
+      "taskType": "animation-retarget"
+    },
+    {
+      "taskId": 8061785,
+      "status": 3,
+      "created": 1794814978000,
+      "lastModified": 1794814987000,
+      "consumedCredits": 6,
+      "taskType": "animation-retarget"
+    },
+    {
+      "taskId": 8060830,
+      "status": 4,
+      "created": 1794814788000,
+      "lastModified": 1794814833000,
+      "consumedCredits": 0,
+      "taskType": "auto-rig"
+    },
+    {
+      "taskId": 8060735,
+      "status": 3,
+      "created": 1794814779000,
+      "lastModified": 1794814899000,
+      "consumedCredits": 15,
+      "taskType": "auto-rig"
+    },
+    {
+      "taskId": 8059182,
+      "status": 3,
+      "created": 1794814504000,
+      "lastModified": 1794814791000,
+      "consumedCredits": 20,
+      "taskType": "text-to-3d",
+      "version": "g1"
+    },
+    {
+      "taskId": 8057850,
+      "status": 3,
+      "created": 1794814210000,
+      "lastModified": 1794814550000,
+      "consumedCredits": 20,
+      "taskType": "image-to-3d",
+      "version": "g1"
+    }
+  ],
+  "total": 41,
+  "page": 1,
+  "pageSize": 20
+}

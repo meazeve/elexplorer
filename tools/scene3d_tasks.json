@@ -1,0 +1,762 @@
+[
+  {
+    "id": "_pilot_stele",
+    "note": "pipeline validation pilot (not part of the 20 scene components)",
+    "sourceImage": "assets/concept/stele_ref_v1.png",
+    "imageUrl": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5PWDQKTKX72AABAAAAABA8.png",
+    "taskId": "8247241",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 30000,
+      "customSize": 2200,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/_pilot_stele.glb",
+    "glbMB": 6.86,
+    "glbInfo": {
+      "vertices": 21863,
+      "meshes": 1,
+      "materials": 1,
+      "textures": 3,
+      "skins": 0,
+      "animations": 0
+    },
+    "render": {
+      "tris": 31152,
+      "texSizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "bboxSize": [
+        1.506,
+        2.997,
+        1.357
+      ],
+      "ground": {
+        "minY": -1.5,
+        "maxY": 1.5,
+        "verts": 21863,
+        "vertsAtY0": 98,
+        "bboxMinY": -1.5
+      },
+      "flat": {
+        "upTriangles": 1288,
+        "flatTriangles": 0,
+        "flatRadiusP50": 0,
+        "flatRadiusP95": 0,
+        "flatRadiusMax": 0
+      }
+    },
+    "previews": [
+      "models\\scene_components\\_preview\\preview_pilot_stele_front.png",
+      "models\\scene_components\\_preview\\preview_pilot_stele_3q.png",
+      "models\\scene_components\\_preview\\preview_pilot_stele_side.png"
+    ],
+    "consoleErrors": [],
+    "shotcheck": {
+      "front": {
+        "coverage": 0.5455,
+        "obj_mean_lum": 27.5,
+        "dark_frac": 0.0,
+        "blown_frac": 0.0,
+        "cyan_frac": 0.9425,
+        "edge_density": 1.09,
+        "distinct_colors": 85
+      },
+      "3q": {
+        "coverage": 0.4972,
+        "obj_mean_lum": 33.8,
+        "dark_frac": 0.0,
+        "blown_frac": 0.0,
+        "cyan_frac": 0.9675,
+        "edge_density": 0.92,
+        "distinct_colors": 79
+      },
+      "side": {
+        "coverage": 0.453,
+        "obj_mean_lum": 41.3,
+        "dark_frac": 0.0005,
+        "blown_frac": 0.0,
+        "cyan_frac": 0.9161,
+        "edge_density": 2.66,
+        "distinct_colors": 71
+      }
+    },
+    "verdict": "PASS (metric-based)",
+    "verdictNote": "Single mesh/material, coverage 0.45-0.55 (framed, not empty), dark_frac ~0 (no black blob), 3 textures 2048px, no console errors. NOTE: this agent cannot visually see images (read_image returns an omitted placeholder in this harness), so acceptance is based on quantitative proxies + Blender-free three.js measure, not human eyeballing.",
+    "balanceBefore": 1428,
+    "balanceAt058AfterCompletion": 1268,
+    "recordedAt": "2026-11-18T07:53:36+0800"
+  },
+  {
+    "id": "_billing_note",
+    "observations": [
+      "2026-11-18 00:31 balance 1428 (start)",
+      "2026-11-18 00:58 balance 1268 after pilot 8247241 completed",
+      "2026-11-18 07:41 balance 1216 (52 unexplained by any task of mine; no record in gen3d_tasks.json in that window)",
+      "2026-11-18 07:52 d4 submit 1216->1196, d1 submit 1196->1176 (20 each at submit time)",
+      "2026-11-18 08:05 balance 1163 after both completed; then 1137, 1111 (async settlement)",
+      "2026-11-18 08:16 a2/b1/c1 submits: 20 each (1111->1051)",
+      "2026-11-18 08:21 balance 1012 after the three completed (39 settled)"
+    ],
+    "conclusion": "Per-task credit cost cannot be isolated via the API: submission charges a flat 20 credits and the real cost settles asynchronously in batches with no per-task cost field. Observed aggregate for 6 tasks (pilot, d4, d1, a2, b1, c1) is 1428-1012 = 416 credits, i.e. roughly 70/item, but the pilot alone measurably cost ~160 by the 00:58 reading. Planning band: ~100-160 credits per low-spec (15000 face) item; higher faceCount/customSize almost certainly costs more."
+  },
+  {
+    "name": "s1_island_tall",
+    "id": "s1_island_tall",
+    "taskId": "8260816",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 70000,
+      "customSize": 4800,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/s1_island_tall.glb",
+    "glbMB": 13.29,
+    "bytes": 13930360,
+    "verts": 58090,
+    "tris": 74246,
+    "bboxSize": [
+      7.298,
+      12.0,
+      7.649
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_s1_island_tall_3q.png",
+      "models/scene_components/_preview/preview_s1_island_tall_side.png",
+      "models/scene_components/_preview/preview_s1_island_tall_top.png"
+    ],
+    "verdict": "pass",
+    "note": "倒锥朝下方向正确(无需翻转)；平顶盘在Y∈[4.80,5.40]含27,168顶点，顶盘半径3.847(直径7.694)；Y∈[5.40,6.0]还有凸边，最高点Y=6.0；水平居中。归一化 scale=7.5/3.847=1.949。结论已发 assembly。",
+    "createdAt": "2026-11-18",
+    "faceCount": 70000,
+    "customSize": 4800
+  },
+  {
+    "name": "a1_bookshelf_corridor",
+    "id": "a1_bookshelf_corridor",
+    "taskId": "8260952",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 25000,
+      "customSize": 4000,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/a1_bookshelf_corridor.glb",
+    "glbMB": 10.32,
+    "bytes": 10819024,
+    "verts": 30899,
+    "tris": 29762,
+    "bboxSize": [
+      1.265,
+      2.4,
+      1.054
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_a1_bookshelf_corridor_3q.png",
+      "models/scene_components/_preview/preview_a1_bookshelf_corridor_front.png",
+      "models/scene_components/_preview/preview_a1_bookshelf_corridor_side.png"
+    ],
+    "verdict": "pass",
+    "note": "首次 8260929 status=4 失败(20 credits 已退回)，重试 8260952 成功。29,762面=计划50000的59.5%。",
+    "createdAt": "2026-11-18",
+    "faceCount": 25000,
+    "customSize": 4000
+  },
+  {
+    "name": "a2_giant_metronome",
+    "id": "a2_giant_metronome",
+    "taskId": "8263239",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 25000,
+      "customSize": 4500,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/a2_giant_metronome.glb",
+    "glbMB": 8.21,
+    "bytes": 8613404,
+    "verts": 21266,
+    "tris": 30640,
+    "bboxSize": [
+      0.123,
+      0.28,
+      0.117
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_a2_giant_metronome_3q.png",
+      "models/scene_components/_preview/preview_a2_giant_metronome_front.png",
+      "models/scene_components/_preview/preview_a2_giant_metronome_side.png"
+    ],
+    "verdict": "pass-with-defect",
+    "note": "v2 regeneration (25000/4500). Vertices 11,369->21,266 and tris 14,818->30,640, BUT bbox identical: 0.123x0.280x0.117 (v1 0.128x0.280x0.117). Conclusion: customSize does NOT control absolute scale in Lux3D G1 image-to-3D (s1 cs4800 -> 12.0 tall; s3 cs3600 -> 0.346 tall; a2 cs4500 -> 0.28 tall). Texel density unchanged (same 0.28m size, same 2048px map => ~379 px/m after the 19.29x scale-up to 5.4m). Regeneration bought geometry detail only. Lead decision: use v2 with the existing 19.29x normalization, no further spend.",
+    "createdAt": "2026-11-18",
+    "faceCount": 15000,
+    "customSize": 2800,
+    "supersedes": "8260652"
+  },
+  {
+    "name": "b1_wooden_stage",
+    "id": "b1_wooden_stage",
+    "taskId": "8260655",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 5000,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/b1_wooden_stage.glb",
+    "glbMB": 9.58,
+    "bytes": 10040896,
+    "verts": 18060,
+    "tris": 17574,
+    "bboxSize": [
+      3.0,
+      1.923,
+      2.948
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_b1_wooden_stage_3q.png",
+      "models/scene_components/_preview/preview_b1_wooden_stage_front.png",
+      "models/scene_components/_preview/preview_b1_wooden_stage_top.png"
+    ],
+    "verdict": "pass",
+    "note": "17,574面=计划55000的32%(Lead 批准低配)。",
+    "createdAt": "2026-11-18",
+    "faceCount": 15000,
+    "customSize": 5000
+  },
+  {
+    "name": "b2_drum_kit",
+    "id": "b2_drum_kit",
+    "taskId": "8260947",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 20000,
+      "customSize": 1800,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/b2_drum_kit.glb",
+    "glbMB": 12.31,
+    "bytes": 12905164,
+    "verts": 21926,
+    "tris": 21514,
+    "bboxSize": [
+      1.4,
+      1.041,
+      1.006
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_b2_drum_kit_3q.png",
+      "models/scene_components/_preview/preview_b2_drum_kit_front.png",
+      "models/scene_components/_preview/preview_b2_drum_kit_side.png"
+    ],
+    "verdict": "pass",
+    "note": "21,514面=计划35000的61%。edge_density 7.70 为全批最高(细节最丰富)。",
+    "createdAt": "2026-11-18",
+    "faceCount": 20000,
+    "customSize": 1800
+  },
+  {
+    "name": "c1_bar_counter",
+    "id": "c1_bar_counter",
+    "taskId": "8260658",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 5000,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/c1_bar_counter.glb",
+    "glbMB": 8.4,
+    "bytes": 8804132,
+    "verts": 15729,
+    "tris": 16474,
+    "bboxSize": [
+      2.4,
+      2.021,
+      2.365
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_c1_bar_counter_3q.png",
+      "models/scene_components/_preview/preview_c1_bar_counter_front.png",
+      "models/scene_components/_preview/preview_c1_bar_counter_side.png"
+    ],
+    "verdict": "pass",
+    "note": "16,474面=计划45000的37%(Lead 批准低配)。",
+    "createdAt": "2026-11-18",
+    "faceCount": 15000,
+    "customSize": 5000
+  },
+  {
+    "name": "c3_vinyl_wall",
+    "id": "c3_vinyl_wall",
+    "taskId": "8260955",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 20000,
+      "customSize": 3500,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/c3_vinyl_wall.glb",
+    "glbMB": 7.83,
+    "bytes": 8208516,
+    "verts": 16788,
+    "tris": 15714,
+    "bboxSize": [
+      0.7,
+      0.79,
+      0.491
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_c3_vinyl_wall_3q.png",
+      "models/scene_components/_preview/preview_c3_vinyl_wall_front.png",
+      "models/scene_components/_preview/preview_c3_vinyl_wall_side.png"
+    ],
+    "verdict": "pass",
+    "note": "15,714面=计划30000的52%。distinct_colors 241(唱片纹样最丰富)。",
+    "createdAt": "2026-11-18",
+    "faceCount": 20000,
+    "customSize": 3500
+  },
+  {
+    "name": "d1_marble_ring_stage",
+    "id": "d1_marble_ring_stage",
+    "taskId": "8260346",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 50000,
+      "customSize": 9000,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/d1_marble_ring_stage.glb",
+    "glbMB": 15.52,
+    "bytes": 16274632,
+    "verts": 77307,
+    "tris": 76700,
+    "bboxSize": [
+      3.0,
+      1.359,
+      2.985
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_d1_marble_ring_stage_3q.png",
+      "models/scene_components/_preview/preview_d1_marble_ring_stage_front.png",
+      "models/scene_components/_preview/preview_d1_marble_ring_stage_side.png",
+      "models/scene_components/_preview/preview_d1_marble_ring_stage_top.png"
+    ],
+    "verdict": "pass",
+    "note": "高规格探针。76,700面=计划80000的96%。2D 为 art2d pad 前版本，Lead 裁定不重跑(几何等价)。",
+    "createdAt": "2026-11-18",
+    "faceCount": 50000,
+    "customSize": 9000
+  },
+  {
+    "name": "d2_harp_arch",
+    "id": "d2_harp_arch",
+    "taskId": "8260868",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 25000,
+      "customSize": 6000,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/d2_harp_arch.glb",
+    "glbMB": 12.31,
+    "bytes": 12910500,
+    "verts": 29763,
+    "tris": 33048,
+    "bboxSize": [
+      1.375,
+      1.8,
+      0.486
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_d2_harp_arch_3q.png",
+      "models/scene_components/_preview/preview_d2_harp_arch_front.png",
+      "models/scene_components/_preview/preview_d2_harp_arch_side.png"
+    ],
+    "verdict": "pass",
+    "note": "33,048面=计划50000的66%。长宽比3.7属拱门薄片造型，Lead 裁定豁免不重生成。",
+    "createdAt": "2026-11-18",
+    "faceCount": 25000,
+    "customSize": 6000
+  },
+  {
+    "name": "d4_grand_piano",
+    "id": "d4_grand_piano",
+    "taskId": "8260343",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 2400,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/d4_grand_piano.glb",
+    "glbMB": 8.21,
+    "bytes": 8611872,
+    "verts": 14246,
+    "tris": 12936,
+    "bboxSize": [
+      1.8,
+      2.084,
+      2.07
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_d4_grand_piano_3q.png",
+      "models/scene_components/_preview/preview_d4_grand_piano_front.png",
+      "models/scene_components/_preview/preview_d4_grand_piano_top.png"
+    ],
+    "verdict": "pass",
+    "note": "低规格探针。12,936面=计划40000的32%(Lead 批准低配)。2D 为 art2d pad 前版本，Lead 裁定不重跑。",
+    "createdAt": "2026-11-18",
+    "faceCount": 15000,
+    "customSize": 2400
+  },
+  {
+    "name": "s4_staff_path",
+    "id": "s4_staff_path",
+    "taskId": "8262287",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 1200,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/s4_staff_path.glb",
+    "glbMB": 7.04,
+    "bytes": 7381508,
+    "verts": 9837,
+    "tris": 11984,
+    "bboxSize": [
+      1.2,
+      1.645,
+      1.913
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_s4_staff_path_3q.png",
+      "models/scene_components/_preview/preview_s4_staff_path_front.png",
+      "models/scene_components/_preview/preview_s4_staff_path_top.png"
+    ],
+    "verdict": "pass",
+    "note": "五线谱光路，四岛共用。薄片状(高1.645)，水平居中。"
+  },
+  {
+    "name": "s2_island_mid",
+    "id": "s2_island_mid",
+    "taskId": "8262290",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 30000,
+      "customSize": 4200,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/s2_island_mid.glb",
+    "glbMB": 12.57,
+    "bytes": 13176328,
+    "verts": 36079,
+    "tris": 32012,
+    "bboxSize": [
+      1.2,
+      0.918,
+      1.213
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_s2_island_mid_3q.png",
+      "models/scene_components/_preview/preview_s2_island_mid_side.png"
+    ],
+    "verdict": "pass",
+    "note": "中号基岩。⚠️绝对尺寸仅0.912高，与s1(12.0)差13倍，assembly须按顶盘半径归一化，不可沿用s1的scale。"
+  },
+  {
+    "name": "s3_island_flat",
+    "id": "s3_island_flat",
+    "taskId": "8262295",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 30000,
+      "customSize": 3600,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/s3_island_flat.glb",
+    "glbMB": 11.69,
+    "bytes": 12254220,
+    "verts": 32954,
+    "tris": 35870,
+    "bboxSize": [
+      1.2,
+      0.347,
+      1.196
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_s3_island_flat_3q.png",
+      "models/scene_components/_preview/preview_s3_island_flat_side.png"
+    ],
+    "verdict": "pass",
+    "note": "扁平基岩。⚠️仅0.346高(最扁)，同样须独立归一化。"
+  },
+  {
+    "name": "b3_graffiti_wall",
+    "id": "b3_graffiti_wall",
+    "taskId": "8262321",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 20000,
+      "customSize": 4500,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/b3_graffiti_wall.glb",
+    "glbMB": 11.1,
+    "bytes": 11638752,
+    "verts": 13330,
+    "tris": 17070,
+    "bboxSize": [
+      1.8,
+      1.409,
+      0.206
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_b3_graffiti_wall_3q.png",
+      "models/scene_components/_preview/preview_b3_graffiti_wall_front.png"
+    ],
+    "verdict": "pass",
+    "note": "B岛主视觉墙，薄板(0.2厚)尺寸1.8×1.409。"
+  },
+  {
+    "name": "b4_dj_console",
+    "id": "b4_dj_console",
+    "taskId": "8262326",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 20000,
+      "customSize": 1600,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/b4_dj_console.glb",
+    "glbMB": 9.38,
+    "bytes": 9835344,
+    "verts": 14735,
+    "tris": 18476,
+    "bboxSize": [
+      0.75,
+      0.164,
+      0.398
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_b4_dj_console_3q.png",
+      "models/scene_components/_preview/preview_b4_dj_console_front.png"
+    ],
+    "verdict": "pass",
+    "note": "B岛打歌台，扁平控制台(0.164高)。distinct_colors 198，细节丰富。"
+  },
+  {
+    "name": "d3_metronome_tower",
+    "id": "d3_metronome_tower",
+    "taskId": "8262667",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 30000,
+      "customSize": 6000,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/d3_metronome_tower.glb",
+    "glbMB": 8.7,
+    "bytes": 9121032,
+    "verts": 17110,
+    "tris": 26360,
+    "bboxSize": [
+      0.796,
+      3.5,
+      0.801
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_d3_metronome_tower_3q.png",
+      "models/scene_components/_preview/preview_d3_metronome_tower_side.png"
+    ],
+    "verdict": "pass",
+    "note": "D岛能量塔，细高(0.796宽×3.5高)。edge_density 9.1为全批最高。"
+  },
+  {
+    "name": "c2_record_player",
+    "id": "c2_record_player",
+    "taskId": "8262671",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 1200,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/c2_record_player.glb",
+    "glbMB": 7.23,
+    "bytes": 7583232,
+    "verts": 10705,
+    "tris": 13398,
+    "bboxSize": [
+      0.45,
+      0.168,
+      0.403
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_c2_record_player_3q.png",
+      "models/scene_components/_preview/preview_c2_record_player_front.png"
+    ],
+    "verdict": "pass",
+    "note": "C岛解密唱机，扁平(0.168高)。"
+  },
+  {
+    "name": "a3_score_sheet",
+    "id": "a3_score_sheet",
+    "taskId": "8273755",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 20000,
+      "customSize": 900,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/a3_score_sheet.glb",
+    "glbMB": 5.3,
+    "bytes": 5556996,
+    "verts": 5660,
+    "tris": 10026,
+    "bboxSize": [
+      0.6,
+      0.519,
+      0.603
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_a3_score_sheet_3q.png",
+      "models/scene_components/_preview/preview_a3_score_sheet_closeup.png",
+      "models/scene_components/_preview/preview_a3_score_sheet_front.png"
+    ],
+    "verdict": "pass",
+    "note": "v2 regeneration (20000/900). Tris 4,098 -> 10026 (+145%), vertices 2,681 -> 5660 (+111%), exceeding the 8,000-tris acceptance target. bbox essentially unchanged: [0.6, 0.519, 0.603] (v1 0.6x0.513x0.604) - confirms again that customSize does not drive absolute size. 2048px textures, no console errors, glow metrics improved (3q glow 17.78 -> 16.29 at same framing, closeup glow 19.84).",
+    "supersedes": "8262950"
+  },
+  {
+    "name": "a4_reading_desk",
+    "id": "a4_reading_desk",
+    "taskId": "8262960",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 18000,
+      "customSize": 1500,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/a4_reading_desk.glb",
+    "glbMB": 8.17,
+    "bytes": 8562120,
+    "verts": 12614,
+    "tris": 16506,
+    "bboxSize": [
+      1.2,
+      1.091,
+      0.674
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_a4_reading_desk_3q.png",
+      "models/scene_components/_preview/preview_a4_reading_desk_front.png"
+    ],
+    "verdict": "pass",
+    "note": "A岛读者书桌/烛台，1.2×1.088×0.674，distinct_colors 191。"
+  },
+  {
+    "name": "c4_tavern_chair",
+    "id": "c4_tavern_chair",
+    "taskId": "8262966",
+    "kind": "image-to-3d",
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 1000,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/c4_tavern_chair.glb",
+    "glbMB": 7.8,
+    "bytes": 8181100,
+    "verts": 10491,
+    "tris": 14208,
+    "bboxSize": [
+      0.441,
+      0.9,
+      0.505
+    ],
+    "previews": [
+      "models/scene_components/_preview/preview_c4_tavern_chair_3q.png",
+      "models/scene_components/_preview/preview_c4_tavern_chair_front.png"
+    ],
+    "verdict": "pass",
+    "note": "C岛餐椅(3实例)，0.441×0.9×0.505，颜色数39(材质偏单一，木椅属正常)。"
+  },
+  {
+    "name": "a2_giant_metronome__v1",
+    "id": "a2_giant_metronome__v1",
+    "taskId": "8260652",
+    "kind": "image-to-3d",
+    "superseded_by": "8263239",
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 2800,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/a2_giant_metronome.glb (OVERWRITTEN by v2; v1 bytes no longer on disk)",
+    "glbMB": 7.49,
+    "bytes": 7849836,
+    "verts": 11369,
+    "tris": 14818,
+    "bboxSize": [
+      0.128,
+      0.28,
+      0.117
+    ],
+    "verdict": "superseded",
+    "note": "v1 of a2_giant_metronome. Bounding box 0.128 x 0.280 x 0.117 (~10x smaller than sibling props); assembly had scaled it 19.29x. Regenerated as v2 (taskId 8263239) to try to fix the small absolute size; file was overwritten during download, so only these measured stats remain. Kept for audit trail per Lead instruction."
+  },
+  {
+    "name": "a3_score_sheet__v1",
+    "id": "a3_score_sheet__v1",
+    "taskId": "8262950",
+    "kind": "image-to-3d",
+    "superseded_by": "8273755",
+    "params": {
+      "version": "G1",
+      "faceCount": 10000,
+      "customSize": 900,
+      "enablePbr": false
+    },
+    "glb": "models/scene_components/a3_score_sheet.glb (OVERWRITTEN by v2; v1 bytes no longer on disk)",
+    "glbMB": 5.61,
+    "bytes": 5742656,
+    "verts": 2681,
+    "tris": 4098,
+    "bboxSize": [
+      0.6,
+      0.513,
+      0.604
+    ],
+    "verdict": "superseded",
+    "note": "v1 of a3_score_sheet: only 4,098 tris (41% of the 10,000 requested) - lowest in the batch. Regenerated as v2 (taskId 8273755, 20000 faces) because it is a close-up hero prop instantiated 3x on island A. Kept for audit trail; v1 GLB bytes were overwritten on disk."
+  }
+]

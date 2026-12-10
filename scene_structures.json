@@ -1,0 +1,40 @@
+{
+  "locations": [
+    {
+      "id": "10_world_ruins_stage",
+      "theme": "Ancient Technological Ruins",
+      "key_assets": ["Crumbling concrete pillars", "Floating mechanical platforms", "Overgrown neon circuitry", "Holographic fragments"],
+      "interactive_elements": ["Beat-responsive energy gates", "Timed platform sequences", "Rhythm-synced environmental decay triggers"]
+    },
+    {
+      "id": "11_library_of_lost_sound",
+      "theme": "Archive of Echoes",
+      "key_assets": ["Massive sound-absorbing shelves", "Levitating music scores", "Resonating crystal lanterns", "Archival reading desks"],
+      "interactive_elements": ["Sound frequency-matching puzzles", "Rhythm-based book retrieval", "Auditory-visual sync platformers"]
+    },
+    {
+      "id": "12_street_corner_stage",
+      "theme": "Cyber-Urban Jazz",
+      "key_assets": ["Neon-lit street signs", "Holographic street performers", "Modular pavement platforms", "Rain-slicked interactive surfaces"],
+      "interactive_elements": ["Beat-synchronized traffic patterns", "Rhythm-based NPC interactions", "Environmental music mixing consoles"]
+    },
+    {
+      "id": "13_echo_tavern",
+      "theme": "Subterranean Harmonic Hub",
+      "key_assets": ["Drip-based percussive instruments", "Warm amber glowing bar", "Resonating brass pipes", "Floating seating pods"],
+      "interactive_elements": ["Liquid-rhythm percussion puzzles", "Musical dialogue choice branching", "Beat-sync bar counter movement"]
+    },
+    {
+      "id": "14_first_stage_finale",
+      "theme": "Climax of Resonance",
+      "key_assets": ["Cascading light pillars", "Stage-spanning platforms", "Amplifier-inspired structural centerpieces", "Floating note-shaped debris"],
+      "interactive_elements": ["Rhythm-peak event sequences", "Complex multi-layered platform timing", "Sonic energy flow puzzles"]
+    },
+    {
+      "id": "15_world_map",
+      "theme": "Navigator's Constellation",
+      "key_assets": ["Stylized floating world map", "Constellation-based node markers", "Connecting light paths", "Interactive region zoom-in widgets"],
+      "interactive_elements": ["Node selection rhythm triggers", "Map-travel tempo adjustment", "Region-specific audio atmosphere switching"]
+    }
+  ]
+}

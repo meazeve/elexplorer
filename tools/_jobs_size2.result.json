@@ -1,0 +1,46 @@
+[
+  {
+    "file": "_sz_3072x1024.png",
+    "ok": false,
+    "error": "HTTP 400 无 task_id: {\"errors\":{\"message\":\"width must be integer in [64,2048]\"},\"request_id\":\"134835df-7c21-4375-82cc-343e43dd85be\"}",
+    "submit_failed": true
+  },
+  {
+    "file": "_sz_2560x1024.png",
+    "ok": false,
+    "error": "HTTP 400 无 task_id: {\"errors\":{\"message\":\"width must be integer in [64,2048]\"},\"request_id\":\"14b3258d-0f7f-4e4c-9d78-7679a6e644ad\"}",
+    "submit_failed": true
+  },
+  {
+    "file": "_sz_2048x1536.png",
+    "out": "assets\\concept\\_wip\\_sz_2048x1536.png",
+    "ok": true,
+    "model": "Tongyi-MAI/Z-Image-Turbo",
+    "size": "2048x1536",
+    "seed": 11,
+    "steps": null,
+    "guidance": null,
+    "negative": "",
+    "prompt": "a single smooth matte grey sphere on plain white background",
+    "task_id": "7f8f0d06-e34e-40ce-9f06-ddb12a5ea798",
+    "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/d7f9f778-7858-4fb5-95c6-8db068049ba1.png",
+    "elapsed_s": 23.9,
+    "note": "size probe"
+  },
+  {
+    "file": "_sz_1024x1536.png",
+    "out": "assets\\concept\\_wip\\_sz_1024x1536.png",
+    "ok": true,
+    "model": "Tongyi-MAI/Z-Image-Turbo",
+    "size": "1024x1536",
+    "seed": 11,
+    "steps": null,
+    "guidance": null,
+    "negative": "",
+    "prompt": "a single smooth matte grey sphere on plain white background",
+    "task_id": "90beb2aa-41d9-4775-b70c-5c0bbf0984cb",
+    "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/af20db8d-c6d2-494f-8f89-ff21491933db.png",
+    "elapsed_s": 46.7,
+    "note": "size probe"
+  }
+]

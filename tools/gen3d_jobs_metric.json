@@ -1,0 +1,83 @@
+[
+ {
+  "name": "stele",
+  "model": "models/blockout/stele.glb",
+  "shots": [
+   {
+    "tag": "front_m",
+    "az": 180,
+    "el": 12,
+    "dist": 1.95,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   },
+   {
+    "tag": "back_m",
+    "az": 0,
+    "el": 12,
+    "dist": 1.95,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   },
+   {
+    "tag": "3q_m",
+    "az": 140,
+    "el": 18,
+    "dist": 1.95,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ },
+ {
+  "name": "stele_b",
+  "model": "models/blockout/stele_b.glb",
+  "shots": [
+   {
+    "tag": "front_m",
+    "az": 180,
+    "el": 12,
+    "dist": 1.95,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   },
+   {
+    "tag": "back_m",
+    "az": 0,
+    "el": 12,
+    "dist": 1.95,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ },
+ {
+  "name": "island",
+  "model": "models/island/island_platform.glb",
+  "shots": [
+   {
+    "tag": "iso_m",
+    "az": 135,
+    "el": 26,
+    "dist": 1.9,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   },
+   {
+    "tag": "top_m",
+    "az": 180,
+    "el": 80,
+    "dist": 1.85,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ }
+]

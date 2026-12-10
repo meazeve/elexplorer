@@ -1,0 +1,92 @@
+[
+ {
+  "name": "island_ai_top30",
+  "model": "models/generated/cand_ai_top30.glb",
+  "shots": [
+   {
+    "tag": "top30_iso",
+    "az": 135,
+    "el": 26,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "top30_side",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "top30_top",
+    "az": 180,
+    "el": 80,
+    "dist": 1.85,
+    "bg": "dark"
+   },
+   {
+    "tag": "top30_iso_m",
+    "az": 135,
+    "el": 26,
+    "dist": 1.9,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   },
+   {
+    "tag": "top30_top_m",
+    "az": 180,
+    "el": 80,
+    "dist": 1.85,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ },
+ {
+  "name": "island_ai_top45",
+  "model": "models/generated/cand_ai_top45.glb",
+  "shots": [
+   {
+    "tag": "top45_iso",
+    "az": 135,
+    "el": 26,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "top45_side",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "top45_top",
+    "az": 180,
+    "el": 80,
+    "dist": 1.85,
+    "bg": "dark"
+   },
+   {
+    "tag": "top45_iso_m",
+    "az": 135,
+    "el": 26,
+    "dist": 1.9,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   },
+   {
+    "tag": "top45_top_m",
+    "az": 180,
+    "el": 80,
+    "dist": 1.85,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ }
+]

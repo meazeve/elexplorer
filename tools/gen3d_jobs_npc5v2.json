@@ -1,0 +1,22 @@
+[
+ {
+  "name": "npc5_v2",
+  "model": "models/generated/npc5_idle_v2.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 6,
+    "dist": 2.0,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 14,
+    "dist": 2.0,
+    "bg": "dark"
+   }
+  ]
+ }
+]

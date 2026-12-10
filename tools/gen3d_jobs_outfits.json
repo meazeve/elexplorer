@@ -1,0 +1,62 @@
+[
+ {
+  "name": "outfit_luxi",
+  "model": "models/generated/graft_luxi_outfit.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 8,
+    "dist": 2.3,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 14,
+    "dist": 2.3,
+    "bg": "dark"
+   }
+  ]
+ },
+ {
+  "name": "outfit_aliu",
+  "model": "models/generated/graft_aliu_outfit.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 8,
+    "dist": 2.3,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 14,
+    "dist": 2.3,
+    "bg": "dark"
+   }
+  ]
+ },
+ {
+  "name": "outfit_lingyue",
+  "model": "models/generated/graft_lingyue_outfit.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 8,
+    "dist": 2.3,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 14,
+    "dist": 2.3,
+    "bg": "dark"
+   }
+  ]
+ }
+]

@@ -1,0 +1,734 @@
+{
+ "generated_at": "2026-11-17T21:55:54+0800",
+ "channel": "ModelScope 异步任务接口 + Tongyi-MAI/Z-Image-Turbo",
+ "key_fp_sha256_8": "252f50cf",
+ "note": "本文件不含全文 key；key_fp 是 sha256(api_key) 前 8 位，可用于核对是哪把令牌。",
+ "total_jobs": 14,
+ "elapsed_s": 2545.0,
+ "ok": 19,
+ "submit_http_code_histogram": {
+  "200": 23
+ },
+ "items": [
+  {
+   "name": "ui2_judge_perfect_v1",
+   "group": "judge",
+   "out": "assets/ui2/raw/ui2_judge_perfect_v1.png",
+   "size": "1024x256",
+   "target": [
+    640,
+    160
+   ],
+   "seed": 12008,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "宽幅横排 UI 文字素材：纯白 #ffffff 背景上只有一个英文单词 PERFECT，全部大写，拼写严格为 P E R F E C T 七个字母，字母间距均匀，粗体无衬线字形，笔画粗壮转折清晰，字高约占横幅高度 62%，水平垂直居中；字形为玻璃水晶质感：笔画内部是琥珀金 #ffc46b 到 #ffe7c4 的发光渐变，笔画边缘一线冷白高光与细折面，字整体微微发亮。整张图只有这一个单词，不要第二个单词、不要中文、不要数字、不要副标题、不要装饰条、不要边框、不要卡片底、不要投影。",
+   "negative": "拼写错误,变形字母,缺笔画,多余字母,小写字母,第二个单词,句子,中文,数字,水印,签名,副标题,装饰条,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,多行",
+   "hue_target_deg": 36,
+   "expect_text": "PERFECT",
+   "expect_letters": 7,
+   "purpose": "判定字 PERFECT（琥珀白，判定线正上方 72px 弹出 120ms）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "81bea3f1-2784-465b-bf19-b593942e3008",
+     "poll_status": "DONE",
+     "poll_s": 40.7,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "a4d5c89f71c4",
+     "kind": "url",
+     "bytes": 212634
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/682e4b93-2d61-4a55-a56b-b30d7f4c0130.png",
+   "elapsed_s": 41.5
+  },
+  {
+   "name": "ui2_note_tap_amber_v1",
+   "group": "note",
+   "out": "assets/ui2/raw/ui2_note_tap_amber_v1.png",
+   "size": "1024x1024",
+   "target": [
+    256,
+    256
+   ],
+   "seed": 12001,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "节奏音游的单点音符图标（tap note）：一枚多面水晶宝石切面的圆盘，八边切面，顶面有冷白高光折面，内部有琥珀金 #ffc46b 自发光并把切面边缘照成薄亮的一线，深压色 #f5a63f 收在切面根部，另外有一道水平的冷白高光斜带横过盘面，整体像打磨过的琉璃。只有一个主体，正面平视，纯白 #ffffff 背景，主体居中约占画面 62%，四周留白，不要投影、不要文字、不要卡片底、不要圆角矩形底、不要边框。",
+   "negative": "阴影,投影,地面阴影,倒影,多个物体,重复主体,文字,字母,数字,水印,签名,人物,手,写实照片,3D 透视,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,卡片底,圆角矩形底,按钮",
+   "hue_target_deg": 36,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "单点音符皮肤·琥珀（玩家/世界语义，4 键音游主轨）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "30f4e9cc-c465-4f54-881a-c8c289d4a134",
+     "poll_status": "DONE",
+     "poll_s": 208.2,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "505d29ee3552",
+     "kind": "url",
+     "bytes": 477240
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/479489e7-f62c-43fb-9f1c-7c324a9cb74c.png",
+   "elapsed_s": 209.0
+  },
+  {
+   "name": "ui2_note_tap_mint_v1",
+   "group": "note",
+   "out": "assets/ui2/raw/ui2_note_tap_mint_v1.png",
+   "size": "512x512",
+   "target": [
+    256,
+    256
+   ],
+   "seed": 12002,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "节奏音游的单点音符图标（tap note）：一枚多面水晶宝石切面的圆盘，八边切面，顶面有冷白高光折面，内部有薄荷青 #58e6d9 自发光并把切面边缘照成薄亮的一线，深压色 #16897f 收在切面根部，另外有一道水平的冷白高光斜带横过盘面，整体像打磨过的琉璃。只有一个主体，正面平视，纯白 #ffffff 背景，主体居中约占画面 62%，四周留白，不要投影、不要文字、不要卡片底、不要圆角矩形底、不要边框。",
+   "negative": "阴影,投影,地面阴影,倒影,多个物体,重复主体,文字,字母,数字,水印,签名,人物,手,写实照片,3D 透视,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,卡片底,圆角矩形底,按钮",
+   "hue_target_deg": 174,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "单点音符皮肤·薄荷（律析/系统语义，用于 2 轨或特殊谱面）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "968d647e-a08a-4537-8c45-31e1e31b2c83",
+     "poll_status": "DONE",
+     "poll_s": 40.1,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "7b4bfcb698c9",
+     "kind": "url",
+     "bytes": 140463
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/6fa82ee8-9eb3-4ed7-9906-4e946440da3c.png",
+   "elapsed_s": 41.0
+  },
+  {
+   "name": "ui2_note_tap_violet_v1",
+   "group": "note",
+   "out": "assets/ui2/raw/ui2_note_tap_violet_v1.png",
+   "size": "512x512",
+   "target": [
+    256,
+    256
+   ],
+   "seed": 12003,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "节奏音游的单点音符图标（tap note）：一枚多面水晶宝石切面的圆盘，八边切面，顶面有冷白高光折面，内部有紫水晶色 #a98cff 自发光并把切面边缘照成薄亮的一线，深压色 #5b3fa8 收在切面根部，另外有一道水平的冷白高光斜带横过盘面，整体像打磨过的琉璃。只有一个主体，正面平视，纯白 #ffffff 背景，主体居中约占画面 62%，四周留白，不要投影、不要文字、不要卡片底、不要圆角矩形底、不要边框。",
+   "negative": "阴影,投影,地面阴影,倒影,多个物体,重复主体,文字,字母,数字,水印,签名,人物,手,写实照片,3D 透视,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,卡片底,圆角矩形底,按钮",
+   "hue_target_deg": 255,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "单点音符皮肤·紫水晶（记忆/探索语义，隐藏曲与冒险 3 轨）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "7ef7b3e3-fe7e-4eb7-984f-90aa17237c3c",
+     "poll_status": "TIMEOUT",
+     "poll_s": 422.6,
+     "error": "轮询超时"
+    },
+    {
+     "attempt": 2,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "2aa5cb95-bcd5-43db-b315-89e8af2933d2",
+     "poll_status": "DONE",
+     "poll_s": 40.0,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "139db61a4191",
+     "kind": "url",
+     "bytes": 161741
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/bb9dd5fd-3cda-4847-9115-eda4a5413e4c.png",
+   "elapsed_s": 464.0
+  },
+  {
+   "name": "ui2_note_hold_head_v1",
+   "group": "note",
+   "out": "assets/ui2/raw/ui2_note_hold_head_v1.png",
+   "size": "512x512",
+   "target": [
+    256,
+    256
+   ],
+   "seed": 12004,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "节奏音游长按音符（hold note）的头部：一根竖直玻璃胶囊带的顶端，顶缘是饱满的整圆弧帽，底缘被水平平直切断（方便往下无缝接长条），胶囊内部为琥珀金 #ffc46b 半透明玻璃内胆并自发光，顶缘有一线极亮冷白高光，侧缘为深压色 #c9752b 细描边，内胆里有一道更亮的水平细亮线表现熔融。只有一个主体，正面平视，竖直构型，纯白 #ffffff 背景，主体居中，左右与上方留白，不要投影、不要文字、不要卡片底、不要边框。",
+   "negative": "阴影,投影,倒影,多个物体,重复主体,文字,字母,数字,水印,人物,写实照片,3D 透视,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,横向长条,整条长条,双端圆头,按钮",
+   "hue_target_deg": 36,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "长按音符头部（熔融带的顶帽，下缘平直可与 hold-body 无缝拼接）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "5a2f0291-5c59-488f-b393-1e7bc2b3ce82",
+     "poll_status": "DONE",
+     "poll_s": 39.8,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "470930772f5f",
+     "kind": "url",
+     "bytes": 136613
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/016ee3c0-326c-45b7-b979-eeafe86f3973.png",
+   "elapsed_s": 40.5
+  },
+  {
+   "name": "ui2_rank_s_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_s_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 12011,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 S，单一字母，粗壮无衬线字形，曲线圆润转折利落，字高约占画面高度 62%，水平垂直居中；字母为立体玻璃水晶质感：正面为琥珀金 #ffc46b 到 #ffe7c4 的通透渐变，笔画内部自发光，朝向观察者的棱面有一线冷白高光，字母侧面有极窄的深压 #f5a63f 折面表现厚度。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,小花,星星,徽章,盾牌",
+   "hue_target_deg": 36,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 S（结算页 128px 大字母，琥珀，最高评价）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "c59277f2-9624-4342-8ced-44e2919301c0",
+     "poll_status": "DONE",
+     "poll_s": 7.1,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "b5e99cb87c64",
+     "kind": "url",
+     "bytes": 422852
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/203e17ee-4fd8-4e21-b718-0bf8801878a1.png",
+   "elapsed_s": 8.0
+  },
+  {
+   "name": "ui2_rank_a_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_a_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 12012,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 A，单一字母，粗壮无衬线字形，两侧撇斜直、横杠清晰，字高约占画面高度 62%，水平垂直居中；字母为立体玻璃水晶质感：正面为薄荷青 #58e6d9 到 #d6fffa 的通透渐变，笔画内部自发光，朝向观察者的棱面有一线冷白高光，字母侧面有极窄的深压 #16897f 折面表现厚度。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,小花,星星,徽章,盾牌",
+   "hue_target_deg": 174,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 A（结算页 128px 大字母，薄荷）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "9c1ecbbc-70e2-40fe-996c-2f7faefdf2c9",
+     "poll_status": "TIMEOUT",
+     "poll_s": 420.5,
+     "error": "轮询超时"
+    },
+    {
+     "attempt": 2,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "70dd76fe-dfcc-42ac-936f-e86f16c191ce",
+     "poll_status": "DONE",
+     "poll_s": 40.6,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "c7c5b3480d18",
+     "kind": "url",
+     "bytes": 285317
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/2a3cdd45-32d5-4d2e-a837-d7573b3efadd.png",
+   "elapsed_s": 462.7
+  },
+  {
+   "name": "ui2_rank_b_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_b_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 12013,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 B，单一字母，粗壮无衬线字形，左侧竖笔挺直、右侧两段圆弧饱满，字高约占画面高度 62%，水平垂直居中；字母为立体玻璃水晶质感：正面为紫水晶色 #a98cff 到 #cbb6ff 的通透渐变，笔画内部自发光，朝向观察者的棱面有一线冷白高光，字母侧面有极窄的深压 #5b3fa8 折面表现厚度。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,小花,星星,徽章,盾牌",
+   "hue_target_deg": 255,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 B（结算页 128px 大字母，紫水晶）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.7,
+     "task_id": "1a0d474e-bd6b-48b8-944d-d00229985675",
+     "poll_status": "DONE",
+     "poll_s": 141.9,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "e87f1b0e9a7a",
+     "kind": "url",
+     "bytes": 370553
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/ed003305-d51f-4891-98e1-292bfc12df7c.png",
+   "elapsed_s": 142.9
+  },
+  {
+   "name": "ui2_rank_c_v1",
+   "group": "rank",
+   "out": "assets/ui2/raw/ui2_rank_c_v1.png",
+   "size": "768x960",
+   "target": [
+    256,
+    320
+   ],
+   "seed": 12014,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "竖版 UI 素材：纯白 #ffffff 背景上只有一枚大写英文字母 C，单一字母，粗壮无衬线字形，右侧开口大而清晰，字高约占画面高度 62%，水平垂直居中；字母为立体玻璃水晶质感：正面为银灰蓝 #a8b0cc 到 #d9deec 的通透渐变（低饱和冷灰），笔画内部自发光，朝向观察者的棱面有一线冷白高光，字母侧面有极窄的深压灰色折面表现厚度。整张图只有一个字母，不要其他文字、不要数字、不要背景装饰、不要边框、不要卡片底、不要投影。",
+   "negative": "多个字母,单词,文字,数字,中文,水印,签名,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,小花,星星,徽章,盾牌",
+   "hue_target_deg": 227,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "评级 C（结算页 128px 大字母，银灰低饱和，最低档但非失败）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "b3b12b65-4cac-4481-a797-10e9a4aa733a",
+     "poll_status": "DONE",
+     "poll_s": 106.0,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "1cf9b609b452",
+     "kind": "url",
+     "bytes": 377487
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/ae644d04-1c0f-42e7-9ee5-5fb4554992de.png",
+   "elapsed_s": 106.8
+  },
+  {
+   "name": "ui2_vinyl_disc_v1",
+   "group": "deco",
+   "out": "assets/ui2/raw/ui2_vinyl_disc_v1.png",
+   "size": "1024x1024",
+   "target": [
+    512,
+    512
+   ],
+   "seed": 12020,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "黑胶唱片的正面俯视图 UI 装饰素材：正圆盘面，盘面为深墨 #10131f 近乎黑的暗色，布满一圈圈极细的同心沟槽（沟槽给出低对比的冷白细线），中央是琥珀金 #ffc46b 的圆形标签区，标签上有一道极淡的同心圆环，正中心有细小的轴孔，盘面右上方有一道冷白高光弧线表现黑胶的光泽。必须是完美正圆、左右上下对称。纯白 #ffffff 背景，圆盘居中约占画面 92%，不要文字、不要音符、不要唱臂、不要投影、不要边框。",
+   "negative": "文字,字母,数字,音符,唱臂,唱片机,盒子,多个唱片,椭圆,变形圆,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊",
+   "hue_target_deg": 36,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "唱片盘装饰（启动页 boot 缓慢旋转 12s/圈；结算页背景）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "45e98ce2-725d-49fa-bf6c-83af2d52add5",
+     "poll_status": "TIMEOUT",
+     "poll_s": 422.7,
+     "error": "轮询超时"
+    },
+    {
+     "attempt": 2,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "63e3baed-5cc5-4caa-9592-ffa5783e78d3",
+     "poll_status": "TIMEOUT",
+     "poll_s": 421.7,
+     "error": "轮询超时"
+    },
+    {
+     "attempt": 3,
+     "submit_http": 200,
+     "submit_s": 0.8,
+     "task_id": "3f7dfb78-2f7a-4815-b521-37b056ffa0eb",
+     "poll_status": "DONE",
+     "poll_s": 8.0,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "637fc74967f5",
+     "kind": "url",
+     "bytes": 888755
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/682b605d-cded-40e3-8d58-a845e09cc52a.png",
+   "elapsed_s": 854.6
+  },
+  {
+   "name": "ui2_frame_corner_v1",
+   "group": "deco",
+   "out": "assets/ui2/raw/ui2_frame_corner_v1.png",
+   "size": "512x512",
+   "target": [
+    256,
+    256
+   ],
+   "seed": 12021,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "面板切角的角部装饰件 UI 素材：一个 L 形转角，对应面板的左上角——一条水平细棱与一条竖直细棱在左上以 45 度斜切相连形成切角，棱线为琥珀金 #ffc46b 的细发光线，棱线内侧有一线冷白高光，转角内侧是极薄的一层半透明玻璃面（非常淡），整体干净利落像水晶磨边。只有一个左上转角，直角朝向左上，纯白 #ffffff 背景，主体居中约占画面 62%，四周留白，不要完整方框、不要四个角、不要文字、不要投影。",
+   "negative": "完整方框,矩形边框,四个角,多个角,图案,花纹,文字,字母,数字,水印,投影,深色背景,彩色背景,渐变背景,噪点,低分辨率,模糊,照片,房间",
+   "hue_target_deg": 36,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "切角玻璃的角部装饰（左上角原样，其余三角用 CSS scaleX(-1)/scaleY(-1) 镜像）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "1e45ac41-3eb5-4a44-8121-d4976f701d2d",
+     "poll_status": "DONE",
+     "poll_s": 107.3,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "e09affe94f33",
+     "kind": "url",
+     "bytes": 75170
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/a78aa5bf-f1aa-4e51-9523-d74d8f3dbcd4.png",
+   "elapsed_s": 108.1
+  },
+  {
+   "name": "ui2_vu_face_v1",
+   "group": "deco",
+   "out": "assets/ui2/raw/ui2_vu_face_v1.png",
+   "size": "1024x512",
+   "target": [
+    512,
+    256
+   ],
+   "seed": 12022,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "VU 电平表表盘的底纹 UI 素材，横版宽幅：一块深墨 #10131f 的半透明玻璃表盘面，边缘一圈极细的冷白高光折光，面盘上半部沿一条缓慢上翘的弧线排列均匀的细刻度线共约 11 条（左侧短、右侧略长），刻度线为琥珀金 #ffc46b 细线，右侧末端三条刻度改为玫瑰红 #ff5c7c 表现红区，刻度弧线下方留出大块空白电平区，面盘上有一道极淡的从左上到右下的玻璃高光斜带。不要指针、不要数字、不要文字、不要完整外框。纯白 #ffffff 背景，表盘居中占画面约 88%，四周留白。",
+   "negative": "指针,数字,字母,文字,刻度数字,完整外框,粗边框,螺丝,人物,手,投影,深色背景,彩色背景,渐变背景,噪点,低分辨率,模糊,照片,表盘指针",
+   "hue_target_deg": 36,
+   "expect_text": null,
+   "expect_letters": null,
+   "purpose": "VU 表盘底纹（调音台 trust/favor/tension 三块 VU 表的公用面盘底图）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "5590817e-2985-4eab-b3f5-5dbb9dabe3b1",
+     "poll_status": "DONE",
+     "poll_s": 39.4,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "706872346007",
+     "kind": "url",
+     "bytes": 364740
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/25f31379-44c1-4ddb-a8ea-20bcdbbcf94d.png",
+   "elapsed_s": 40.4
+  },
+  {
+   "name": "ui2_keycap_d_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_d_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "seed": 12015,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，键帽顶面为深墨玻璃 #10131f，四边一圈薄荷青 #58e6d9 发光细描边，描边内一线冷白高光折面表现玻璃厚度，键帽顶面正中央有一枚大写英文字母 D，字母为冷白色发光无衬线粗体。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,超出画面的键帽,小写字母,单词",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "键帽 D（home 键，底栏按键提示与教学指引）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "54bda05a-5772-47a5-bfd9-3dd68c7a0397",
+     "poll_status": "DONE",
+     "poll_s": 142.3,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "23365f852c48",
+     "kind": "url",
+     "bytes": 144041
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/9089abdb-aa3d-41ae-a46f-da300d0491fc.png",
+   "elapsed_s": 143.1
+  },
+  {
+   "name": "ui2_keycap_f_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_f_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "seed": 12016,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，键帽顶面为深墨玻璃 #10131f，四边一圈薄荷青 #58e6d9 发光细描边，描边内一线冷白高光折面表现玻璃厚度，键帽顶面正中央有一枚大写英文字母 F，字母为冷白色发光无衬线粗体。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,超出画面的键帽,小写字母,单词",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "键帽 F（左侧 2 轨）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.8,
+     "task_id": "5a639e28-719a-401c-b19d-ac80632c9f8c",
+     "poll_status": "DONE",
+     "poll_s": 40.1,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "524a43a2fb1b",
+     "kind": "url",
+     "bytes": 148386
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/2c187d90-5853-45ac-b5fe-7300869e35e3.png",
+   "elapsed_s": 41.1
+  },
+  {
+   "name": "ui2_keycap_j_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_j_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "seed": 12017,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，键帽顶面为深墨玻璃 #10131f，四边一圈薄荷青 #58e6d9 发光细描边，描边内一线冷白高光折面表现玻璃厚度，键帽顶面正中央有一枚大写英文字母 J，字母为冷白色发光无衬线粗体，J 的下勾清楚。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,超出画面的键帽,小写字母,单词",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "键帽 J（右侧 2 轨）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "a1899c7e-173b-4bf5-a96c-3e3939b9fe4d",
+     "poll_status": "DONE",
+     "poll_s": 7.2,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "5d9ebb1ab69e",
+     "kind": "url",
+     "bytes": 165540
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/6d0bcf10-db1f-4650-b850-c39360fabb5c.png",
+   "elapsed_s": 8.0
+  },
+  {
+   "name": "ui2_keycap_k_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_k_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "seed": 12018,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，键帽顶面为深墨玻璃 #10131f，四边一圈薄荷青 #58e6d9 发光细描边，描边内一线冷白高光折面表现玻璃厚度，键帽顶面正中央有一枚大写英文字母 K，字母为冷白色发光无衬线粗体。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,超出画面的键帽,小写字母,单词",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "键帽 K（右侧 2 轨）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.8,
+     "task_id": "c5e645b7-c693-4164-b16b-193f4322c9d7",
+     "poll_status": "DONE",
+     "poll_s": 341.8,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "34db16a127ab",
+     "kind": "url",
+     "bytes": 149486
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/23536ad8-85dc-4a28-84b4-d8218bd1cfdc.png",
+   "elapsed_s": 342.9
+  },
+  {
+   "name": "ui2_keycap_e_v1",
+   "group": "keycap",
+   "out": "assets/ui2/raw/ui2_keycap_e_v1.png",
+   "size": "512x512",
+   "target": [
+    128,
+    128
+   ],
+   "seed": 12019,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "机械键盘键帽的正视图 UI 素材：一枚方形键帽，四角小圆角，键帽顶面为深墨玻璃 #10131f，四边一圈琥珀金 #ffc46b 发光描边（比常规键更亮，带一圈极淡的外发光），描边内一线冷白高光折面表现玻璃厚度，键帽顶面正中央有一枚大写英文字母 E，字母为琥珀金发光无衬线粗体。键帽居中约占画面 58%，纯白 #ffffff 背景，四周留白，不要键盘底座、不要多个键帽、不要投影、不要额外文字。",
+   "negative": "多个键帽,键盘,底座,手,人物,水印,签名,投影,地面阴影,深色背景,彩色背景,渐变背景,边框,网格,噪点,低分辨率,模糊,超出画面的键帽,小写字母,单词",
+   "hue_target_deg": null,
+   "expect_text": null,
+   "expect_letters": 1,
+   "purpose": "键帽 E（交互键，琥珀强调，冒险模式 adv-pickup-prompt / 教学 tut-key）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "09062324-4cbd-4d22-9a13-9a34d68ccd17",
+     "poll_status": "DONE",
+     "poll_s": 103.8,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "2e3fde515164",
+     "kind": "url",
+     "bytes": 148066
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/c506d75b-9b33-4c66-af79-0b1c9d33f1b8.png",
+   "elapsed_s": 104.6
+  },
+  {
+   "name": "ui2_judge_good_v1",
+   "group": "judge",
+   "out": "assets/ui2/raw/ui2_judge_good_v1.png",
+   "size": "1024x256",
+   "target": [
+    640,
+    160
+   ],
+   "seed": 12009,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "宽幅横排 UI 文字素材：纯白 #ffffff 背景上只有一个英文单词 GOOD，全部大写，拼写严格为 G O O D 四个字母，字母间距均匀，粗体无衬线字形，笔画粗壮转折清晰，字高约占横幅高度 62%，水平垂直居中；字形为玻璃水晶质感：笔画内部是薄荷青 #58e6d9 到 #d6fffa 的发光渐变，笔画边缘一线冷白高光与细折面。整张图只有这一个单词，不要第二个单词、不要中文、不要数字、不要副标题、不要装饰条、不要边框、不要卡片底、不要投影。",
+   "negative": "拼写错误,变形字母,缺笔画,多余字母,小写字母,第二个单词,句子,中文,数字,水印,签名,副标题,装饰条,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,多行",
+   "hue_target_deg": 174,
+   "expect_text": "GOOD",
+   "expect_letters": 4,
+   "purpose": "判定字 GOOD（薄荷，判定线正上方 72px）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.6,
+     "task_id": "e01ecbae-a73d-4f71-81ab-b630dd3e7d99",
+     "poll_status": "DONE",
+     "poll_s": 4.0,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "929a19838e64",
+     "kind": "url",
+     "bytes": 164612
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/87093449-f354-400c-ba29-46220bc254ee.png",
+   "elapsed_s": 4.8
+  },
+  {
+   "name": "ui2_judge_miss_v1",
+   "group": "judge",
+   "out": "assets/ui2/raw/ui2_judge_miss_v1.png",
+   "size": "1024x256",
+   "target": [
+    640,
+    160
+   ],
+   "seed": 12010,
+   "model": "Tongyi-MAI/Z-Image-Turbo",
+   "prompt": "宽幅横排 UI 文字素材：纯白 #ffffff 背景上只有一个英文单词 MISS，全部大写，拼写严格为 M I S S 四个字母，字母间距均匀，粗体无衬线字形，笔画粗壮转折清晰，字高约占横幅高度 62%，水平垂直居中；字形为玻璃水晶质感：笔画内部是玫瑰红 #ff5c7c 的发光渐变，笔画边缘一线冷白高光与细折面。整张图只有这一个单词，不要第二个单词、不要中文、不要数字、不要副标题、不要装饰条、不要边框、不要卡片底、不要投影。",
+   "negative": "拼写错误,变形字母,缺笔画,多余字母,小写字母,第二个单词,句子,中文,数字,水印,签名,副标题,装饰条,边框,卡片底,圆角矩形底,投影,深色背景,彩色背景,渐变背景,手写体,花体,细体,噪点,低分辨率,模糊,多行",
+   "hue_target_deg": 348,
+   "expect_text": "MISS",
+   "expect_letters": 4,
+   "purpose": "判定字 MISS（玫瑰，判定线正上方 72px）",
+   "attempts": [
+    {
+     "attempt": 1,
+     "submit_http": 200,
+     "submit_s": 0.5,
+     "task_id": "a1dec7e1-f342-46ac-94f5-584f21a8f116",
+     "poll_status": "DONE",
+     "poll_s": 176.1,
+     "mode": "async",
+     "dl_http": 200,
+     "sha1": "7ede48563146",
+     "kind": "url",
+     "bytes": 226814
+    }
+   ],
+   "ok": true,
+   "url": "https://modelscope-studios.oss-cn-zhangjiakou.aliyuncs.com/aigc/text-to-image/0f94286e-6a04-4129-a569-1ba0606b7f61.png",
+   "elapsed_s": 176.9
+  }
+ ]
+}

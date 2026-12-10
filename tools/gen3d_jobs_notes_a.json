@@ -1,0 +1,89 @@
+[
+ {
+  "name": "note_whole",
+  "model": "models/island/notes/note_whole.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 16,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "front_m",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ },
+ {
+  "name": "note_half",
+  "model": "models/island/notes/note_half.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 16,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "front_m",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ },
+ {
+  "name": "note_quarter",
+  "model": "models/island/notes/note_quarter.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 16,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "front_m",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ }
+]

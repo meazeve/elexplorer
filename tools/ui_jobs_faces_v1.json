@@ -1,0 +1,108 @@
+{
+ "_meta": {
+  "title": "三角色表情差分（task-13 优先级 3）",
+  "why": "阿琉/聆月/铎 当前 0 张表情，对话头像只能全用律析那张，换人说话会穿帮。每人 3 档、纯白底、正面胸像、统一规格（同一段 framing 描述 + 同一尺寸）。",
+  "judge": "9 张尺寸一致；同角色三档构图相近（bbox 宽高比/质心接近）；不同角色可区分（像素差异）"
+ },
+ "jobs": [
+  {
+   "name": "ui_face_aliu_calm_v1",
+   "group": 3,
+   "out": "assets/ui/raw/v2/ui_face_aliu_calm_v1.png",
+   "size": "1024x1024",
+   "downscale_to": 256,
+   "seed": 9700,
+   "note": "阿琉 · 平静（对话头像表情差分）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图，构图统一：头顶距画面上边约 12%，人物主体占画面高度约 72%、水平居中。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是阿琉：short messy orange hair with an undercut and a yellow streak, amber eyes, a tilted orange cap, an oversized orange-and-white hoodie with graffiti。表情：a calm neutral expression, relaxed lips slightly closed, steady eyes looking at the camera, no smile。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体"
+  },
+  {
+   "name": "ui_face_aliu_happy_v1",
+   "group": 3,
+   "out": "assets/ui/raw/v2/ui_face_aliu_happy_v1.png",
+   "size": "1024x1024",
+   "downscale_to": 256,
+   "seed": 9701,
+   "note": "阿琉 · 开心（对话头像表情差分）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图，构图统一：头顶距画面上边约 12%，人物主体占画面高度约 72%、水平居中。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是阿琉：short messy orange hair with an undercut and a yellow streak, amber eyes, a tilted orange cap, an oversized orange-and-white hoodie with graffiti。表情：a bright cheerful smile with the mouth clearly open, eyes curved slightly upward, lively and warm。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体"
+  },
+  {
+   "name": "ui_face_aliu_sad_v1",
+   "group": 3,
+   "out": "assets/ui/raw/v2/ui_face_aliu_sad_v1.png",
+   "size": "1024x1024",
+   "downscale_to": 256,
+   "seed": 9702,
+   "note": "阿琉 · 难过（对话头像表情差分）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图，构图统一：头顶距画面上边约 12%，人物主体占画面高度约 72%、水平居中。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是阿琉：short messy orange hair with an undercut and a yellow streak, amber eyes, a tilted orange cap, an oversized orange-and-white hoodie with graffiti。表情：a sad downcast expression, mouth corners turned down in a slight frown, eyebrows raised slightly inward, eyes lowered。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体"
+  },
+  {
+   "name": "ui_face_lingyue_calm_v1",
+   "group": 3,
+   "out": "assets/ui/raw/v2/ui_face_lingyue_calm_v1.png",
+   "size": "1024x1024",
+   "downscale_to": 256,
+   "seed": 9703,
+   "note": "聆月 · 平静（对话头像表情差分）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图，构图统一：头顶距画面上边约 12%，人物主体占画面高度约 72%、水平居中。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是聆月：very long silver-white hair with a single side braid, pale moon-blue eyes, layered cream and mist-blue gown with a gauze shawl, wind-chime bracelet。表情：a calm neutral expression, relaxed lips slightly closed, steady eyes looking at the camera, no smile。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体"
+  },
+  {
+   "name": "ui_face_lingyue_happy_v1",
+   "group": 3,
+   "out": "assets/ui/raw/v2/ui_face_lingyue_happy_v1.png",
+   "size": "1024x1024",
+   "downscale_to": 256,
+   "seed": 9704,
+   "note": "聆月 · 开心（对话头像表情差分）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图，构图统一：头顶距画面上边约 12%，人物主体占画面高度约 72%、水平居中。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是聆月：very long silver-white hair with a single side braid, pale moon-blue eyes, layered cream and mist-blue gown with a gauze shawl, wind-chime bracelet。表情：a bright cheerful smile with the mouth clearly open, eyes curved slightly upward, lively and warm。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体"
+  },
+  {
+   "name": "ui_face_lingyue_sad_v1",
+   "group": 3,
+   "out": "assets/ui/raw/v2/ui_face_lingyue_sad_v1.png",
+   "size": "1024x1024",
+   "downscale_to": 256,
+   "seed": 9705,
+   "note": "聆月 · 难过（对话头像表情差分）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图，构图统一：头顶距画面上边约 12%，人物主体占画面高度约 72%、水平居中。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是聆月：very long silver-white hair with a single side braid, pale moon-blue eyes, layered cream and mist-blue gown with a gauze shawl, wind-chime bracelet。表情：a sad downcast expression, mouth corners turned down in a slight frown, eyebrows raised slightly inward, eyes lowered。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体"
+  },
+  {
+   "name": "ui_face_duo_calm_v1",
+   "group": 3,
+   "out": "assets/ui/raw/v2/ui_face_duo_calm_v1.png",
+   "size": "1024x1024",
+   "downscale_to": 256,
+   "seed": 9706,
+   "note": "铎 · 平静（对话头像表情差分）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图，构图统一：头顶距画面上边约 12%，人物主体占画面高度约 72%、水平居中。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是铎：short silver-white bob hair with one long thin braid tied by a small brass tuning fork, pale moon-blue eyes, a high-collar dark indigo conductor long coat with cream lining, brass tuning fork pendant and a cracked three-shard musical-note pendant。表情：a calm neutral expression, relaxed lips slightly closed, steady eyes looking at the camera, no smile。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体"
+  },
+  {
+   "name": "ui_face_duo_happy_v1",
+   "group": 3,
+   "out": "assets/ui/raw/v2/ui_face_duo_happy_v1.png",
+   "size": "1024x1024",
+   "downscale_to": 256,
+   "seed": 9707,
+   "note": "铎 · 开心（对话头像表情差分）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图，构图统一：头顶距画面上边约 12%，人物主体占画面高度约 72%、水平居中。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是铎：short silver-white bob hair with one long thin braid tied by a small brass tuning fork, pale moon-blue eyes, a high-collar dark indigo conductor long coat with cream lining, brass tuning fork pendant and a cracked three-shard musical-note pendant。表情：a bright cheerful smile with the mouth clearly open, eyes curved slightly upward, lively and warm。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体"
+  },
+  {
+   "name": "ui_face_duo_sad_v1",
+   "group": 3,
+   "out": "assets/ui/raw/v2/ui_face_duo_sad_v1.png",
+   "size": "1024x1024",
+   "downscale_to": 256,
+   "seed": 9708,
+   "note": "铎 · 难过（对话头像表情差分）",
+   "prompt": "动漫赛璐璐风格的少女角色正面胸像（从头顶到胸口以上），纯白背景，无投影、无地面、无阴影、无文字水印、无边框。人物绝对正面、面朝镜头、双肩对称、居中构图，构图统一：头顶距画面上边约 12%，人物主体占画面高度约 72%、水平居中。7 头身比例，正常头肩比，扁平赛璐璐上色，青蓝色 #6fe6ff 的轮廓光打在头发与肩线上，背景纯白。角色是铎：short silver-white bob hair with one long thin braid tied by a small brass tuning fork, pale moon-blue eyes, a high-collar dark indigo conductor long coat with cream lining, brass tuning fork pendant and a cracked three-shard musical-note pendant。表情：a sad downcast expression, mouth corners turned down in a slight frown, eyebrows raised slightly inward, eyes lowered。",
+   "negative": "阴影,投影,地面,渐变背景,暗角,水印,文字,边框,多个角色,半身以下,全身,侧脸,背影,写实照片,3D 透视,厚涂,多人,手部特写,模糊,低分辨率,畸形,多余肢体"
+  }
+ ]
+}

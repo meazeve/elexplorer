@@ -1,0 +1,54 @@
+/* ============================================================
+   对话框统一关闭按钮（dialog-close.css）
+   配套 ui/dialog-close.js：给 #overlay / #adv-guide / #islands-main-gate /
+   #adv-dialogue / #ui-modal 注入的右上角 ×。
+   设计：足够大的触控命中区、玻璃质感、高层级、遵循安全区。
+   ============================================================ */
+
+.dlg-close {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top, 8px));
+  right: max(8px, env(safe-area-inset-right, 8px));
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: var(--br-hair, 1px solid rgba(255, 255, 255, 0.10));
+  border-radius: 12px;
+  background: var(--t-glass-2, rgba(255, 255, 255, 0.075));
+  color: var(--c-text, #e8ecf8);
+  font: 500 26px/1 var(--f-ui, system-ui, sans-serif);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--sh-2, 0 4px 14px rgba(0, 0, 0, 0.45));
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .12s ease, background .12s ease, transform .12s ease;
+}
+.dlg-close:hover,
+.dlg-close:focus-visible {
+  color: var(--c-amber-200, #ffd27f);
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+.dlg-close:active { transform: scale(.92); }
+
+/* 指引卡有 clip-path 切角，× 放卡内侧一点避免被裁掉 */
+.adv-guide__card > .dlg-close,
+.islands-main-gate > .dlg-close {
+  top: max(6px, env(safe-area-inset-top, 6px));
+  right: max(6px, env(safe-area-inset-right, 6px));
+}
+
+/* 手机/平板：命中区再放大一点 */
+@media (pointer: coarse) {
+  .dlg-close { width: 44px; height: 44px; font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dlg-close { transition: none; }
+}

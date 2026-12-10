@@ -1,0 +1,54 @@
+[
+ {
+  "name": "cal_pil_y090",
+  "model": "models/generated/norm/cal_pil_y090.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "grid": false,
+    "neutral": true,
+    "yaw": 0
+   },
+   {
+    "tag": "back",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "grid": false,
+    "neutral": true,
+    "yaw": 180
+   }
+  ]
+ },
+ {
+  "name": "cal_ai_y090",
+  "model": "models/generated/norm/cal_ai_y090.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "grid": false,
+    "neutral": true,
+    "yaw": 0
+   },
+   {
+    "tag": "back",
+    "az": 180,
+    "el": 10,
+    "dist": 2.0,
+    "bg": "dark",
+    "grid": false,
+    "neutral": true,
+    "yaw": 180
+   }
+  ]
+ }
+]

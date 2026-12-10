@@ -1,0 +1,62 @@
+[
+ {
+  "name": "stele",
+  "model": "models/blockout/stele.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 12,
+    "dist": 1.95,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 18,
+    "dist": 1.95,
+    "bg": "dark"
+   }
+  ]
+ },
+ {
+  "name": "stele_b",
+  "model": "models/blockout/stele_b.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 12,
+    "dist": 1.95,
+    "bg": "dark"
+   }
+  ]
+ },
+ {
+  "name": "island_pil",
+  "model": "models/island/island_platform.glb",
+  "shots": [
+   {
+    "tag": "iso",
+    "az": 135,
+    "el": 26,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "side",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "top",
+    "az": 180,
+    "el": 80,
+    "dist": 1.85,
+    "bg": "dark"
+   }
+  ]
+ }
+]

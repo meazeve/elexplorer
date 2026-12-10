@@ -1,0 +1,24 @@
+[
+ {
+  "name": "note_check",
+  "model": "models/island/notes/note_quarter.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark"
+   },
+   {
+    "tag": "front_m",
+    "az": 180,
+    "el": 6,
+    "dist": 1.9,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ }
+]

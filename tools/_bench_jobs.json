@@ -1,0 +1,6 @@
+﻿[
+ {"out":"assets/concept/_bench_zimg_1024.png","prompt":"a single smooth matte grey sphere centered on pure white background, studio product photo, soft shadow","model":"Tongyi-MAI/Z-Image-Turbo","size":"1024x1024","seed":1234,"note":"bench"},
+ {"out":"assets/concept/_bench_zimg_1536.png","prompt":"a single smooth matte grey sphere centered on pure white background, studio product photo, soft shadow","model":"Tongyi-MAI/Z-Image-Turbo","size":"1536x1024","seed":1234,"note":"bench size test"},
+ {"out":"assets/concept/_bench_anima.png","prompt":"a single anime girl character standing, white background, character design sheet","model":"yangzxo/anima_character_design","size":"1024x1024","seed":1234,"note":"bench lora"},
+ {"out":"assets/concept/_bench_qwen.png","prompt":"a single smooth matte grey sphere centered on pure white background, studio product photo","model":"Qwen/Qwen-Image","size":"1024x1024","seed":1234,"note":"bench qwen"}
+]

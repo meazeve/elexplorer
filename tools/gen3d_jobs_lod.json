@@ -1,0 +1,35 @@
+[
+ {
+  "name": "lingyue_lod",
+  "model": "models/generated/graft_lingyue_outfit_lod.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 8,
+    "dist": 2.3,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 14,
+    "dist": 2.3,
+    "bg": "dark"
+   }
+  ]
+ },
+ {
+  "name": "lingyue_full",
+  "model": "models/generated/graft_lingyue_outfit.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 8,
+    "dist": 2.3,
+    "bg": "dark"
+   }
+  ]
+ }
+]

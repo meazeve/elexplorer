@@ -1,0 +1,1387 @@
+/* ============================================================================
+   Elexplorer · 电子探索 —— 舞台 HUD 与调音台（hud.css）
+   设计语言：《琉璃留声》 Crystalline Gramophone
+   ----------------------------------------------------------------------------
+   本文件只作用于 index.html 里**既有**的 HUD 元素（id / class 均不改语义）：
+     舞台   #stage #hp-rail #hp-fill #hud-layer .hud-chip(#combo/#score/#health/#relationship)
+            #bubble #mods .mod #floats .float #tut-pointer #tut-hand #tut-key
+            #overlay .overlay-card #overlay-title #overlay-text .overlay-actions #btn-restart
+     顶栏   .app-topbar .brand .brand__mark .brand__zh .topbar__right .topbar__btn #account-chip
+     底栏   .app-footer .footer__hint .footer__fps kbd #build-tag
+     调音台 #panel #panel-toggle .tabs .tab(.tab__ico/.tab__txt) .tab-body .panel-section
+            h3.c-label .c-meter(#m-trust/#m-favor/#m-tension) #memory #plan-state #audit
+            #score-list .score-item .c-row .c-msg .c-kv .c-field .c-select .c-input
+
+   ★ 玩法契约（docs/UI_REDESIGN_SPEC.md §3）：
+     · #overlay 的 display 由 main.js 用 flex/none 控制 → 本文件**不写 display**，
+       也不写 display:none，只在 boot 期用 body.is-booting 兜一次闪屏。
+     · #overlay-title / #overlay-text 仍由 main.js 写 textContent → 只做排版，不隐藏。
+     · #m-* 的 width 仍由 ui.js 写 → 这里只把它们表现成 VU 电平。
+     · 禁止 !important 覆盖玩法样式。
+   ★ 对比度：说明性小字统一 --c-text-dim（--c-text-mute 在墨底上 <4.5:1）。
+   ========================================================================== */
+
+/* ============================================================================
+   1. 舞台与血量发丝条
+   ========================================================================== */
+#stage {
+  background-color: var(--c-ink-700);
+  /* 舞台自带一层更暗的唱片沟槽，与 body 的纹理错位，避免"整页一张贴图" */
+  background-image: var(--tex-groove);
+  background-size: auto;
+}
+
+body.is-playing #stage > #canvas3d,
+body.is-playing #stage > #canvas2d {
+  touch-action: none;
+}
+
+/* 1.1 顶部 3px 全长发丝条（宽度由 main.js 的 updateHud 写 #hp-fill.style.width） */
+#hp-rail {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: calc(var(--z-hud) + 1);
+  height: 3px;
+  background: var(--c-ink-900);
+  box-shadow: 0 0 0 1px var(--t-glass-1);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#hp-fill {
+  height: 100%;
+  width: 100%;
+  /* 满血薄荷 → 低血玫瑰：用 --hp（0..1，main.js 写在 <html> 上）实时混色 */
+  background: var(--c-mint-300);
+  background: color-mix(
+    in srgb,
+    var(--c-bad) calc((1 - var(--hp)) * 100%),
+    var(--c-mint-300)
+  );
+  box-shadow: 0 0 10px var(--t-mint-glow);
+  transition: width var(--m-fast) linear, background-color var(--m-base) linear;
+}
+
+/* <30% 血呼吸：振幅由 clamp((0.3 - --hp) …) 决定，满血时为 0（完全不呼吸） */
+#hp-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(140% 320% at 50% 0%, var(--t-bad-glow), transparent 72%);
+  animation: hp-breathe 1200ms var(--e-in) infinite;
+}
+
+@keyframes hp-breathe {
+  0%, 100% {
+    opacity: clamp(0, calc((0.3 - var(--hp)) * 0.6), 0.2);
+  }
+  50% {
+    opacity: clamp(0, calc((0.3 - var(--hp)) * 2.2), 0.85);
+  }
+}
+
+/* ============================================================================
+   2. 悬浮玻璃 HUD（不再是一整条 header）
+   ========================================================================== */
+.hud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  /* 右侧留出 #panel-toggle 的 44px 挂耳，避免 HUD 芯片压住收起按钮（V6） */
+  padding: calc(var(--s-3) + 3px) calc(var(--hit-target) + var(--s-3)) var(--s-4) var(--s-4);
+  pointer-events: none;
+  transition: opacity var(--m-base) var(--e-out), visibility var(--m-base);
+}
+
+/* 冒险模式 / 全屏页期间收起（多个钩子都认，任一方加 class 都生效） */
+.hud-layer.is-hidden,
+body.is-adventure .hud-layer,
+body.adv-on .hud-layer {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hud-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: var(--s-1) var(--s-3);
+  /* ★ V5：HUD 胶囊压在 3D 舞台上，背后可能是很亮的画面（qa-ui 在 1024×768 实测到
+     标签只有 2.10~4.06:1）。原来用 --t-glass-1/2（4.5%/7.5% 白）几乎透明，
+     再亮的字也压不住亮底 —— 根因是**底太透**，不是字色。
+     改用 90% 墨色实底（--t-scrim-heavy）+ 斜光纹理：对"最亮的舞台"仍有 ~7.7:1 余量。
+     玻璃感由 --tex-specular 高光 + 发丝描边 + 切角表达，不靠透明度。 */
+  background-color: var(--t-scrim-heavy);
+  background-image: var(--tex-specular);
+  border: var(--br-hair);
+  border-radius: var(--r-sm);
+  clip-path: var(--shard-sm);
+  box-shadow: var(--sh-2);
+}
+
+/* 值 / 标签：标签取 b 之后的 <i>，值取 <b> */
+.hud-chip > b {
+  font-family: var(--f-num);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-chip > i {
+  font-style: normal;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+
+/* 2.1 左上：连击（大号 --f-num，C 位数值） */
+.hud-chip--combo {
+  order: 1;
+  margin-right: auto;
+  padding: var(--s-1) var(--s-4);
+  /* 底色统一由 .hud-chip 的 90% 墨底给（这里不再提亮，否则标签对比度又掉回 <4.5） */
+}
+
+.hud-chip--combo > b {
+  font-size: var(--fs-d1);
+  letter-spacing: var(--ls-zero);
+}
+
+#combo.is-warm {
+  color: var(--c-mint-300);
+  text-shadow: 0 0 14px var(--t-mint-glow);
+}
+
+#combo.is-hot {
+  color: var(--c-amber-200);
+  text-shadow: 0 0 18px var(--t-amber-glow);
+}
+
+/* 2.2 HP 读数（发丝条是主角，这里只留一个可读数字） */
+.hud-chip--health {
+  order: 2;
+  align-items: flex-end;
+}
+
+.hud-chip--health > b {
+  font-size: var(--fs-h2);
+}
+
+/* 2.3 好感 */
+.hud-chip--rel {
+  order: 3;
+  align-items: flex-end;
+}
+
+.hud-chip--rel > b {
+  font-size: var(--fs-h2);
+  color: var(--c-mint-200);
+}
+
+/* 2.4 右上：得分（右对齐 + 等宽数字） */
+.hud-chip--score {
+  order: 4;
+  align-items: flex-end;
+  text-align: right;
+  padding: var(--s-1) var(--s-4);
+  /* 底色同上：留给 .hud-chip 的 90% 墨底 */
+}
+
+.hud-chip--score > b {
+  font-size: var(--fs-h1);
+  letter-spacing: var(--ls-zero);
+}
+
+/* 2.5 暂停按钮（右上角，对局中可点；hud-layer 自身 pointer-events:none，需单独打开） */
+.hud-pause {
+  order: 5;
+  margin-left: var(--s-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--hit-target);
+  height: var(--hit-target);
+  padding: 0;
+  background: var(--t-glass-2);
+  border: var(--br-hair);
+  border-radius: var(--r-sm);
+  clip-path: var(--shard-sm);
+  color: var(--c-text);
+  cursor: pointer;
+  pointer-events: auto;            /* 覆盖 hud-layer 的 pointer-events:none */
+  box-shadow: var(--sh-2);
+  transition: background var(--m-base) var(--e-out), color var(--m-base) var(--e-out),
+              transform var(--m-fast) var(--e-out);
+}
+
+.hud-pause:hover {
+  background: var(--t-glass-3);
+  color: var(--c-amber-200);
+}
+
+.hud-pause:active {
+  transform: scale(0.94);
+}
+
+.hud-pause__ico {
+  font-size: var(--fs-h2);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+/* 焦点可见样式（键盘可达性） */
+.hud-pause:focus-visible {
+  outline: 2px solid var(--c-amber-200);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--t-amber-glow), var(--sh-2);
+}
+
+/* 非对局态隐藏暂停按钮（避免标题/选曲/结算页出现无效按钮） */
+body:not(.is-playing) .hud-pause {
+  display: none;
+}
+
+/* ============================================================================
+   3. 律析气泡（左下切角小卡 + 2px 薄荷竖线）
+   ========================================================================== */
+#bubble {
+  position: absolute;
+  left: var(--s-4);
+  bottom: calc(var(--s-8) + var(--s-2));
+  z-index: var(--z-stage-ui);
+  max-width: min(56%, 520px);
+  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-5);
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  color: var(--c-text);
+  /* 气泡压在 3D 舞台上，背后可能是很亮的内容（实测取样到 #876d41）：
+     纯 --t-glass-2 的白字只有 4.49:1。这里用 72% 墨色打底 + 一层斜光，
+     白字对"最亮的舞台画面"也仍有 ~8:1，留足余量（V5 阈值 4.5）。 */
+  background-color: var(--t-scrim);
+  background-image: var(--tex-specular);
+  border: var(--br-hair);
+  border-left: 2px solid var(--c-mint-300);
+  border-radius: var(--r-sm);
+  clip-path: var(--shard-sm);
+  box-shadow: var(--sh-2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(var(--s-2));
+  transition: opacity var(--m-base) var(--e-out), transform var(--m-base) var(--e-out);
+  pointer-events: none;
+}
+
+/* 头像色点（律析的颜色 = 薄荷） */
+#bubble::before {
+  content: "";
+  position: absolute;
+  left: var(--s-2);
+  top: calc(var(--s-2) + 0.55em);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-mint-300);
+  box-shadow: var(--sh-glow-mint);
+}
+
+#bubble.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================================
+   4. 干扰芯片 #mods（右上竖排玻璃胶囊）
+   ========================================================================== */
+#mods {
+  position: absolute;
+  right: var(--s-4);
+  top: calc(var(--s-10) + var(--s-2));
+  z-index: var(--z-stage-ui);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-1);
+  pointer-events: none;
+}
+
+.mod {
+  padding: var(--s-1) var(--s-3);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-label);
+  color: var(--c-bad);
+  /* 与 .hud-chip 同一处置：干扰芯片也压在明亮舞台上，半透明底会让 11~12px 的字掉到 4.5 以下。
+     90% 墨底 + 语义色描边（玫瑰=负面 / 薄荷=正面），颜色靠描边与文字，不靠透出的底。 */
+  background-color: var(--t-scrim-heavy);
+  border: 1px solid var(--c-bad);
+  border-radius: var(--r-pill);
+  box-shadow: 0 0 14px var(--t-bad-glow);
+  animation: mod-in var(--m-fast) var(--e-out) both;
+}
+
+.mod.good {
+  color: var(--c-mint-200);
+  border-color: var(--c-mint-300);
+  box-shadow: 0 0 14px var(--t-mint-glow);
+}
+
+@keyframes mod-in {
+  from { opacity: 0; transform: translateX(var(--s-2)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ============================================================================
+   5. 判定浮动字 .float（颜色由 class 决定，main.js 不再写内联色值）
+   ========================================================================== */
+#floats {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-stage-ui);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.float {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--f-display);
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--ls-wide);
+  white-space: nowrap;
+  color: var(--c-text);
+  text-shadow: 0 0 2px var(--c-ink-900), 0 0 14px currentColor;
+  will-change: transform, opacity;
+  isolation: isolate;       /* 让底板 ::before 能被负 z-index 压到文字下面 */
+}
+
+/* 判定字底板：判定字浮在 3D 舞台上，背后可能是很亮的画面（实测取样 2.36:1）。
+   垫一块 90% 墨色圆角板，既保住字形（判读优先），又让三档判定色的对比度都稳定达标。 */
+.float::before {
+  content: "";
+  position: absolute;
+  inset: -2px -8px;
+  z-index: -1;
+  border-radius: var(--r-xs);
+  background-color: var(--t-scrim-heavy);
+  box-shadow: 0 0 18px var(--t-scrim);
+}
+
+.float--perfect {
+  color: var(--c-amber-100);
+  text-shadow: 0 0 2px var(--c-ink-900), 0 0 18px var(--t-amber-glow);
+}
+
+.float--good {
+  color: var(--c-mint-300);
+  text-shadow: 0 0 2px var(--c-ink-900), 0 0 18px var(--t-mint-glow);
+}
+
+.float--miss {
+  color: var(--c-bad);
+  text-shadow: 0 0 2px var(--c-ink-900), 0 0 18px var(--t-bad-glow);
+}
+
+/* UI2 判定字素材：图片做视觉，文本保留（QA/可访问性读得到）但透明。
+   素材缺失时不会加 .float--skinned，自动回到上面的纯文字+底板方案。 */
+.float--skinned {
+  width: 160px;
+  height: 40px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  color: transparent;
+  text-shadow: none;
+}
+.float--skinned::before {
+  inset: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.float--neutral {
+  color: var(--c-text-dim);
+  text-shadow: 0 0 2px var(--c-ink-900);
+}
+
+/* ============================================================================
+   6. 教学指引（§5.9：琥珀发光圆环 + 向下箭头，脉冲）
+   ----------------------------------------------------------------------------
+   原有 emoji 手型用 font-size:0 隐去（不改 DOM），改用 ::before 画圆环、
+   ::after 画箭头；#tut-key 仍是 main.js 写文案的键帽。
+   ========================================================================== */
+#tut-pointer {
+  position: absolute;
+  z-index: var(--z-tip);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-1);
+  transform: translate(-50%, 0);
+  opacity: 0;
+  transition: opacity var(--m-fast) var(--e-out);
+  pointer-events: none;
+}
+
+#tut-pointer.show {
+  opacity: 1;
+}
+
+#tut-hand {
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 56px;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+#tut-hand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--c-amber-300);
+  border-radius: 50%;
+  box-shadow: var(--sh-glow-amber), inset 0 0 18px var(--t-amber-glow);
+  animation: tut-ring 1200ms var(--e-out) infinite;
+}
+
+#tut-hand::after {
+  content: "▼";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  font-size: var(--fs-h1);
+  line-height: 1;
+  color: var(--c-amber-200);
+  text-shadow: var(--sh-glow-amber);
+}
+
+@keyframes tut-ring {
+  0%   { transform: scale(0.82); opacity: 0.55; }
+  70%  { transform: scale(1.14); opacity: 0.18; }
+  100% { transform: scale(1.02); opacity: 0.7; }
+}
+
+#tut-pointer.urgent #tut-hand::before {
+  border-color: var(--c-bad);
+  box-shadow: 0 0 20px var(--t-bad-glow), inset 0 0 18px var(--t-bad-glow);
+  animation-duration: 480ms;
+}
+
+#tut-pointer.urgent #tut-hand::after {
+  color: var(--c-bad);
+  text-shadow: 0 0 14px var(--t-bad-glow);
+}
+
+#tut-key {
+  min-height: 22px;
+  padding: 2px var(--s-2);
+  font-family: var(--f-num);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--c-text-ink);
+  background: var(--c-amber-300);
+  border-radius: var(--r-xs);
+  box-shadow: var(--sh-glow-amber);
+}
+
+/* UI2 键帽素材：图片做视觉，文本保留（QA 读 textContent）但透明。
+   缺素材时不加本 class，回到上面的琥珀键帽。 */
+#tut-key.keycap--skinned {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  color: transparent;
+  box-shadow: none;
+}
+#tut-pointer.urgent #tut-key.keycap--skinned {
+  background-color: transparent;
+  color: transparent;
+  box-shadow: 0 0 16px var(--t-bad-glow);
+}
+
+#tut-pointer.urgent #tut-key {
+  background: var(--c-bad);
+  color: var(--c-text-ink);
+  box-shadow: 0 0 16px var(--t-bad-glow);
+}
+
+/* ============================================================================
+   7. 模态根 #overlay（暂停 / 结算 / 失败）
+   ----------------------------------------------------------------------------
+   ★ 不写 display：main.js 用 style.display = 'flex' | 'none' 控制，语义保持。
+     下面只给 flex 布局属性（display:none 时无副作用）与定位。
+   ========================================================================== */
+#overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-modal);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  overflow-y: auto;
+  text-align: center;
+  /* ★ 不用 backdrop-filter：模态底每帧重新合成整屏，而 main.js 在 paused 分支里
+     仍会 renderFrame → 实测把暂停屏从 60fps 压到 ~21fps（V11 硬门槛）。
+     层次改由 72% 墨色遮罩 + 唱片沟槽纹理表达，视觉几乎等价、合成成本几乎为零。 */
+  background-color: var(--t-scrim);
+  background-image: var(--tex-groove);
+  background-repeat: repeat;
+}
+
+/* boot 期（body.is-booting）不给遮罩抢戏；is-booting 一移除即恢复 main.js 的 display 语义 */
+body.is-booting #overlay {
+  display: none;
+}
+
+.overlay-card {
+  width: 100%;
+  max-width: min(560px, 92%);
+  padding: var(--s-6);
+  text-align: left;
+  background: var(--t-glass-2);
+  /* ★ 不用 filter: drop-shadow()：它强制整层离屏合成，暂停时同样吃满帧预算。
+     box-shadow 不触发离屏合成；代价是阴影不跟随 clip-path 的切角形状（接受）。 */
+  box-shadow: var(--sh-4);
+  /* ★ 卡片还从 .c-panel 继承了 backdrop-filter: blur(14px) —— 模态卡上这同样是
+     每帧整屏重合成的主要开销，这里显式关掉（面板/全屏页里的 .c-panel 不受影响）。 */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#overlay-title {
+  margin-bottom: var(--s-3);
+  font-family: var(--f-display);
+  font-size: var(--fs-d2);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text);
+}
+
+#overlay-text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-dim);
+  white-space: pre-line;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+#btn-restart {
+  min-width: 200px;
+}
+
+/* 结算 / 暂停：只加重排，不改 DOM（内部由 ui/shell.js 填充） */
+#overlay.is-pause .overlay-card {
+  max-width: min(480px, 92%);
+}
+
+#overlay.is-result .overlay-card {
+  max-width: min(720px, 94%);
+}
+
+/* ============================================================================
+   8. 顶栏（品牌 / 账号；玩法数值在舞台 HUD，不在这里）
+   ========================================================================== */
+.app-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 0 var(--s-4);
+  min-width: 0;
+  z-index: var(--z-hud);
+  background: linear-gradient(180deg, var(--t-glass-1), transparent 88%), var(--c-ink-900);
+  border-bottom: var(--br-hair);
+  box-shadow: var(--sh-1);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.brand__mark {
+  font-family: var(--f-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--ls-hero);
+  color: var(--c-text);
+  text-shadow: var(--sh-glow-amber);
+}
+
+.brand__zh {
+  font-family: var(--f-cjk);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-mint-300);
+}
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-left: auto;
+  min-width: 0;
+}
+
+.topbar__btn {
+  font-size: var(--fs-micro);
+}
+
+#account-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--s-7);
+  padding: 0 var(--s-3);
+  font-size: var(--fs-small);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--c-text-dim);
+  background: var(--t-glass-2);
+  border: var(--br-hair);
+  border-radius: var(--r-pill);
+}
+
+#account-chip.on {
+  color: var(--c-mint-200);
+  border-color: var(--br-mint);
+  box-shadow: var(--sh-glow-mint);
+}
+
+/* ============================================================================
+   9. 底栏（按键提示 + FPS）
+   ========================================================================== */
+.app-footer {
+  display: none;                 /* 底栏按键提示仅在对局中显示（body.is-playing 时打开） */
+  align-items: center;
+  gap: var(--s-3);
+  padding: 0 var(--s-4);
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-micro);
+  color: var(--c-text-dim);
+  background: var(--c-ink-900);
+  border-top: var(--br-hair);
+  white-space: nowrap;
+  transition: opacity var(--m-slow) var(--e-out);
+}
+
+.footer__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  flex: 0 0 auto;
+}
+
+.footer__hint--mobile,
+body[data-device-mode="mobile"] .footer__hint--desktop {
+  display: none;
+}
+body[data-device-mode="mobile"] .footer__hint--mobile {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+}
+
+.app-footer kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--s-1);
+  font-family: var(--f-num);
+  font-size: var(--fs-micro);
+  line-height: 1;
+  color: var(--c-text);
+  background: var(--t-glass-2);
+  border: 1px solid var(--t-glass-3);
+  border-bottom-width: 2px;
+  border-radius: var(--r-xs);
+}
+
+.footer__fps {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-family: var(--f-num);
+  color: var(--c-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 版本戳：index.html 把它放在底栏内（.footer__build），作为底栏的一个行内元素。
+   曾是 position:fixed 浮层 → 压在 #panel 底部上（V6 判红），现已归位。 */
+.footer__build,
+#build-tag {
+  position: static;
+  flex: 0 0 auto;
+  padding-left: var(--s-3);
+  border-left: var(--br-hair);
+  font-family: var(--f-num);
+  font-size: var(--fs-micro);
+  line-height: 1;
+  letter-spacing: var(--ls-wide);
+  color: var(--c-mint-300);
+  opacity: 0.72;
+  text-shadow: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* 对局中显示底栏；非对局（标题/选曲/设置/结算）由 .app-footer 的 display:none 隐藏。
+   开局 5s 后底栏按键提示淡到 25%（钩子由页面层加，缺省不生效） */
+body.is-playing .app-footer {
+  display: flex;
+  opacity: 1;
+}
+
+.app-footer.is-dim {
+  opacity: 0.25;
+}
+
+/* ============================================================================
+   10. 调音台 #panel
+   ========================================================================== */
+#panel {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: var(--w-rail);
+  min-width: 0;
+  overflow: visible;                  /* 收起态的 #panel-toggle 要能伸出面板外 */
+  border-left: var(--br-hair);
+  background:
+    linear-gradient(180deg, var(--t-glass-1), transparent 14%),
+    var(--c-ink-800);
+  box-shadow: -14px 0 38px var(--t-scrim);
+  transition: width var(--m-slow) var(--e-out);
+  z-index: var(--z-hud);
+}
+
+/* 10.1 竖直分页 rail（48px 图标栏） */
+.tabs {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s-1);
+  padding: var(--s-2) 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: var(--br-hair);
+  background: var(--c-ink-700);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-1) 0;
+  font-family: var(--f-ui);
+  color: var(--c-text-dim);
+  background: transparent;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    color var(--m-fast) var(--e-out),
+    background-color var(--m-fast) var(--e-out),
+    border-color var(--m-fast) var(--e-out);
+}
+
+/* 图标显式上色（不靠继承）：未选 --c-text-dim（≈8.0:1），选中 --c-amber-200（≈11:1）。
+   V5 只认"可见文字"的实测对比度，所以图标不能做半透明暗色。 */
+.tab__ico {
+  font-size: var(--fs-h2);
+  line-height: 1;
+  color: var(--c-text-dim);
+}
+
+.tab__txt {
+  font-size: var(--fs-micro);
+  line-height: 1.2;
+  letter-spacing: var(--ls-label);
+}
+
+.tab:hover .tab__ico {
+  color: var(--c-text);
+}
+
+.tab:hover {
+  color: var(--c-text);
+  background: var(--t-glass-1);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--c-text);
+  border-left-color: var(--c-amber-300);
+  background: var(--t-glass-2);
+  box-shadow: inset 0 0 24px var(--t-amber-glow);
+}
+
+.tab[aria-selected="true"] .tab__ico {
+  color: var(--c-amber-200);
+}
+
+/* 10.2 内容区 */
+.tab-body {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--s-4) var(--s-4) var(--s-8);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+.panel-section {
+  display: none;
+}
+
+.panel-section.active {
+  display: block;
+  animation: section-in var(--m-base) var(--e-out) both;
+}
+
+@keyframes section-in {
+  from { opacity: 0; transform: translateY(var(--s-1)); }
+  to { opacity: 1; transform: none; }
+}
+
+.panel-section h3,
+.panel-section h3.c-label {
+  margin: var(--s-4) 0 var(--s-2);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+
+.panel-section h3:first-child {
+  margin-top: 0;
+}
+
+.panel-section > .c-row,
+.panel-section > .c-btn--block + .c-btn--block,
+.panel-section > .c-btn--block {
+  margin-top: var(--s-2);
+}
+
+.panel-section > .c-btn--block:first-of-type {
+  margin-top: 0;
+}
+
+/* ============================================================================
+   11. 记忆 = 纸带（左侧打孔齿，每条一行）
+   ========================================================================== */
+#memory {
+  position: relative;
+  margin: var(--s-1) 0 var(--s-3);
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-6);
+  overflow: hidden;
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  color: var(--c-text-dim);
+  background: var(--t-glass-1);
+  border: var(--br-hair);
+  border-radius: var(--r-xs);
+}
+
+/* 打孔齿：一条暗色窄条 + 一排圆孔（纯 CSS，零图片） */
+#memory::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--s-4);
+  background-color: var(--c-ink-800);
+  background-image: radial-gradient(circle at 50% 50%, var(--c-ink-900) 0 2px, transparent 2.2px);
+  background-size: var(--s-4) var(--s-3);
+  background-position: center top;
+  background-repeat: repeat-y;
+  border-right: 1px dashed var(--t-glass-3);
+}
+
+#memory .paper-row {
+  display: block;
+  padding: var(--s-1) 0;
+  border-bottom: 1px dashed var(--t-glass-2);
+}
+
+#memory .paper-row:last-child {
+  border-bottom: 0;
+}
+
+#memory .paper-row--num {
+  font-family: var(--f-num);
+  font-variant-numeric: tabular-nums;
+}
+
+#memory .paper-row--mute {
+  color: var(--c-text-dim);
+  opacity: 0.86;
+}
+
+#memory .paper-row--bad {
+  color: var(--c-bad);
+}
+
+/* ============================================================================
+   12. 本局计划 = 时间轴（竖线 + 圆点 + t=12.4s 动作）
+   ========================================================================== */
+#plan-state {
+  position: relative;
+  margin: var(--s-1) 0 var(--s-3);
+  padding-left: var(--s-4);
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  color: var(--c-text-dim);
+}
+
+#plan-state::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: var(--s-2);
+  bottom: var(--s-2);
+  width: 1px;
+  background: var(--t-glass-3);
+}
+
+#plan-state .tl-item {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-2);
+  padding: var(--s-1) 0;
+}
+
+#plan-state .tl-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--s-4) + 2px);
+  top: calc(var(--s-1) + 0.6em);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-mint-300);
+  box-shadow: var(--sh-glow-mint);
+}
+
+#plan-state .tl-time {
+  font-family: var(--f-num);
+  font-size: var(--fs-micro);
+  color: var(--c-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+#plan-state .tl-act {
+  color: var(--c-text);
+}
+
+#plan-state .tl-state {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+
+#plan-state .tl-item.is-done .tl-state {
+  color: var(--c-mint-200);
+}
+
+#plan-state .tl-quote {
+  flex: 1 0 100%;
+  font-size: var(--fs-micro);
+  color: var(--c-amber-200);
+}
+
+#plan-state .tl-empty {
+  color: var(--c-text-dim);
+}
+
+/* ============================================================================
+   13. 决策日志 = 小票（等宽字、虚线分隔、✔放行薄荷 / ✘拦截玫瑰 / 理由灰）
+   ★ 每行仍保留 .row 类：qa/e2e3d.mjs 用 document.querySelectorAll('#audit .row') 计数。
+   ========================================================================== */
+#audit {
+  font-family: var(--f-num);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-snug);
+  color: var(--c-text-dim);
+}
+
+#audit .row {
+  display: block;
+  padding: var(--s-1) 0;
+  border-bottom: 1px dashed var(--t-glass-3);
+}
+
+#audit .row:first-child {
+  border-top: 1px dashed var(--t-glass-3);
+}
+
+#audit .row > div:first-child {
+  display: block;
+  color: var(--c-text-dim);
+}
+
+#audit .ok {
+  color: var(--c-mint-200);
+  font-weight: 600;
+}
+
+#audit .no {
+  color: var(--c-bad);
+  font-weight: 600;
+}
+
+#audit .why {
+  color: var(--c-text-dim);
+  opacity: 0.88;
+}
+
+#audit .line {
+  color: var(--c-amber-200);
+}
+
+/* ============================================================================
+   14. 成绩列表（#score-list）
+   ========================================================================== */
+#score-list .score-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: var(--s-1) 0;
+  border-bottom: 1px dashed var(--t-glass-3);
+  font-family: var(--f-num);
+  font-size: var(--fs-small);
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+
+#score-list .score-item .hint {
+  font-size: var(--fs-micro);
+  color: var(--c-text-dim);
+}
+
+/* ============================================================================
+   15. 收起/展开按钮 #panel-toggle
+   ----------------------------------------------------------------------------
+   ★ 历史 bug（qa/panel_toggle_qa.mjs 回归项）：收起态必须留在视口内且点得到。
+     所以收起态一律 position:fixed 贴视口右缘，绝不用 transform 移出屏幕。
+   ★ 热区 44×44（V4）。
+   ========================================================================== */
+#panel-toggle {
+  position: absolute;
+  top: var(--s-3);
+  left: calc(-1 * var(--hit-target));
+  z-index: calc(var(--z-hud) + 2);
+  width: var(--hit-target);
+  height: var(--hit-target);
+  padding: 0;
+  font-family: var(--f-num);
+  font-size: var(--fs-h2);
+  line-height: 1;
+  color: var(--c-mint-200);
+  background: var(--c-ink-600);
+  border: var(--br-hair);
+  border-right: 0;
+  border-radius: var(--r-sm) 0 0 var(--r-sm);
+  box-shadow: var(--sh-2);
+  cursor: pointer;
+}
+
+#panel-toggle:hover {
+  color: var(--c-text);
+  background: var(--c-ink-500);
+  border-color: var(--br-glass);
+}
+
+#panel-toggle:focus-visible {
+  outline: 2px solid var(--c-amber-300);
+  outline-offset: 2px;
+}
+
+/* 15.1 收起态 */
+#panel.collapsed {
+  width: 0;
+  min-width: 0;
+  grid-template-columns: 0 minmax(0, 1fr);
+  border-left-color: transparent;
+  box-shadow: none;
+}
+
+#panel.collapsed .tabs,
+#panel.collapsed .tab-body {
+  display: none;
+}
+
+#panel.collapsed #panel-toggle {
+  position: fixed;
+  right: 0;
+  left: auto;
+  top: calc(var(--h-topbar) + var(--s-2));
+  border-right: var(--br-hair);
+  border-radius: var(--r-sm) 0 0 var(--r-sm);
+}
+
+/* 收起时舞台铺满（比 :where(#app) 与 #app 都更具体，稳赢） */
+#app.panel-collapsed {
+  grid-template-columns: minmax(0, 1fr) 0px;
+}
+
+/* ============================================================================
+   16. 断点（§5.0 + 用户追加的「各种大大小小的 UI」）
+   ----------------------------------------------------------------------------
+   档位与令牌一一对应（令牌覆盖写在 base.css §9）：
+     ≥1800      → --w-rail 460px，字号上探一档（大屏不该显得空）
+     ≥1440      → --w-rail 420px（主验收基线）
+     1024–1439  → --w-rail 360px（笔记本）
+     ≤1023.98   → 调音台变抽屉（默认贴右，收起用 right 偏移）
+     ≤900       → 收起 HUD 的"好感"芯片（竖屏/窄窗保舞台）
+     ≤760       → 底栏折叠为图标、HUD 数值降一档
+   ★ 边界不留 1px 破口：抽屉用 1023.98 收口，1024 落在"内联 360"这一档；
+     1440 用 1439.98 收口，1440 落在"420 完整态"。
+   ========================================================================== */
+/* 16.1 抽屉：<1024（1024 本身仍是内联 360 档，避免 1px 破口） */
+@media (max-width: 1023.98px) {
+  /* 面板浮在舞台上方，收起用 right 偏移（不用 transform，避免 fixed 子元素跟着出屏） */
+  #app {
+    grid-template-columns: minmax(0, 1fr) 0px;
+  }
+
+  #panel {
+    position: fixed;
+    top: var(--h-topbar);
+    right: 0;
+    bottom: var(--h-footer);
+    width: min(var(--w-rail), 92vw);
+    z-index: calc(var(--z-hud) + 1);
+    box-shadow: var(--sh-4);
+  }
+
+  #panel.collapsed {
+    right: calc(-1 * min(var(--w-rail), 92vw));
+    width: min(var(--w-rail), 92vw);
+    grid-template-columns: 48px minmax(0, 1fr);   /* 抽屉态保留 rail，只是整块移出视口 */
+    border-left-color: var(--br-hair);
+    box-shadow: var(--sh-4);
+  }
+
+  #panel.collapsed .tabs {
+    display: flex;
+  }
+
+  #panel.collapsed .tab-body {
+    display: block;
+  }
+
+  /* 抽屉收起时内容不该被点到：整块移出视口即可，按钮仍是 fixed */
+  #panel.collapsed #panel-toggle {
+    top: calc(var(--h-topbar) + var(--s-2));
+  }
+}
+
+/* 16.2 大屏（≥1800）：HUD 拉开呼吸、气泡与 mods 留出更大边距 */
+@media (min-width: 1800px) {
+  .hud-layer {
+    gap: var(--s-3);
+    padding: calc(var(--s-4) + 3px) calc(var(--hit-target) + var(--s-4)) var(--s-5) var(--s-5);
+  }
+
+  .hud-chip--combo,
+  .hud-chip--score {
+    padding: var(--s-2) var(--s-5);
+  }
+
+  #bubble {
+    left: var(--s-5);
+    bottom: calc(var(--s-8) + var(--s-4));
+    max-width: min(48%, 560px);
+    padding: var(--s-3) var(--s-5) var(--s-3) var(--s-6);
+    font-size: var(--fs-body);
+  }
+
+  #mods {
+    right: var(--s-5);
+    top: calc(var(--s-10) + var(--s-4));
+    gap: var(--s-2);
+  }
+
+  #panel-toggle {
+    top: var(--s-4);
+  }
+}
+
+/* 16.3 窄窗（≤900，含 900×1000 竖屏）：收起"好感"芯片，气泡收窄 */
+@media (max-width: 900px) {
+  .hud-chip--rel {
+    display: none;
+  }
+
+  .brand__zh {
+    display: none;
+  }
+
+  #bubble {
+    left: var(--s-3);
+    bottom: calc(var(--s-7) + var(--s-2));
+    max-width: min(76%, 420px);
+  }
+
+  #mods {
+    right: var(--s-3);
+    top: calc(var(--s-9) + var(--s-3));
+  }
+}
+
+/* 16.4 极窄（≤760）：底栏折叠为图标 + HUD 数值降一档 + 竖屏纵向压缩 */
+@media (max-width: 760px) {
+  /* 底栏：只留前 3 组键位提示 + 常显的 Esc / `\`（见 §9.2），其余隐藏 */
+  .footer__hint:not(.footer__hint--pin):nth-child(n + 4) {
+    display: none;
+  }
+
+  .hud-layer {
+    gap: var(--s-1);
+    padding: calc(var(--s-2) + 3px) calc(var(--hit-target) + var(--s-2)) var(--s-3) var(--s-3);
+  }
+
+  .hud-chip--combo,
+  .hud-chip--score {
+    padding: var(--s-1) var(--s-2);
+  }
+
+  .hud-chip--combo > b {
+    font-size: var(--fs-d2);
+  }
+
+  .hud-chip--score > b {
+    font-size: var(--fs-h2);
+  }
+
+  .hud-chip--health {
+    display: none;
+  }
+
+  .tab-body {
+    padding: var(--s-3) var(--s-3) var(--s-7);
+  }
+
+  #bubble {
+    max-width: 84%;
+    font-size: var(--fs-micro);
+  }
+}
+
+/* ============================================================================
+   17. 对局态：底栏按键提示 5s 后淡到 25%（§5.4；Esc 与 \ 常显）
+   ----------------------------------------------------------------------------
+   触发源：main.js 在 startGame() 加 body.is-playing，finishSong()/quitRun() 移除。
+   用 animation + 5s delay 而不是 transition，是为了让"开局 5 秒后"这件事与
+   鼠标是否移动无关；fill `both` 保证 delay 期间仍是 100%。
+   .footer__hint--pin 由 ui.js 在 initUI 里按 kbd 文案（Esc / \）打上，避免依赖 DOM 顺序。
+   ========================================================================== */
+body.is-playing .app-footer .footer__hint:not(.footer__hint--pin) {
+  animation: footer-dim var(--m-slow) var(--e-out) 5s both;
+}
+
+body.is-playing .app-footer .footer__hint--pin {
+  color: var(--c-text);
+}
+
+@keyframes footer-dim {
+  from { opacity: 1; }
+  to { opacity: 0.25; }
+}
+
+/* ============================================================================
+   18. 连击回弹（§5.4：判定时 1.06 回弹 120ms）
+   触发源：main.js 在连击上涨时 remove/re-add .is-pop（已做强制重排）。
+   ========================================================================== */
+/* <b> 默认是 inline，transform 不生效 → 显式 inline-block（不影响 chip 布局） */
+.hud-chip > b {
+  display: inline-block;
+  transform-origin: 50% 50%;
+}
+
+#combo.is-pop {
+  animation: combo-pop 120ms var(--e-pop) both;
+}
+
+@keyframes combo-pop {
+  0%   { transform: scale(1); }
+  55%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================================================
+   19. 偏好降级（reduce / contrast）
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  #hp-rail::after,
+  #tut-hand::before,
+  .panel-section.active,
+  .mod {
+    animation: none;
+  }
+
+  #hp-rail::after {
+    opacity: clamp(0, calc((0.3 - var(--hp)) * 1.4), 0.4);
+  }
+
+  .hud-layer,
+  #bubble,
+  #panel {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .hud-chip,
+  #bubble,
+  .overlay-card,
+  .tab,
+  #memory {
+    border-color: var(--c-ink-300);
+  }
+}

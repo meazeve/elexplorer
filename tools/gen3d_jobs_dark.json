@@ -1,0 +1,31 @@
+[
+ {
+  "name": "stele_alt_dark",
+  "model": "models/blockout/stele_alt_dark.glb",
+  "shots": [
+   {
+    "tag": "front",
+    "az": 180,
+    "el": 12,
+    "dist": 1.95,
+    "bg": "dark"
+   },
+   {
+    "tag": "3q",
+    "az": 140,
+    "el": 18,
+    "dist": 1.95,
+    "bg": "dark"
+   },
+   {
+    "tag": "front_m",
+    "az": 180,
+    "el": 12,
+    "dist": 1.95,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ }
+]

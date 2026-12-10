@@ -1,0 +1,26 @@
+[
+ {
+  "name": "npc4_n",
+  "model": "models/generated/npc4.glb",
+  "shots": [
+   {
+    "tag": "front_n",
+    "az": 180,
+    "el": 5,
+    "dist": 1.7,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   },
+   {
+    "tag": "back_n",
+    "az": 0,
+    "el": 5,
+    "dist": 1.7,
+    "bg": "dark",
+    "neutral": true,
+    "grid": false
+   }
+  ]
+ }
+]

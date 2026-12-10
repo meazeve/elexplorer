@@ -1,0 +1,1977 @@
+/* ============================================================================
+   Elexplorer · 电子探索 —— 探索模式（第三人称 3D 冒险）UI
+   《琉璃留声》 Crystalline Gramophone · 逐屏规格见 docs/UI_REDESIGN_SPEC.md §5.8
+   ----------------------------------------------------------------------------
+   ★ 入口顺序（index.html）：tokens → base → components → hud → screens → 本文件
+   ★ 唯一颜色/字阶/间距来源：ui/tokens.css。本文件**不允许出现字面色值**
+     （#hex / rgb() / hsl()），一律 `var(--c-*) / var(--t-*) / var(--sh-*)`。
+   ★ 本文件只负责"怎么显示"。JS 里仅保留三类内联写入，它们是**状态而非样式**：
+       1) 显隐：el.style.display = 'block'|'none'（adv-tip / adv-exit / adv-hud /
+          adv-pickup-prompt / adv-dialogue / adv-rhythm / rh-cd 被 QA 与主循环读写，
+          见 qa/wiring_qa.mjs:336、qa/rhythm_qa.mjs:150）
+       2) 逐帧几何：rhythm 音符 el.style.top / opacity、离屏指示器 transform
+       3) 打字机/淡出计时里的 judgeEl.style.opacity、guide 关闭时的 style.opacity
+     其余一律改挂 class。
+
+   命名：class 前缀 `adv-`；组件内部用 `adv-块__元素--修饰` 的 BEM 风格。
+   运行期 id 契约（§3.2，一个都不能少、语义不能变）：
+     adv-layer(宿主) adv-overlay  adv-pickup-prompt
+     adv-hud  adv-hud-pos  adv-hud-stats-text  adv-hud-items-text  adv-hud-trusticon
+     adv-dlg-avatar  adv-dlg-name
+     rh-area rh-cd rh-combo rh-judge rh-score rh-acc rh-leave rh-retry
+     puzzle-msg puzzle-seq puzzle-clue-row puzzle-clue-count
+   ========================================================================== */
+
+/* ============================================================================
+   一、层：宿主 canvas + UI 覆盖层
+   ========================================================================== */
+#adv-layer.adv-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;                       /* 盖住音游主体（音游 #app 在普通文档流里） */
+  overflow: hidden;
+  background: var(--c-ink-900);
+  font-family: var(--f-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-snug);
+  color: var(--c-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#adv-layer.adv-layer > canvas,
+.adv-layer canvas.adv-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+/* UI 覆盖层：#adv-layer 之上的一整层，默认不吃指针，逐个元素放开 */
+#adv-overlay.adv-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--c-text);
+}
+
+/* ============================================================================
+   二、通用零件：玻璃面板 / 按钮 / 键帽 / 滚动条
+   ========================================================================== */
+
+/* 2.1 切角玻璃卡：签名形状 --shard，1px 折光描边靠 inset 阴影（clip-path 会裁掉 border，
+       所以用 inset box-shadow 画内描边，四角仍是直线视觉） */
+.adv-card {
+  position: relative;
+  clip-path: var(--shard);
+  background:
+    var(--tex-specular),
+    linear-gradient(180deg, var(--c-ink-600), var(--c-ink-800));
+  box-shadow:
+    var(--sh-3),
+    inset 0 0 0 1px var(--t-glass-3);
+  backdrop-filter: blur(14px) saturate(1.06);
+  color: var(--c-text);
+}
+
+/* 2.2 胶囊玻璃：hud 上的 mini 胶囊、tip */
+.adv-chipglass {
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, var(--c-ink-500), var(--c-ink-700));
+  box-shadow:
+    var(--sh-1),
+    inset 0 0 0 1px var(--t-glass-2);
+  backdrop-filter: blur(12px);
+  color: var(--c-text-dim);
+}
+
+/* 2.3 文字阶梯（只引 tokens 的字阶，避免各屏各写一套字号） */
+.adv-eyebrow {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text-dim);            /* 不用 --c-text-mute：小字对比度不足 4.5:1 */
+  text-transform: uppercase;
+}
+.adv-label {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+.adv-num {
+  font-family: var(--f-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--ls-zero);
+}
+
+/* 2.4 按钮族：44px 热区（§7.1 V4） */
+.adv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--hit-target);
+  min-width: var(--hit-target);
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: linear-gradient(180deg, var(--c-ink-500), var(--c-ink-700));
+  box-shadow: inset 0 0 0 1px var(--t-glass-2);
+  color: var(--c-text);
+  font: 600 var(--fs-small) / 1 var(--f-ui);
+  letter-spacing: var(--ls-label);
+  cursor: pointer;
+  transition:
+    background var(--m-fast) var(--e-out),
+    box-shadow var(--m-fast) var(--e-out),
+    transform var(--m-fast) var(--e-out),
+    color var(--m-fast) var(--e-out);
+}
+.adv-btn:hover {
+  background: linear-gradient(180deg, var(--c-ink-400), var(--c-ink-600));
+  box-shadow: inset 0 0 0 1px var(--t-glass-3), var(--sh-glow-mint);
+}
+.adv-btn:active { transform: translateY(1px); }
+.adv-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--sh-focus);
+}
+
+/* C 位：琥珀实心（一屏只有一个，遵循"一屏一焦点"） */
+.adv-btn--primary {
+  background: linear-gradient(180deg, var(--c-amber-200), var(--c-amber-400));
+  box-shadow: var(--sh-2), inset 0 0 0 1px var(--c-amber-100);
+  color: var(--c-text-ink);
+}
+.adv-btn--primary:hover {
+  background: linear-gradient(180deg, var(--c-amber-100), var(--c-amber-300));
+  box-shadow: var(--sh-2), var(--sh-glow-amber), inset 0 0 0 1px var(--c-amber-100);
+}
+.adv-btn--ghost {
+  background: var(--c-ink-700);
+  box-shadow: inset 0 0 0 1px var(--t-glass-2);
+  color: var(--c-text-dim);
+}
+.adv-btn--ghost:hover {
+  color: var(--c-text);
+  box-shadow: inset 0 0 0 1px var(--c-mint-500), var(--sh-glow-mint);
+}
+
+/* 2.5 键帽：assets/ui2 尚未交付（art 生产中），所以先纯 CSS 兜底，不引用会 404 的图片路径。
+       元素上同时挂 ui/components.css 的 `.c-keycap` 作为系统基线（同名字重/字族），
+       本文件在 index.html 里排在 components.css 之后，因此这里的细化规则按级联覆盖基线；
+       被覆盖掉的基线属性（边框/底色）在这里显式归零，避免两套材质打架。
+       将来 art 交付后：只需在 ui/components.css 里给 --adv-keycap-skin 赋 url()，结构不用动。 */
+.adv-keycap {
+  --adv-keycap-skin: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 var(--s-2);
+  border: 0;                            /* 覆盖 .c-keycap 的 1px/2px 描边 */
+  border-radius: var(--r-sm);
+  background-color: transparent;        /* 覆盖 .c-keycap 的 --t-glass-2 底色 */
+  background-image:
+    var(--adv-keycap-skin),
+    linear-gradient(180deg, var(--c-ink-400), var(--c-ink-600));
+  box-shadow:
+    0 1px 0 var(--c-ink-900),
+    inset 0 1px 0 var(--t-glass-3),
+    inset 0 0 0 1px var(--t-glass-2);
+  color: var(--c-mint-200);
+  font: 700 var(--fs-small) / 1 var(--f-num);
+  letter-spacing: var(--ls-zero);
+  text-transform: uppercase;
+  flex: 0 0 auto;
+}
+/* 键帽压在深色玻璃上时的一道冷光 */
+.adv-keycap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tex-specular);
+  pointer-events: none;
+}
+.adv-keycap--e {
+  min-width: 30px;
+  height: 30px;
+  color: var(--c-amber-200);
+  box-shadow:
+    0 1px 0 var(--c-ink-900),
+    inset 0 1px 0 var(--t-glass-3),
+    inset 0 0 0 1px var(--c-amber-500);
+}
+.adv-keycap--wide { padding: 0 var(--s-3); }
+
+/* 2.6 细滚动条（背包/结局文本区可能超高） */
+.adv-scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--c-ink-300) transparent; }
+.adv-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.adv-scroll::-webkit-scrollbar-thumb {
+  border-radius: var(--r-pill);
+  background: var(--c-ink-300);
+}
+
+/* ============================================================================
+   三、顶部 HUD（§5.8）
+   左 = 位置/目标 切角玻璃胶囊；右 = 信任 / 好感 / 道具 三个 mini 胶囊
+   ========================================================================== */
+#adv-hud.adv-hud {
+  position: absolute;
+  inset: var(--s-4) var(--s-4) auto var(--s-4);
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  pointer-events: none;
+}
+
+/* 3.1 左侧：切角玻璃胶囊（位置 + 目标 + 按键速查） */
+.adv-hud__left {
+  clip-path: var(--shard-sm);
+  min-width: 268px;
+  max-width: 344px;
+  padding: var(--s-3) var(--s-4);
+  background:
+    var(--tex-specular),
+    linear-gradient(180deg, var(--c-ink-600), var(--c-ink-800));
+  box-shadow:
+    var(--sh-2),
+    inset 0 0 0 1px var(--t-glass-2),
+    inset 0 0 0 1px var(--c-ink-300);
+  backdrop-filter: blur(14px);
+}
+.adv-hud__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+.adv-hud__eyebrow img,
+.adv-hud__ico {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex: 0 0 auto;
+}
+.adv-hud__title {
+  font: 700 var(--fs-small) / 1 var(--f-ui);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-mint-300);            /* 薄荷 = 律析/系统校验语义 */
+}
+#adv-hud-pos.adv-hud__pos {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  font-family: var(--f-num);
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-zero);
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+/* 进度项：图标 + 数字，紧凑一行（线索/道具/少女） */
+.adv-hud__pos-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  line-height: 1;
+}
+.adv-hud__pos-icon {
+  font-size: var(--fs-body);
+  line-height: 1;
+}
+.adv-hud__pos-num {
+  font: 700 var(--fs-h2) / 1 var(--f-num);
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+.adv-hud__pos-sep {
+  font: 600 var(--fs-micro) / 1 var(--f-num);
+  /* 这里是 "/3" 里的分母，是**要读的数字**，不是装饰 —— 用 --c-text-dim（墨底 ≈8.4:1）。
+     原先是 --c-text-mute（#6a7391），在 HUD 面板 #111522 上只有 3.88:1，过不了 V5 的 4.5:1。 */
+  color: var(--c-text-dim);
+}
+/* 各进度项语义色：线索=薄荷（律） 道具=紫水晶（忆） 少女=琥珀（人） */
+.adv-hud__pos-item--clue .adv-hud__pos-icon { color: var(--c-mint-300); }
+.adv-hud__pos-item--clue .adv-hud__pos-num  { color: var(--c-mint-200); }
+.adv-hud__pos-item--prop .adv-hud__pos-icon { color: var(--c-violet-300); }
+.adv-hud__pos-item--prop .adv-hud__pos-num  { color: var(--c-violet-200); }
+.adv-hud__pos-item--girl .adv-hud__pos-icon { color: var(--c-amber-300); }
+.adv-hud__pos-item--girl .adv-hud__pos-num  { color: var(--c-amber-200); }
+.adv-hud__goal {
+  margin-top: var(--s-1);
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  color: var(--c-text-dim);
+}
+.adv-hud__goal b { color: var(--c-amber-300); font-weight: 600; }
+/* 按键速查：可折叠面板。默认只露出「操作说明」按钮，点击展开完整键位表。
+   折叠态用 is-open class 控制（JS 只切 class，不写内联样式）。 */
+.adv-hud__keyswrap {
+  margin-top: var(--s-2);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--c-ink-300);
+}
+.adv-hud__keys-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: var(--hit-target);
+  min-width: var(--w-lane);
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: linear-gradient(180deg, var(--c-ink-500), var(--c-ink-700));
+  box-shadow: inset 0 0 0 1px var(--t-glass-2);
+  color: var(--c-text-dim);
+  font: 600 var(--fs-micro) / 1 var(--f-ui);
+  letter-spacing: var(--ls-label);
+  cursor: pointer;
+  /* 父 .adv-hud 设了 pointer-events:none（让 3D 画布吃鼠标），
+     本按钮必须显式放开，否则点击永远到不了已注册的 click 监听。 */
+  pointer-events: auto;
+  transition:
+    color var(--m-fast) var(--e-out),
+    box-shadow var(--m-fast) var(--e-out),
+    background var(--m-fast) var(--e-out);
+}
+.adv-hud__keys-toggle:hover {
+  color: var(--c-text);
+  background: linear-gradient(180deg, var(--c-ink-400), var(--c-ink-600));
+  box-shadow: inset 0 0 0 1px var(--c-mint-500), var(--sh-glow-mint);
+}
+.adv-hud__keys-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--sh-focus);
+}
+.adv-hud__keys-toggle-ico {
+  font-size: var(--fs-small);
+  line-height: 1;
+  color: var(--c-mint-300);
+}
+.adv-hud__keys-chev {
+  font-size: 10px;
+  line-height: 1;
+  transition: transform var(--m-fast) var(--e-out);
+  /* 这个 ▾ 是"展开/收起"状态指示器（.is-open 时旋转 180°），**承载信息**，
+     所以必须用 --c-text-dim 而不是 --c-text-mute。
+     旧值 #6a7391 在面板 #111522 上实测 3.88:1 < 4.5:1（qa-ui V5 判据抓到）；
+     改成 #a8b0cc 后 ≈8.4:1。tokens.css 对 mute 档的定义本身就写着"不得承载信息"。 */
+  color: var(--c-text-dim);
+}
+.adv-hud__keyswrap.is-open .adv-hud__keys-chev { transform: rotate(180deg); }
+.adv-hud__keys {
+  display: none;
+  margin-top: var(--s-2);
+  font-size: var(--fs-micro);
+  line-height: 1.7;
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+.adv-hud__keyswrap.is-open .adv-hud__keys { display: block; }
+
+/* 3.2 右侧：三个 mini 胶囊 + 一行明细 */
+.adv-hud__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-2);
+  min-width: 0;
+}
+#adv-hud-stats.adv-hud__pills {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.adv-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: 26px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, var(--c-ink-500), var(--c-ink-700));
+  box-shadow:
+    var(--sh-1),
+    inset 0 0 0 1px var(--t-glass-2);
+  backdrop-filter: blur(12px);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+}
+.adv-mini img {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex: 0 0 auto;
+}
+.adv-mini__k { color: var(--c-text-dim); }
+.adv-mini__v {
+  font: 700 var(--fs-small) / 1 var(--f-num);
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+/* 三个胶囊各自的语义色：信任=薄荷（律析/关系） 好感=琥珀（玩家侧） 道具=紫水晶（记忆） */
+.adv-mini--trust { box-shadow: var(--sh-1), inset 0 0 0 1px var(--c-mint-500); }
+.adv-mini--trust .adv-mini__v { color: var(--c-mint-200); }
+.adv-mini--favor { box-shadow: var(--sh-1), inset 0 0 0 1px var(--c-amber-500); }
+.adv-mini--favor .adv-mini__v { color: var(--c-amber-200); }
+.adv-mini--items { box-shadow: var(--sh-1), inset 0 0 0 1px var(--c-violet-500); }
+#adv-hud-items-text { color: var(--c-violet-200); }
+
+/* 明细行：情绪 / 亲密（原来挤在 stats 一行里，现在降为 HUD 的次级信息） */
+#adv-hud-stats-text.adv-hud__detail {
+  max-width: 420px;
+  text-align: right;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  text-shadow: 0 1px 2px var(--c-ink-900);
+}
+
+/* ============================================================================
+   四、交互提示条 #adv-tip（JS 只切 style.display）
+   ========================================================================== */
+#adv-tip.adv-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--s-10) + var(--s-6));
+  transform: translateX(-50%);
+  z-index: var(--z-tip);
+  display: none;                        /* JS 切 block/none（qa/wiring_qa.mjs 读这个内联值） */
+  max-width: min(640px, calc(100vw - var(--s-10)));
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill);
+  /* ★ 不透明兜底 + 渐变：两条一起给，保证任何情况下文字底下都有一层实墨，
+     不会出现"白字压在随机 3D 亮背景上"的不可控对比度。 */
+  background-color: var(--c-ink-700);
+  background-image: linear-gradient(180deg, var(--c-ink-500), var(--c-ink-800));
+  box-shadow:
+    var(--sh-2),
+    inset 0 0 0 1px var(--c-mint-500);
+  color: var(--c-text);
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-label);
+  text-align: center;
+  pointer-events: none;
+  animation: adv-tip-in var(--m-base) var(--e-out) both;
+}
+/* 入场动画**只动位移与缩放，不动 opacity**（2026-11-18 修）：
+   原来 from{opacity:0} 有一个 200ms 的低透明度窗口，任何在这个窗口里截图的
+   对比度采样都会把「前景 × 透明度链」合成到背景上 —— 实测被采到 2.81:1（<4.5 门槛）。
+   而本元素的文字 vs 自身不透明墨底其实是 15.9~18.3:1。
+   取消 opacity 淡入后，任意时刻采样的对比度都是确定的，不可控变可控。 */
+@keyframes adv-tip-in {
+  from { opacity: 1; transform: translate(-50%, var(--s-2)) scale(0.98); }
+  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* 退出按钮：右下角，醒目琥珀实心 + 大尺寸，确保玩家一眼能找到退出入口。
+   背景用 --c-amber-300 系渐变（令牌，不硬编码色值），配深色反白字保证对比度。 */
+#adv-exit.adv-exit {
+  position: absolute;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  z-index: var(--z-hud);
+  pointer-events: auto;
+  min-height: 52px;
+  padding: 0 var(--s-5);
+  border: 0;
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--c-amber-200), var(--c-amber-400));
+  box-shadow:
+    var(--sh-3),
+    var(--sh-glow-amber),
+    inset 0 0 0 1px var(--c-amber-100);
+  color: var(--c-text-ink);
+  font: 700 var(--fs-body) / 1 var(--f-ui);
+  letter-spacing: var(--ls-label);
+  cursor: pointer;
+  transition:
+    background var(--m-fast) var(--e-out),
+    box-shadow var(--m-fast) var(--e-out),
+    transform var(--m-fast) var(--e-out),
+    filter var(--m-fast) var(--e-out);
+}
+#adv-exit.adv-exit:hover {
+  background: linear-gradient(180deg, var(--c-amber-100), var(--c-amber-300));
+  box-shadow:
+    var(--sh-3),
+    var(--sh-glow-amber),
+    inset 0 0 0 1px var(--c-amber-100);
+  filter: brightness(1.05);
+}
+#adv-exit.adv-exit:active { transform: translateY(1px); }
+#adv-exit.adv-exit:focus-visible {
+  outline: none;
+  box-shadow:
+    var(--sh-3),
+    var(--sh-focus),
+    inset 0 0 0 1px var(--c-amber-100);
+}
+
+/* ============================================================================
+   五、对话框（§5.8：底部满宽玻璃 + 96px 圆形头像 + 名字薄荷 + 打字机正文 + 选项）
+   ========================================================================== */
+#adv-dialogue.adv-dlg-root {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-modal);
+  display: none;                        /* JS 切 block/none */
+  padding: 0 var(--s-6) var(--s-6);
+  pointer-events: none;
+}
+
+.adv-dlg {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--s-5) var(--s-6) var(--s-4);
+  clip-path: var(--shard);
+  background:
+    var(--tex-specular),
+    linear-gradient(180deg, var(--c-ink-600), var(--c-ink-900));
+  box-shadow:
+    var(--sh-4),
+    inset 0 0 0 1px var(--t-glass-3);
+  backdrop-filter: blur(18px) saturate(1.08);
+  pointer-events: auto;
+  animation: adv-dlg-in var(--m-slow) var(--e-out) both;
+}
+@keyframes adv-dlg-in {
+  from { opacity: 0; transform: translateY(var(--s-5)); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 顶部那条一线折光（水晶折光的签名细节） */
+.adv-dlg::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--t-mint-glow) 22%,
+    var(--c-mint-200) 50%,
+    var(--t-mint-glow) 78%,
+    transparent);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* 5.1 头部：头像 + 身份 */
+.adv-dlg__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-bottom: var(--s-3);
+}
+
+/* 96px 圆形头像；表情图由 JS 切 class（adv-avatar--<role> + adv-avatar--<mood>） */
+#adv-dlg-avatar.adv-avatar {
+  width: 96px;
+  height: 96px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background-color: var(--c-ink-500);
+  background-size: cover;
+  background-position: center 18%;
+  background-repeat: no-repeat;
+  box-shadow:
+    var(--sh-2),
+    inset 0 0 0 2px var(--t-glass-3),
+    0 0 0 2px var(--c-mint-500);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 var(--fs-d2) / 1 var(--f-display);
+  color: var(--c-text-ink);
+  user-select: none;
+}
+
+/* 5.1.1 角色环色：律析=薄荷（系统/律） 阿琉=琥珀（人味/热情） 聆月=紫水晶（记忆/梦） */
+#adv-dlg-avatar.adv-avatar--luxi { background-color: var(--c-mint-500); box-shadow: var(--sh-2), inset 0 0 0 2px var(--t-glass-3), 0 0 0 2px var(--c-mint-300); }
+#adv-dlg-avatar.adv-avatar--aliu { background-color: var(--c-amber-500); box-shadow: var(--sh-2), inset 0 0 0 2px var(--t-glass-3), 0 0 0 2px var(--c-amber-300); }
+#adv-dlg-avatar.adv-avatar--lingyue { background-color: var(--c-violet-500); box-shadow: var(--sh-2), inset 0 0 0 2px var(--t-glass-3), 0 0 0 2px var(--c-violet-300); }
+/* 非三位少女（石碑 / 歌者 / 兜底）：中性玻璃 */
+#adv-dlg-avatar.adv-avatar--stone { background-color: var(--c-ink-400); box-shadow: var(--sh-2), inset 0 0 0 2px var(--t-glass-2), 0 0 0 2px var(--c-ink-300); }
+
+/* 5.1.2 九张真表情图（assets/ui/ui_face_<角色>_<情绪>_v1.png，勿覆盖该目录）。
+         律析没有专属图 → 按既有契约别名回落 duo（与 ui.js 的 FACE_ROLE_ALIAS 一致）。 */
+#adv-dlg-avatar.adv-avatar--aliu.adv-avatar--calm  { background-image: url("../assets/ui/ui_face_aliu_calm_v1.png"); }
+#adv-dlg-avatar.adv-avatar--aliu.adv-avatar--happy { background-image: url("../assets/ui/ui_face_aliu_happy_v1.png"); }
+#adv-dlg-avatar.adv-avatar--aliu.adv-avatar--sad   { background-image: url("../assets/ui/ui_face_aliu_sad_v1.png"); }
+#adv-dlg-avatar.adv-avatar--lingyue.adv-avatar--calm  { background-image: url("../assets/ui/ui_face_lingyue_calm_v1.png"); }
+#adv-dlg-avatar.adv-avatar--lingyue.adv-avatar--happy { background-image: url("../assets/ui/ui_face_lingyue_happy_v1.png"); }
+#adv-dlg-avatar.adv-avatar--lingyue.adv-avatar--sad   { background-image: url("../assets/ui/ui_face_lingyue_sad_v1.png"); }
+#adv-dlg-avatar.adv-avatar--duo.adv-avatar--calm  { background-image: url("../assets/ui/ui_face_duo_calm_v1.png"); }
+#adv-dlg-avatar.adv-avatar--duo.adv-avatar--happy { background-image: url("../assets/ui/ui_face_duo_happy_v1.png"); }
+#adv-dlg-avatar.adv-avatar--duo.adv-avatar--sad   { background-image: url("../assets/ui/ui_face_duo_sad_v1.png"); }
+
+/* 首字兜底：只有在**没有**表情图（石碑/无名角色，无 mood class）时才露出来 */
+.adv-avatar__ini {
+  line-height: 1;
+  pointer-events: none;
+}
+#adv-dlg-avatar.adv-avatar--calm .adv-avatar__ini,
+#adv-dlg-avatar.adv-avatar--happy .adv-avatar__ini,
+#adv-dlg-avatar.adv-avatar--sad .adv-avatar__ini {
+  display: none;
+}
+
+.adv-dlg__id {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+#adv-dlg-name.adv-dlg__name {
+  font: 700 var(--fs-h2) / var(--lh-tight) var(--f-ui);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-mint-300);            /* 名字薄荷 */
+}
+.adv-dlg__role {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+.adv-dlg__mood {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-mint-300);
+  box-shadow: var(--sh-glow-mint);
+}
+
+/* 5.2 打字机正文 */
+#adv-dlg-text.adv-dlg__text {
+  min-height: 3.5em;
+  white-space: pre-line;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: 0.01em;
+  color: var(--c-text);
+  text-wrap: pretty;
+}
+/* 打字机光标感（正文末尾的一线呼吸，纯装饰） */
+.adv-dlg__text::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--c-amber-300);
+  animation: adv-caret 1.1s steps(2, end) infinite;
+}
+@keyframes adv-caret { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+
+/* 5.3 选项：悬停 / 光标 / 待确定 —— 左缘亮起 */
+#adv-dlg-choices.adv-dlg__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.adv-choice {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: var(--hit-target);
+  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-4);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: linear-gradient(180deg, var(--c-ink-500), var(--c-ink-600));
+  box-shadow: inset 0 0 0 1px var(--t-glass-1);
+  color: var(--c-text-dim);
+  font: 400 var(--fs-body) / var(--lh-snug) var(--f-ui);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color var(--m-fast) var(--e-out),
+    background var(--m-fast) var(--e-out),
+    box-shadow var(--m-fast) var(--e-out),
+    transform var(--m-fast) var(--e-out);
+}
+/* 左缘那条会亮起的竖线 */
+.adv-choice::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 0;
+  width: 2px;
+  transform: translateY(-50%);
+  background: var(--c-amber-300);
+  box-shadow: var(--sh-glow-amber);
+  transition: height var(--m-fast) var(--e-out), opacity var(--m-fast) var(--e-out);
+  opacity: 0;
+}
+.adv-choice:hover {
+  color: var(--c-text);
+  background: linear-gradient(180deg, var(--c-ink-400), var(--c-ink-600));
+  box-shadow: inset 0 0 0 1px var(--t-glass-2);
+  transform: translateX(2px);
+}
+.adv-choice:hover::before { opacity: 1; height: 68%; }
+.adv-choice:focus-visible {
+  outline: none;
+  box-shadow: var(--sh-focus);
+}
+/* 键盘光标所在项 */
+.adv-choice.is-cursor {
+  color: var(--c-text);
+  background: linear-gradient(180deg, var(--c-ink-400), var(--c-ink-600));
+  box-shadow: inset 0 0 0 1px var(--t-glass-3);
+}
+.adv-choice.is-cursor::before { opacity: 1; height: 68%; }
+/* 已"暂定"（第一次回车），再回车确定 */
+.adv-choice.is-armed {
+  color: var(--c-amber-100);
+  background: linear-gradient(180deg, var(--c-ink-300), var(--c-ink-500));
+  box-shadow:
+    inset 0 0 0 1px var(--c-amber-500),
+    var(--sh-glow-amber);
+}
+.adv-choice.is-armed::before { opacity: 1; height: 82%; }
+/* 第 3 个槽位是"打字自由发言"，给个 ✎ 提示位的弱化样式 */
+.adv-choice.is-free { font-style: normal; }
+.adv-choice.is-free .adv-choice__tail { color: var(--c-mint-300); }
+
+/* 5.4 底部操作提示 */
+#adv-dlg-foot.adv-dlg__foot {
+  margin-top: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--c-ink-300);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+
+/* 5.5 选项 3 的自由输入行（默认收起；JS 只切 style.display='flex'|'none'） */
+.adv-dlg__inputwrap {
+  display: none;
+  margin-top: var(--s-3);
+  align-items: center;
+  gap: var(--s-2);
+}
+.adv-input {
+  flex: 1 1 auto;
+  min-height: var(--hit-target);
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--c-ink-900);
+  box-shadow: inset 0 0 0 1px var(--c-ink-300);
+  color: var(--c-text);
+  font: 400 var(--fs-body) / 1 var(--f-ui);
+  outline: none;
+  transition: box-shadow var(--m-fast) var(--e-out);
+}
+.adv-input::placeholder { color: var(--c-text-dim); opacity: 0.75; }
+.adv-input:focus {
+  box-shadow: inset 0 0 0 1px var(--c-mint-500), var(--sh-glow-mint);
+}
+.adv-input:focus-visible { outline: none; }
+.adv-send {
+  flex: 0 0 auto;
+  min-height: var(--hit-target);
+  min-width: var(--hit-target);
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: linear-gradient(180deg, var(--c-amber-200), var(--c-amber-400));
+  color: var(--c-text-ink);
+  font: 700 var(--fs-small) / 1 var(--f-ui);
+  letter-spacing: var(--ls-label);
+  cursor: pointer;
+  transition: filter var(--m-fast) var(--e-out), transform var(--m-fast) var(--e-out);
+}
+.adv-send:hover { filter: brightness(1.08); }
+.adv-send:active { transform: translateY(1px); }
+.adv-send:focus-visible { outline: none; box-shadow: var(--sh-focus); }
+
+/* ============================================================================
+   六、背包（§5.8：4×3 切角网格卡，空格虚线沟槽，选中项右侧描述）
+   ========================================================================== */
+#adv-inventory.adv-inv {
+  position: absolute;
+  right: var(--s-4);
+  /* 让开顶部 HUD：左侧胶囊实测高 ~117px（eyebrow+位置+目标+按键速查），
+     所以 16 + 136 = 152px 起，保证两块包围盒不相交（§7.1 V6 零重叠）。 */
+  top: calc(var(--s-4) + 136px);
+  z-index: var(--z-hud);
+  display: none;                        /* JS 切 block/none */
+  width: 396px;
+  max-width: calc(100vw - var(--s-8));
+  padding: var(--s-4);
+  pointer-events: auto;
+}
+
+.adv-inv__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+.adv-inv__title {
+  font: 700 var(--fs-h2) / var(--lh-tight) var(--f-ui);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-violet-200);          /* 背包 = 记忆/探索 → 紫水晶 */
+}
+.adv-inv__sub { font-size: var(--fs-micro); letter-spacing: var(--ls-label); color: var(--c-text-dim); }
+
+.adv-inv__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+/* 4 列 × 3 行 = 12 格 */
+#adv-inv-grid.adv-inv__grid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: var(--s-2);
+  width: 240px;
+}
+
+.inv-cell {
+  --adv-cell-shard: polygon(
+    8px 0, 100% 0,
+    100% calc(100% - 8px), calc(100% - 8px) 100%,
+    0 100%, 0 8px
+  );
+  position: relative;
+  min-width: var(--hit-target);
+  min-height: var(--hit-target);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: var(--adv-cell-shard);
+  background: linear-gradient(180deg, var(--c-ink-500), var(--c-ink-600));
+  box-shadow: inset 0 0 0 1px var(--t-glass-2);
+  color: var(--c-text);
+  font-size: var(--fs-h2);
+  cursor: pointer;
+  transition:
+    background var(--m-fast) var(--e-out),
+    box-shadow var(--m-fast) var(--e-out),
+    transform var(--m-fast) var(--e-out);
+}
+.inv-cell:hover {
+  background: linear-gradient(180deg, var(--c-ink-400), var(--c-ink-500));
+  transform: translateY(-1px);
+}
+.inv-cell:focus-visible { outline: none; box-shadow: var(--sh-focus); }
+
+/* 空格：虚线沟槽（没有裁切角，视觉上像凹槽） */
+.inv-cell.is-empty {
+  clip-path: none;
+  border-radius: var(--r-xs);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--c-ink-300);
+  border: 1px dashed var(--c-ink-300);
+  cursor: default;
+}
+.inv-cell.is-empty:hover { transform: none; background: transparent; }
+
+/* 选中项：琥珀左缘 + 抬升 */
+.inv-cell.is-selected {
+  background: linear-gradient(180deg, var(--c-ink-300), var(--c-ink-500));
+  box-shadow:
+    inset 0 0 0 1px var(--c-amber-500),
+    var(--sh-glow-amber);
+}
+.inv-cell.is-selected::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--c-amber-300);
+}
+
+/* 物品图标语义色（按 data-type，JS 只写属性不写颜色） */
+.inv-cell[data-type="note_shard"]    { color: var(--c-mint-200); }
+.inv-cell[data-type="pendant_shard"] { color: var(--c-amber-200); }
+.inv-cell[data-type="song_page"]     { color: var(--c-text); }
+.inv-cell[data-type="piano_key"]     { color: var(--c-amber-300); }
+.inv-cell[data-type="gear_part"]     { color: var(--c-warn); }
+.inv-cell[data-type="echo_crystal"]  { color: var(--c-violet-200); }
+
+.inv-cell__icon {
+  font-size: var(--fs-h2);
+  line-height: 1;
+  pointer-events: none;
+}
+.inv-cell__count {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font: 600 var(--fs-micro) / 1 var(--f-num);
+  color: var(--c-text-dim);
+  pointer-events: none;
+}
+
+/* 右侧描述栏 */
+.adv-inv__desc {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 132px;
+  padding: var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--c-ink-800);
+  box-shadow: inset 0 0 0 1px var(--c-ink-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.adv-inv__desc-name {
+  font: 700 var(--fs-body) / var(--lh-tight) var(--f-ui);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text);
+}
+.adv-inv__desc-body {
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  color: var(--c-text-dim);
+}
+.adv-inv__desc-empty {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-snug);
+  color: var(--c-text-dim);
+}
+.adv-inv__empty {
+  grid-column: 1 / -1;
+  font-size: var(--fs-small);
+  color: var(--c-text-dim);
+  padding: var(--s-2) 0;
+}
+.adv-inv__hint {
+  margin-top: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--c-ink-300);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+
+/* 6.1 拾取提示：底部居中，E 键帽 + 物品名 + 1.2s 呼吸 */
+#adv-pickup-prompt.adv-pickup {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--s-8) + var(--s-6));
+  transform: translateX(-50%);
+  z-index: var(--z-tip);
+  display: none;                        /* JS 切 flex/none */
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2);
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, var(--c-ink-500), var(--c-ink-800));
+  box-shadow:
+    var(--sh-2),
+    inset 0 0 0 1px var(--c-amber-500);
+  backdrop-filter: blur(12px);
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  letter-spacing: var(--ls-label);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: adv-breathe 1.2s var(--e-out) infinite;
+}
+.adv-pickup__label { color: var(--c-text); }
+.adv-pickup__label b { color: var(--c-amber-200); font-weight: 600; }
+.adv-pickup__hint { font-size: var(--fs-micro); color: var(--c-text-dim); }
+
+@keyframes adv-breathe {
+  0%   { opacity: 0.84; transform: translate(-50%, 0) scale(0.99); }
+  50%  { opacity: 1;    transform: translate(-50%, -2px) scale(1); }
+  100% { opacity: 0.84; transform: translate(-50%, 0) scale(0.99); }
+}
+
+/* 底部拾取提示的"让位"规则：对话进行时 / 3 轨关进行时都不该和别的底部 UI 抢位置
+   （纯显示协调，§7.1 V6 零重叠；JS 只切覆盖层上的 is-dialogue / is-rhythm 两个 class）。 */
+#adv-overlay.is-dialogue #adv-pickup-prompt.adv-pickup,
+#adv-overlay.is-rhythm #adv-pickup-prompt.adv-pickup {
+  display: none !important;             /* 唯一一处 !important：只为压过 JS 写的内联 display */
+}
+
+/* ============================================================================
+   七、3 轨节奏关 rh-*（§5.8：与 §5.4 同一套音轨材质，轨宽 --w-lane*0.9）
+   ========================================================================== */
+#adv-rhythm.adv-rh {
+  --adv-lane-w: calc(var(--w-lane) * 0.9);   /* 82.8px */
+  --adv-lane-gap: var(--s-2);
+  /* 判定区高度必须与 adventure/rhythm_stage.js 的 RHYTHM_CFG.laneAreaHeight=380 一致：
+     音符的 el.style.top 是按 380 算出来的，这里改高度会让音符落点与判定线错位。 */
+  --adv-lane-h: 380px;
+
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: none;                        /* JS 切 block/none（qa/rhythm_qa.mjs:150 读内联 display） */
+  color: var(--c-text);
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 66%, var(--t-mint-glow), transparent 62%),
+    var(--t-scrim);
+  backdrop-filter: blur(2px);
+}
+
+/* 7.1 标题区 */
+.adv-rh__head {
+  position: absolute;
+  left: 50%;
+  top: var(--s-5);
+  transform: translateX(-50%);
+  text-align: center;
+}
+#rh-head.adv-rh__title {
+  font: 700 var(--fs-h1) / var(--lh-tight) var(--f-display);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-mint-300);
+}
+#rh-sub.adv-rh__sub {
+  margin-top: var(--s-1);
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+#rh-sub.adv-rh__sub .adv-keycap { margin: 0 2px; }
+
+/* 7.2 分数 / 连击 / 准确：三块玻璃片 */
+.adv-rh__stats {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--s-5) + 64px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--s-2);
+}
+.rh-stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, var(--c-ink-500), var(--c-ink-700));
+  box-shadow: inset 0 0 0 1px var(--t-glass-2);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+  white-space: nowrap;
+}
+.rh-stat > b {
+  font: 700 var(--fs-h2) / 1 var(--f-num);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text);
+}
+#rh-score { color: var(--c-text); }
+#rh-combo { color: var(--c-amber-200); }
+#rh-acc   { color: var(--c-mint-200); }
+
+/* 7.3 判定区：3 条玻璃轨 */
+#rh-area.rh-area {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: calc(var(--adv-lane-w) * 3 + var(--adv-lane-gap) * 2);
+  height: var(--adv-lane-h);
+  pointer-events: none;
+}
+
+.rh-lanes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: var(--adv-lane-gap);
+}
+
+/* 单轨：玻璃带 + 顶部渐隐 + 弦线。材质与音游 §5.4 一致（同一 --w-lane 派生） */
+.rh-lane {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  border-radius: var(--r-md);
+  background:
+    linear-gradient(180deg, transparent, var(--t-glass-1) 46%, var(--t-glass-2)),
+    var(--c-ink-700);
+  box-shadow:
+    inset 0 0 0 1px var(--t-glass-2),
+    inset 0 -40px 40px -24px var(--t-mint-glow);
+  overflow: hidden;
+}
+/* 轨内的一道中线（唱片沟槽的同族纹理） */
+.rh-lane::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--tex-grain);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 判定线：2px 琥珀灯丝 + 40px 渐隐辉光 */
+.rh-line {
+  position: absolute;
+  left: calc(var(--adv-lane-gap) * -1);
+  right: calc(var(--adv-lane-gap) * -1);
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--c-amber-300) 12%,
+    var(--c-amber-100) 50%,
+    var(--c-amber-300) 88%,
+    transparent);
+  box-shadow: var(--sh-glow-amber);
+}
+.rh-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  background: linear-gradient(180deg, transparent, var(--t-amber-glow));
+  pointer-events: none;
+}
+
+/* A / S / D 键位提示 */
+.rh-keys {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--s-3) * -1 - 26px);
+  display: flex;
+  gap: var(--adv-lane-gap);
+}
+.rh-key {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* 音符：几何尺寸与材质沿用音游玩法规格（这里只换配色与圆角，轨道语义色分轨） */
+.rh-note {
+  position: absolute;
+  left: 50%;
+  width: calc(var(--adv-lane-w) * 0.82);
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, var(--c-mint-100), var(--c-mint-500));
+  box-shadow:
+    0 0 12px var(--t-mint-glow),
+    inset 0 1px 0 var(--c-mint-100);
+  will-change: top;
+  pointer-events: none;
+}
+.rh-note[data-lane="0"] {
+  background: linear-gradient(180deg, var(--c-mint-100), var(--c-mint-500));
+  box-shadow: 0 0 12px var(--t-mint-glow), inset 0 1px 0 var(--c-mint-100);
+}
+.rh-note[data-lane="1"] {
+  background: linear-gradient(180deg, var(--c-amber-100), var(--c-amber-400));
+  box-shadow: 0 0 12px var(--t-amber-glow), inset 0 1px 0 var(--c-amber-100);
+}
+.rh-note[data-lane="2"] {
+  background: linear-gradient(180deg, var(--c-violet-200), var(--c-violet-500));
+  box-shadow: 0 0 12px var(--t-violet-glow), inset 0 1px 0 var(--c-violet-200);
+}
+
+/* 连击数字图（assets/ui 的绿色数字 PNG）：尺寸对齐由 class 统一管，不再写内联 style */
+.rh-digit {
+  height: 20px;
+  vertical-align: -3px;
+  margin: 0 0.5px;
+}
+
+/* 7.4 判定字：只出现在判定线正上方 72~96px，120ms 弹出 */
+#rh-judge.rh-judge {
+  position: absolute;
+  left: 50%;
+  bottom: calc(8% + 96px);
+  transform: translateX(-50%);
+  opacity: 0;                           /* JS 驱动闪烁计时 */
+  transition: opacity 120ms linear;
+  font: 700 var(--fs-d2) / 1 var(--f-display);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text);
+  text-shadow: 0 2px 18px var(--c-ink-900);
+  pointer-events: none;
+}
+#rh-judge.is-perfect { color: var(--c-amber-100); text-shadow: var(--sh-glow-amber), 0 2px 18px var(--c-ink-900); }
+#rh-judge.is-good    { color: var(--c-mint-200);  text-shadow: var(--sh-glow-mint), 0 2px 18px var(--c-ink-900); }
+#rh-judge.is-miss    { color: var(--c-bad);       text-shadow: var(--sh-glow-mint), 0 2px 18px var(--c-ink-900); }
+
+/* 7.5 倒计时 */
+#rh-cd.rh-cd {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  font: 700 var(--fs-hero) / 1 var(--f-display);
+  letter-spacing: var(--ls-zero);
+  color: var(--c-mint-300);
+  text-shadow: var(--sh-glow-mint);
+  pointer-events: none;
+}
+
+/* 7.6 结算面板 */
+.rh-result {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 380px;
+  max-width: min(560px, calc(100vw - var(--s-8)));
+  padding: var(--s-6);
+  clip-path: var(--shard);
+  background:
+    var(--tex-specular),
+    linear-gradient(180deg, var(--c-ink-600), var(--c-ink-900));
+  box-shadow: var(--sh-4), inset 0 0 0 1px var(--t-glass-3);
+  backdrop-filter: blur(16px);
+  text-align: center;
+  pointer-events: auto;
+  animation: adv-dlg-in var(--m-base) var(--e-pop) both;
+}
+.rh-result__title {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text-dim);
+}
+.rh-result.is-pass .rh-result__title { color: var(--c-mint-300); }
+.rh-result.is-fail .rh-result__title { color: var(--c-warn); }
+
+.rh-result__grade {
+  margin: var(--s-2) 0;
+  font: 700 var(--fs-d1) / var(--lh-tight) var(--f-display);
+  letter-spacing: var(--ls-zero);
+  color: var(--c-text);
+}
+.rh-result.is-pass .rh-result__grade {
+  color: var(--c-amber-200);
+  text-shadow: var(--sh-glow-amber);
+}
+
+.rh-result__line {
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+.rh-result__counts {
+  margin: var(--s-2) 0 var(--s-4);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+.rh-result__acts {
+  display: flex;
+  gap: var(--s-2);
+  justify-content: center;
+}
+
+/* 7.6.1 BOSS 结算面板（结构由 adventure/index.js 的 showBossResult 生成，
+         视觉在此；复用 .rh-result 的切角玻璃语言，外加全屏暗场兜底） */
+.boss-result {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-screen);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-6);
+  background: var(--t-scrim-heavy);
+  backdrop-filter: blur(6px);
+  animation: adv-dlg-in var(--m-base) var(--e-pop) both;
+}
+.boss-result__card {
+  min-width: 380px;
+  max-width: min(560px, calc(100vw - var(--s-8)));
+  padding: var(--s-6);
+  clip-path: var(--shard);
+  background:
+    var(--tex-specular),
+    linear-gradient(180deg, var(--c-ink-600), var(--c-ink-900));
+  box-shadow: var(--sh-4), inset 0 0 0 1px var(--t-glass-3);
+  backdrop-filter: blur(16px);
+  text-align: center;
+}
+.boss-result__title {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text-dim);
+}
+.boss-result.is-pass .boss-result__title { color: var(--c-mint-300); }
+.boss-result.is-fail .boss-result__title { color: var(--c-warn); }
+
+.boss-result__grade {
+  margin: var(--s-2) 0;
+  font: 700 var(--fs-d1) / var(--lh-tight) var(--f-display);
+  letter-spacing: var(--ls-zero);
+  color: var(--c-text);
+}
+.boss-result.is-pass .boss-result__grade {
+  color: var(--c-amber-200);
+  text-shadow: var(--sh-glow-amber);
+}
+
+.boss-result__line {
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+.boss-result__line b { color: var(--c-text); font-weight: 700; }
+
+.boss-result__segs {
+  margin: var(--s-3) auto var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  max-width: 320px;
+}
+.boss-result__seg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-1) var(--s-2);
+  border: 1px solid var(--t-glass-2);
+  border-radius: var(--r-xs);
+  background: var(--t-glass-1);
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+}
+.boss-result__seg-name { color: var(--c-text-dim); }
+.boss-result__seg-acc { color: var(--c-text); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.boss-result__acts {
+  display: flex;
+  gap: var(--s-2);
+  justify-content: center;
+}
+/* 复用 .adv-btn 的 focus-visible（--sh-focus），这里兜底键盘焦点环 */
+.boss-result__acts .adv-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--sh-focus);
+}
+
+/* ============================================================================
+   八、结局 endings（§5.8：全屏暗场 + 紫水晶细纹 + 结局名 + 三行诗 + 继续）
+   ========================================================================== */
+#adv-ending.adv-ending {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-screen);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-8) var(--s-6);
+  text-align: center;
+  color: var(--c-text);
+  background:
+    radial-gradient(ellipse at 50% 42%, var(--t-violet-glow), transparent 58%),
+    var(--t-scrim-heavy);
+  backdrop-filter: blur(6px);
+  overflow: auto;
+  animation: adv-ending-in var(--m-screen) var(--e-out) both;
+}
+@keyframes adv-ending-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 紫水晶细纹（全屏斜向发丝纹，纯 CSS，替换旧版的径向暗角） */
+#adv-ending.adv-ending::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    114deg,
+    var(--t-violet-glow) 0 1px,
+    transparent 1px 9px
+  );
+  opacity: 0.16;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 50% 50%, var(--c-ink-900) 22%, transparent 78%);
+}
+
+/* 结局等级角标 */
+.adv-ending__grade {
+  position: relative;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  color: var(--c-violet-300);
+  margin-bottom: var(--s-3);
+}
+
+/* 结局名 */
+.adv-ending__title {
+  position: relative;
+  margin: 0 0 var(--s-5);
+  font: 700 var(--fs-d2) / var(--lh-tight) var(--f-display);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text);
+  text-shadow: var(--sh-glow-mint);
+}
+.adv-ending--true .adv-ending__title { color: var(--c-violet-200); text-shadow: var(--sh-glow-amber); }
+.adv-ending--a .adv-ending__title { color: var(--c-amber-200); }
+.adv-ending--b .adv-ending__title { color: var(--c-amber-100); }
+.adv-ending--c .adv-ending__title { color: var(--c-mint-200); }
+.adv-ending--bad .adv-ending__title { color: var(--c-bad); }
+.adv-ending--true .adv-ending__grade { color: var(--c-violet-200); }
+.adv-ending--bad .adv-ending__grade { color: var(--c-text-dim); }
+
+/* 三行诗：右侧紫水晶竖线，行距放大 */
+.adv-ending__poem {
+  position: relative;
+  max-width: 680px;
+  margin: 0 0 var(--s-4);
+  padding: 0 0 0 var(--s-5);
+  border-left: 2px solid var(--c-violet-500);
+  white-space: pre-line;
+  text-align: left;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text);
+  opacity: 0.94;
+}
+
+.adv-ending__stats,
+.adv-ending__reso {
+  position: relative;
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+.adv-ending__reso { color: var(--c-amber-200); }
+
+.adv-ending__acts {
+  position: relative;
+  margin-top: var(--s-6);
+}
+
+/* ============================================================================
+   九、三音符锁 puzzle-*（§5.8）
+   ========================================================================== */
+.adv-puzzle {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--t-scrim);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+.adv-puzzle__card {
+  width: min(520px, calc(100vw - var(--s-8)));
+  padding: var(--s-6);
+  clip-path: var(--shard);
+  background:
+    var(--tex-specular),
+    linear-gradient(180deg, var(--c-ink-600), var(--c-ink-900));
+  box-shadow: var(--sh-4), inset 0 0 0 1px var(--t-glass-3);
+  text-align: center;
+}
+.adv-puzzle__title {
+  font: 700 var(--fs-h1) / var(--lh-tight) var(--f-display);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-amber-300);            /* 音符锁 = 琥珀（可操作） */
+  margin-bottom: var(--s-2);
+}
+.adv-puzzle__hint {
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  color: var(--c-text-dim);
+  margin-bottom: var(--s-1);
+}
+.adv-puzzle__hint .adv-keycap { margin: 0 2px; }
+.adv-puzzle__cluehead {
+  margin: var(--s-3) 0 var(--s-2);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+#puzzle-clue-count.adv-puzzle__cluecount {
+  font: 700 var(--fs-small) / 1 var(--f-num);
+  color: var(--c-violet-200);
+}
+#puzzle-clue-row.adv-puzzle__clues {
+  display: flex;
+  justify-content: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+/* 线索格：三个槽位，未读出的是虚线槽 */
+.adv-puzzle__clue {
+  min-width: 92px;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-xs);
+  background: var(--c-ink-700);
+  box-shadow: inset 0 0 0 1px var(--c-ink-300);
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-dim);
+}
+.adv-puzzle__clue.is-known {
+  background: var(--c-ink-500);
+  box-shadow: inset 0 0 0 1px var(--c-violet-500);
+  color: var(--c-violet-200);
+}
+
+/* 输入序列：三个音符位（JS 只写 textContent，形如 "2 1 —"） */
+#puzzle-seq.adv-puzzle__seq {
+  margin: var(--s-3) 0;
+  font: 700 var(--fs-d2) / 1.2 var(--f-num);
+  letter-spacing: 0.5em;
+  color: var(--c-mint-200);
+  white-space: pre;
+  text-shadow: var(--sh-glow-mint);
+}
+
+#puzzle-msg.adv-puzzle__msg {
+  min-height: 1.4em;
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text);                 /* 中性色：成功/失败都由 parkour 写文案，不猜语义 */
+}
+
+/* ============================================================================
+   十、开场指引 adv-guide（探索模式入口页）
+   ========================================================================== */
+#adv-guide.adv-guide {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-screen);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-6);
+  background:
+    radial-gradient(ellipse at 50% 38%, var(--t-mint-glow), transparent 56%),
+    var(--t-scrim-heavy);
+  backdrop-filter: blur(3px);
+  cursor: pointer;
+  pointer-events: auto;
+  overflow: auto;
+  /* 关闭时 JS 只把 opacity 写成 0，再在 380ms 后 display:none（见 index.js closeGuide） */
+  transition: opacity var(--m-slow) var(--e-out);
+}
+.adv-guide__card {
+  width: min(680px, calc(100vw - var(--s-8)));
+  padding: var(--s-7) var(--s-8);
+  clip-path: var(--shard);
+  background:
+    var(--tex-specular),
+    linear-gradient(180deg, var(--c-ink-600), var(--c-ink-900));
+  box-shadow: var(--sh-4), inset 0 0 0 1px var(--t-glass-3);
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-snug);
+  animation: adv-dlg-in var(--m-screen) var(--e-out) both;
+}
+.adv-guide__title {
+  font: 700 var(--fs-h1) / var(--lh-tight) var(--f-display);
+  letter-spacing: var(--ls-hero);
+  color: var(--c-mint-300);
+  margin-bottom: var(--s-1);
+}
+.adv-guide__sub {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text-dim);
+  margin-bottom: var(--s-5);
+}
+.adv-guide__h {
+  margin: var(--s-4) 0 var(--s-2);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: var(--ls-label);
+  color: var(--c-amber-300);
+}
+.adv-guide__text { color: var(--c-text-dim); }
+.adv-guide__text b { color: var(--c-amber-200); font-weight: 600; }
+
+/* 操作表：两列（键位 / 说明） */
+.adv-guide__grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--fs-body);
+}
+.adv-guide__k {
+  display: flex;
+  gap: var(--s-1);
+  justify-content: flex-end;
+  color: var(--c-mint-200);
+  font-family: var(--f-num);
+  white-space: nowrap;
+}
+.adv-guide__v { color: var(--c-text-dim); }
+.adv-guide__v b { color: var(--c-text); font-weight: 600; }
+
+.adv-guide__foot {
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-ink-300);
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  color: var(--c-text-dim);
+}
+.adv-guide__cta {
+  margin-top: var(--s-5);
+  text-align: center;
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-amber-300);
+  animation: adv-breathe-flat 1.8s var(--e-out) infinite;
+}
+@keyframes adv-breathe-flat {
+  0%, 100% { opacity: 0.72; }
+  50%      { opacity: 1; }
+}
+
+/* ============================================================================
+   十一、离屏目标指示器（JS 只写 transform / display）
+   ========================================================================== */
+.adv-ptr {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: var(--z-stage-ui);
+  display: none;
+  pointer-events: none;
+}
+.adv-ptr__arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 16px solid var(--c-violet-300);
+  transform-origin: center;
+  filter: drop-shadow(0 0 6px var(--t-violet-glow));
+}
+.adv-ptr__label {
+  position: absolute;
+  font: 600 var(--fs-micro) / 1 var(--f-ui);
+  letter-spacing: var(--ls-label);
+  color: var(--c-violet-200);
+  white-space: nowrap;
+  text-shadow: 0 1px 3px var(--c-ink-900);
+}
+
+/* ============================================================================
+   十一·B、终局 BOSS 阶段的轨道 HUD（.boss-hud*）
+   ----------------------------------------------------------------------------
+   这批样式原先是用 `HUD_CSS = [...].join('')` 注入 <style id="boss-hud-style"> 的
+   CSS-in-JS，含 15 个字面色值（#e8f4ff / rgba(10,16,40,.38) / #9fe8ff / #7ff0c8 …）。
+   按规范 §5.8「把这些元素从 JS 的 cssText 抽出来改挂 class」搬到这里：
+   JS 只留结构（root/track/lane/line/key/note/info/judge 的 class 与文案），视觉全在本节。
+   色值全部改用令牌：原色是"随便挑的青蓝系"，按 ui-motion 建议归到 --c-mint-* / --c-bad 体系，
+   而不是把原色硬编码保留下来。
+   ========================================================================== */
+.boss-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  z-index: var(--z-stage-ui);
+  pointer-events: none;
+  font-family: var(--f-ui);
+  color: var(--c-text);
+  text-align: center;
+  user-select: none;
+}
+.boss-hud__track {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  height: 240px;                    /* 与 boss_stage.js 的 HUD_TRACK_H 一致 */
+  padding: 0 6px;
+  background: var(--t-scrim);
+  border: 1px solid var(--t-glass-3);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  box-shadow: var(--sh-2);
+  backdrop-filter: blur(2px);
+}
+.boss-hud__lane {
+  position: relative;
+  width: 64px;
+  height: 100%;
+  background: var(--t-glass-1);
+  border-left: 1px solid var(--t-glass-3);
+  border-right: 1px solid var(--t-glass-3);
+}
+.boss-hud__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  height: 3px;
+  background: var(--c-mint-200);
+  box-shadow: 0 0 10px var(--t-mint-glow);
+}
+.boss-hud__key {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  font: 700 var(--fs-body) / 1.2 var(--f-ui);
+  padding: 1px 8px;
+  border: 1px solid var(--c-mint-200);
+  border-radius: var(--r-xs);
+  background: var(--t-scrim);
+  color: var(--c-mint-100);
+}
+.boss-hud__note {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 0;
+  height: 12px;
+  border-radius: var(--r-sm);
+  will-change: transform;
+  display: none;
+}
+/* 三轨配色：薄荷（律）/ 琥珀（声）/ 紫水晶（忆）—— 与音符语义一致 */
+.boss-hud__note[data-lane="0"] { background: var(--c-mint-300); box-shadow: 0 0 8px var(--t-mint-glow); }
+.boss-hud__note[data-lane="1"] { background: var(--c-amber-200); box-shadow: 0 0 8px var(--t-amber-glow); }
+.boss-hud__note[data-lane="2"] { background: var(--c-violet-200); box-shadow: 0 0 8px var(--t-violet-glow); }
+.boss-hud__info {
+  margin-top: 6px;
+  font: var(--fs-body) / 1.4 var(--f-ui);
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  text-shadow: 0 1px 3px var(--c-ink-900);
+}
+.boss-hud__seg,
+.boss-hud__combo {
+  color: var(--c-text-dim);
+  letter-spacing: var(--ls-label);
+}
+.boss-hud__judge {
+  display: inline-block;
+  min-width: 84px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity var(--m-fast) var(--e-out);
+}
+.boss-hud__judge.is-perfect { color: var(--c-mint-100); }
+.boss-hud__judge.is-good { color: var(--c-amber-200); }
+.boss-hud__judge.is-miss { color: var(--c-bad); }
+
+/* ============================================================================
+   十二、窄屏降级（≤1024 / ≤760）
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .adv-hud__left { max-width: 280px; }
+  /* 窄屏只收按键速查列表，保留切换按钮：列表默认 display:none（见 .adv-hud__keys），
+     点击按钮挂 .is-open 后才展开（.adv-hud__keyswrap.is-open .adv-hud__keys）。
+     不再隐藏整个 keyswrap，否则按钮也一起消失。 */
+  #adv-inventory.adv-inv { width: 352px; top: calc(var(--s-4) + 116px); }
+  #adv-inv-grid.adv-inv__grid { width: 208px; }
+}
+
+/* ≤900（含 900×1000 竖窗）：右侧三胶囊**竖排**。
+   实测横向占位 251px → 竖排后 ~92px，把顶部宽度还给 3D 视野；
+   「目标」行不再隐藏，改为紧凑单行（小字号 + 省略号），窄屏也能看到下一步。 */
+@media (max-width: 900px) {
+  #adv-hud-stats.adv-hud__pills {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--s-1);
+  }
+  .adv-hud__left { max-width: 240px; }
+  #adv-hud-stats-text.adv-hud__detail { max-width: 240px; }
+  .adv-hud__goal {
+    max-width: 240px;
+    font-size: var(--fs-micro);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* 胶囊竖排后右块高 54 → 122px（底部到 16+122=138），背包必须重新让位，
+     否则会和 HUD 右块压在一起（实测 132 < 138 → 重叠 6px）。 */
+  #adv-inventory.adv-inv { top: calc(var(--s-4) + 132px); }
+}
+
+@media (max-width: 760px) {
+  .adv-dlg { padding: var(--s-4); }
+  #adv-dlg-avatar.adv-avatar { width: 64px; height: 64px; }
+  #adv-dlg-avatar.adv-avatar { font-size: var(--fs-h1); }
+  /* 注意选择器要和基础规则同级(#id.class)才能覆盖，否则被 id 特异性压住 */
+  #adv-rhythm.adv-rh { --adv-lane-w: calc(var(--w-lane) * 0.72); }
+  .rh-result { min-width: 0; width: calc(100vw - var(--s-6)); padding: var(--s-4); }
+
+  /* 背包：**保持 4 列 × 3 行**，但把面板收到 288px，格子仍是 54px（与宽屏一致）。
+     为什么不用 3×4：行数从 3 变 4 会让面板高度从 ~380 涨到 ~660（占 900 高的 73%），
+     反而更挡视野；4 列时只要限制面板宽度，格子自然维持 54×54（≥44 命中区），且不溢出。
+     描述栏改到网格下方（纵向流），不再挤压格子。 */
+  #adv-inventory.adv-inv { width: min(288px, calc(100vw - var(--s-6))); }
+  .adv-inv__body { flex-direction: column; align-items: stretch; }
+  #adv-inv-grid.adv-inv__grid { width: 240px; }   /* 4 列 × 54px + 3 × 8px 间隙 */
+  .adv-inv__desc { min-height: 96px; }
+}
+
+/* ============================================================================
+   十三、动效降级：prefers-reduced-motion 下停掉所有循环动画
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .adv-pickup,
+  .adv-guide__cta,
+  .adv-dlg__text::after {
+    animation: none;
+  }
+  .adv-rh,
+  .adv-dlg,
+  .rh-result,
+  #adv-ending.adv-ending,
+  .adv-guide__card {
+    animation: none;
+  }
+  .adv-choice:hover { transform: none; }
+  .inv-cell:hover { transform: none; }
+}
+
+/* ============================================================================
+   task-18 输入分流：桌面键盘提示 ⇄ 移动触屏提示互斥 + 虚拟控件样式
+   开关只有一个：html[data-input]（由 input_mode.js 写入）。
+   互斥语义：touch 才显示 .only-touch；其余情况（desktop 或 JS 未跑）只显示 .only-desktop，
+   任何时刻两套提示最多出现一套 —— 绝不在手机上提示「滚轮/回车」，也不让桌面看到「虚拟按钮」。
+   ============================================================================ */
+html[data-input="touch"] .only-desktop { display: none !important; }
+html:not([data-input="touch"]) .only-touch { display: none !important; }
+
+/* ---- 虚拟控件容器（touch_controls.js 注入 #adv-layer / #isl-layer）---- */
+#touch-controls { display: none; }
+html[data-input="touch"] #touch-controls { display: block; }
+.touch-ctl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;          /* 容器不吃指针，交互子件逐个放开（与 HUD 同约定） */
+  z-index: 60;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.touch-ctl * { touch-action: none; -webkit-tap-highlight-color: transparent; }
+
+/* 左上：返回（Esc） */
+.tc-btn--back {
+  position: absolute;
+  top: var(--s-3, 12px);
+  right: var(--s-3, 12px);
+}
+/* 左下：摇杆 */
+.tc-joystick {
+  position: absolute;
+  left: max(18px, env(safe-area-inset-left, 18px));
+  bottom: max(22px, env(safe-area-inset-bottom, 22px));
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  pointer-events: auto;
+  background: radial-gradient(circle, var(--t-glass-2, rgba(60,80,140,.28)) 68%, transparent 72%);
+  box-shadow: inset 0 0 0 1px var(--t-glass-3, rgba(160,190,255,.35));
+  backdrop-filter: blur(4px);
+}
+.tc-joystick__knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--c-mint-200, #9fe8ff), var(--c-ink-500, #1b2340));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+  pointer-events: none;
+  transition: transform .06s linear;
+}
+/* 右下：E / 跳 / ＋－ */
+.tc-right {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right, 16px));
+  bottom: max(22px, env(safe-area-inset-bottom, 22px));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 46vw;
+  pointer-events: none;
+}
+.tc-btn {
+  pointer-events: auto;
+  min-width: 54px;
+  min-height: 54px;
+  padding: 0 12px;
+  border: 1px solid var(--t-glass-3, rgba(160,190,255,.4));
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--c-ink-500, #16203a), var(--c-ink-700, #0c111f));
+  color: var(--c-text-dim, #a8b0cc);
+  font: 600 16px/1 var(--f-ui, system-ui, sans-serif);
+  backdrop-filter: blur(4px);
+}
+.tc-btn:active { color: var(--c-amber-200, #ffd27f); box-shadow: inset 0 0 0 2px var(--c-amber-500, #e8a33d); }
+.tc-btn--e { min-width: 64px; min-height: 64px; border-radius: 50%; color: var(--c-amber-200, #ffd27f); border-color: var(--c-amber-500, #e8a33d); }
+.tc-btn--jump { min-width: 64px; min-height: 64px; border-radius: 50%; }
+.tc-btn--zoom { min-width: 44px; min-height: 44px; font-size: 14px; }
+/* 节奏三轨：仅 #adv-rhythm 可见时（.on 由 200ms 轮询加），放判定区同侧方便拇指连打 */
+.tc-lanes {
+  position: absolute;
+  left: 50%;
+  bottom: max(26px, env(safe-area-inset-bottom, 26px));
+  transform: translateX(-50%);
+  display: none;
+  gap: 12px;
+  pointer-events: none;
+}
+.tc-lanes.on { display: flex; }
+.tc-lanes .tc-btn--lane { min-width: 58px; min-height: 58px; font-family: var(--f-num, monospace); font-size: 18px; }
+/* 桌面端：即使节点残留也绝不显示（双保险，与 data-input 互斥同源） */
+html:not([data-input="touch"]) #touch-controls { display: none !important; }

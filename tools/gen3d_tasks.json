@@ -1,0 +1,810 @@
+[
+  {
+    "name": "stele_pil",
+    "taskId": "8142742",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794833434812,
+    "params": {
+      "version": "G1",
+      "faceCount": 30000,
+      "customSize": 2200.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5PWDQKTKX72AABAAAAABA8.png"
+  },
+  {
+    "name": "island_pil",
+    "taskId": "8142745",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794833435567,
+    "params": {
+      "version": "G1",
+      "faceCount": 60000,
+      "customSize": 4800.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "imgs": [
+      "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5PWFYKTLGAMAABAAAAAAI8.png",
+      "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5PWGQKTK2RYAABAAAAABI8.png"
+    ]
+  },
+  {
+    "name": "stele_ai",
+    "taskId": "8143031",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794833535882,
+    "params": {
+      "version": "G1",
+      "faceCount": 40000,
+      "customSize": 2200.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5PY4QKTKX72AABAAAAAEI8.png"
+  },
+  {
+    "name": "island_text",
+    "taskId": "8144168",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794833946381,
+    "params": {
+      "version": "G1",
+      "faceCount": 70000,
+      "customSize": 4800.0,
+      "outputFormat": [
+        "glb"
+      ],
+      "style": "cyberpunk",
+      "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5PWFYKTLGAMAABAAAAAAI8.png"
+    },
+    "prompt": "一座漂浮在空中的破碎浮空岛：顶部是一整块大而平坦的圆形石台，台面平整可行走，表面为深靛蓝色石板，刻着几圈断断续续的青色发光同心圆环与放射刻度（被抹除的电路感）；石台外缘破碎参差、露出断面岩层；岛体从台面向下收束成不规则的倒锥形岩体，岩体侧面有竖向裂隙与崩落痕；岛体下方悬浮着几块脱离的小碎石。冷色调，青蓝发光，低多边形写实风格。"
+  },
+  {
+    "name": "island_ai",
+    "taskId": "8144196",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794833960719,
+    "params": {
+      "version": "G1",
+      "faceCount": 70000,
+      "customSize": 4800.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5P4IIKTK2RYAABAAAAABY8.png"
+  },
+  {
+    "name": "matxfer_luxi",
+    "taskId": "8150892",
+    "kind": "material-transfer",
+    "createdAtMs": 1794836869547,
+    "params": {
+      "version": "v3.0-standard",
+      "outputFormat": [
+        "glb"
+      ],
+      "aiPredictSize": false
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5QS2AKTK2RYAABAAAAACQ8.png",
+    "meshUrl": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5QR4QKTK2RYAABAAAAACI8.glb"
+  },
+  {
+    "name": "npc4",
+    "taskId": "8158552",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794840188948,
+    "params": {
+      "version": "G1",
+      "faceCount": 40000,
+      "customSize": 1600.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "imgs": [
+      "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RM4IKTKX72AABAAAAABQ8.png",
+      "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RM4YKTK2RYAABAAAAACQ8.png",
+      "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RM6AKTK2RYAABAAAAAAI8.png"
+    ]
+  },
+  {
+    "name": "npc4_v2",
+    "taskId": "8160151",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794840848202,
+    "params": {
+      "version": "G1",
+      "faceCount": 50000,
+      "customSize": 1600.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "imgs": [
+      "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RR2IKTKX72AABAAAAACY8.png",
+      "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RR4AKTKX72AABAAAAABI8.png",
+      "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RR4YKTK2RYAABAAAAABI8.png"
+    ]
+  },
+  {
+    "name": "outfit_luxi",
+    "taskId": "8160247",
+    "kind": "material-transfer",
+    "createdAtMs": 1794840930142,
+    "params": {
+      "version": "v3.0-standard",
+      "outputFormat": [
+        "glb"
+      ],
+      "aiPredictSize": false
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RSHAKTKX72AABAAAAABY8.png",
+    "meshUrl": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RSKYKTK2RYAABAAAAADA8.glb"
+  },
+  {
+    "name": "outfit_aliu",
+    "taskId": "8160255",
+    "kind": "material-transfer",
+    "createdAtMs": 1794840932920,
+    "params": {
+      "version": "v3.0-standard",
+      "outputFormat": [
+        "glb"
+      ],
+      "aiPredictSize": false
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RSHIKTK2RYAABAAAAACA8.png",
+    "meshUrl": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RSPAKTK2RYAABAAAAAEA8.glb"
+  },
+  {
+    "name": "outfit_lingyue",
+    "taskId": "8160258",
+    "kind": "material-transfer",
+    "createdAtMs": 1794840935749,
+    "params": {
+      "version": "v3.0-standard",
+      "outputFormat": [
+        "glb"
+      ],
+      "aiPredictSize": false
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RSJAKTK2RYAABAAAAAAA8.png",
+    "meshUrl": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5RSRIKTLGAMAABAAAAACA8.glb"
+  },
+  {
+    "name": "npc4_v2_rig",
+    "taskId": "8163434",
+    "kind": "auto-rig",
+    "createdAtMs": 1794842388944,
+    "params": {},
+    "meshUrl": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5R53AKTK2RYAABAAAAABA8.glb"
+  },
+  {
+    "name": "npc_apose_text",
+    "taskId": "8164246",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794842692691,
+    "params": {
+      "version": "G1",
+      "style": "cyberpunk",
+      "faceCount": 40000,
+      "customSize": 1700,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "prompt": "一位年轻男性 NPC，赛博浮空遗迹世界的\"守谱人\"：穿着深靛蓝与青色的破旧长袍式短外套，腰间挂着一卷乐谱，右手持一支发青光的音叉。标准 A-Pose：双臂向两侧张开约 45 度、与躯干明显分离、不贴身、不交叉、不放在身前；双腿自然分开站立。全身正面站立，写实风格，青蓝色发光细节，单个人物。",
+    "decision": "ABANDONED",
+    "decisionNote": "Lead 否决：文生3D与art2d设计稿一致性冲突，剧情角色外形必须一致；结果不采用"
+  },
+  {
+    "name": "retopo_lingyue",
+    "taskId": "8164837",
+    "kind": "mesh-retopology",
+    "createdAtMs": 1794842966330,
+    "params": {
+      "faceLimit": 95000,
+      "quad": false,
+      "bakeTextures": true,
+      "textureSize": 2048
+    },
+    "meshUrl": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5SCKYKTLGAMAABAAAAABY8.glb",
+    "decision": "ABANDONED_TIMEOUT",
+    "decisionNote": "跑约 50 分钟未完成（对照 material-transfer 18 分钟），Lead 决定停止等待；标记为「尝试过/超时/不采用」。角色 LOD 改用 Blender Decimate（已验证 52 骨骼+权重+动画+视觉）"
+  },
+  {
+    "name": "npc5_rigpose",
+    "taskId": "8167000",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794844045372,
+    "params": {
+      "version": "G1",
+      "faceCount": 50000,
+      "customSize": 1700.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5SKHAKTK2RYAABAAAAADI8.png"
+  },
+  {
+    "name": "npc5_rigpose_rig",
+    "taskId": "8168456",
+    "kind": "auto-rig",
+    "createdAtMs": 1794845308572,
+    "params": {},
+    "meshUrl": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/17/NL5SUZYKTK2RYAABAAAAADA8.glb"
+  },
+  {
+    "name": "npc5_anim",
+    "taskId": "8168992",
+    "kind": "animation-retarget",
+    "createdAtMs": 1794845849332,
+    "params": {
+      "animationIds": [
+        "Idle_Loop",
+        "Idle_Talking_Loop",
+        "Walk_Loop"
+      ],
+      "animationOutputMode": "separate",
+      "outFormat": "glb",
+      "animateInPlace": false
+    },
+    "meshUrl": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/17/NL5SY2AKTK2RYAABAAAAADY8.glb"
+  },
+  {
+    "name": "metronome_base",
+    "taskId": "8195649",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794880226330,
+    "params": {
+      "prompt": "单体游戏道具：赛博浮空遗迹中巨型节拍器塔的石质基座。八角形台座，深靛蓝色石板拼接，边缘有缺角与风化裂纹，台座侧面一圈青蓝色发光电路纹与刻度线。纯白背景，无地面无投影，单件居中，写实材质，高细节，低多边形游戏资产。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 60000,
+      "customSize": 3000.0
+    },
+    "prompt": "单体游戏道具：赛博浮空遗迹中巨型节拍器塔的石质基座。八角形台座，深靛蓝色石板拼接，边缘有缺角与风化裂纹，台座侧面一圈青蓝色发光电路纹与刻度线。纯白背景，无地面无投影，单件居中，写实材质，高细节，低多边形游戏资产。"
+  },
+  {
+    "name": "metronome_shaft",
+    "taskId": "8195706",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794880277072,
+    "params": {
+      "prompt": "单体游戏场景件：赛博浮空遗迹中的巨型节拍器塔的竖直塔身。高瘦的四棱锥形塔柱，深靛蓝石质与古铜色装饰框架拼接，柱身有纵向凹槽、铆钉与风化裂纹，中部一圈青蓝色发光能量环。纯白背景，无地面无投影，单件居中，写实材质，高细节，游戏资产。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 60000,
+      "customSize": 4800.0
+    },
+    "prompt": "单体游戏场景件：赛博浮空遗迹中的巨型节拍器塔的竖直塔身。高瘦的四棱锥形塔柱，深靛蓝石质与古铜色装饰框架拼接，柱身有纵向凹槽、铆钉与风化裂纹，中部一圈青蓝色发光能量环。纯白背景，无地面无投影，单件居中，写实材质，高细节，游戏资产。"
+  },
+  {
+    "name": "metronome_clock",
+    "taskId": "8195711",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794880279099,
+    "params": {
+      "prompt": "单体游戏道具：节拍器塔顶的半透明蓝色发光钟面。圆形玻璃盘面，边缘古铜色金属圆环，盘面刻有十二个刻度和细长指针，透出青色内发光，玻璃表面有细微裂纹。纯白背景，无地面无投影，单件居中，写实材质，高细节。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 40000,
+      "customSize": 2200.0
+    },
+    "prompt": "单体游戏道具：节拍器塔顶的半透明蓝色发光钟面。圆形玻璃盘面，边缘古铜色金属圆环，盘面刻有十二个刻度和细长指针，透出青色内发光，玻璃表面有细微裂纹。纯白背景，无地面无投影，单件居中，写实材质，高细节。"
+  },
+  {
+    "name": "metronome_pendulum",
+    "taskId": "8195719",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794880280941,
+    "params": {
+      "prompt": "单体游戏道具：节拍器的水晶摆锤。菱形切割的半透明青色晶体摆锤，顶部连接一截古铜色金属摆杆与铰链，晶体内部有流动的发光纹路。纯白背景，无地面无投影，单件居中，写实材质，高细节。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 30000,
+      "customSize": 1400.0
+    },
+    "prompt": "单体游戏道具：节拍器的水晶摆锤。菱形切割的半透明青色晶体摆锤，顶部连接一截古铜色金属摆杆与铰链，晶体内部有流动的发光纹路。纯白背景，无地面无投影，单件居中，写实材质，高细节。"
+  },
+  {
+    "name": "stele2_shaft",
+    "taskId": "8195971",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794880569053,
+    "params": {
+      "prompt": "单体游戏美术资产：一块竖立的断碑碑身。深靛蓝色近青黑的石板，高约1.7米、宽约1米、厚约0.3米，顶部断裂呈不规则锯齿缺口，正面有细密风化的横向刻痕与裂痕，碑体边缘略有崩角。纯白背景，无地面、无投影、无其他物体，单件居中，写实石材质感，高细节，低多边形游戏资产。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 60000,
+      "customSize": 1700.0
+    },
+    "prompt": "单体游戏美术资产：一块竖立的断碑碑身。深靛蓝色近青黑的石板，高约1.7米、宽约1米、厚约0.3米，顶部断裂呈不规则锯齿缺口，正面有细密风化的横向刻痕与裂痕，碑体边缘略有崩角。纯白背景，无地面、无投影、无其他物体，单件居中，写实石材质感，高细节，低多边形游戏资产。"
+  },
+  {
+    "name": "stele2_base",
+    "taskId": "8195981",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794880571864,
+    "params": {
+      "prompt": "单体游戏美术资产：断碑下方的方形石质基座。深靛蓝色石板拼合的矮方台，宽约1.2米、高约0.5米，台面平整有磨损，四角有缺角，侧面一圈青蓝色发光电路纹。纯白背景，无地面、无投影、无其他物体，单件居中，写实石材，高细节。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 40000,
+      "customSize": 1200.0
+    },
+    "prompt": "单体游戏美术资产：断碑下方的方形石质基座。深靛蓝色石板拼合的矮方台，宽约1.2米、高约0.5米，台面平整有磨损，四角有缺角，侧面一圈青蓝色发光电路纹。纯白背景，无地面、无投影、无其他物体，单件居中，写实石材，高细节。"
+  },
+  {
+    "name": "stele2_relief",
+    "taskId": "8196102",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794880692135,
+    "params": {
+      "prompt": "单体游戏美术资产：一块镶嵌在石碑正面的长方形碑文浮雕板。深靛蓝石板薄板，宽约0.9米、高约1.4米、厚约0.05米，表面刻满被抹去的古老文字残痕，呈断续横线与残缺字形，刻痕内部透出青蓝色发光，边缘有细窄发光描边。纯白背景，无地面、无投影、无其他物体，单件居中，高细节，正视角度。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 50000,
+      "customSize": 900.0
+    },
+    "prompt": "单体游戏美术资产：一块镶嵌在石碑正面的长方形碑文浮雕板。深靛蓝石板薄板，宽约0.9米、高约1.4米、厚约0.05米，表面刻满被抹去的古老文字残痕，呈断续横线与残缺字形，刻痕内部透出青蓝色发光，边缘有细窄发光描边。纯白背景，无地面、无投影、无其他物体，单件居中，高细节，正视角度。"
+  },
+  {
+    "name": "stele2_debris",
+    "taskId": "8196112",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794880694331,
+    "params": {
+      "prompt": "单体游戏美术资产：石碑顶部崩落的一块碎石。深靛蓝色石质不规则碎块，尺寸约0.4米，断面新鲜呈棱角状，表面有少量青蓝色发光裂纹。纯白背景，无地面、无投影、无其他物体，单件居中，写实石材，高细节。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 15000,
+      "customSize": 400.0
+    },
+    "prompt": "单体游戏美术资产：石碑顶部崩落的一块碎石。深靛蓝色石质不规则碎块，尺寸约0.4米，断面新鲜呈棱角状，表面有少量青蓝色发光裂纹。纯白背景，无地面、无投影、无其他物体，单件居中，写实石材，高细节。"
+  },
+  {
+    "name": "puzzle_piano_key",
+    "taskId": "8200968",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794885379727,
+    "params": {
+      "prompt": "单体游戏道具：一把由钢琴琴键构成的钥匙。钥匙柄是象牙白与深靛黑交替的琴键造型，钥匙杆为古铜色金属并带齿纹，钥匙尖端有青蓝色发光刻痕。纯白背景，无地面、无投影、无其他物体，单件居中，写实材质，高细节，低多边形游戏资产。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 35000,
+      "customSize": 300.0
+    },
+    "prompt": "单体游戏道具：一把由钢琴琴键构成的钥匙。钥匙柄是象牙白与深靛黑交替的琴键造型，钥匙杆为古铜色金属并带齿纹，钥匙尖端有青蓝色发光刻痕。纯白背景，无地面、无投影、无其他物体，单件居中，写实材质，高细节，低多边形游戏资产。"
+  },
+  {
+    "name": "puzzle_gear",
+    "taskId": "8200974",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794885382031,
+    "params": {
+      "prompt": "单体游戏道具：一枚机械齿轮零件。古铜色金属圆盘，外缘约十二个齿，中心有轴孔，盘面刻有细密节拍刻度线与铆钉，边缘泛青蓝色微光。纯白背景，无地面、无投影、无其他物体，单件居中，写实金属，高细节，低多边形游戏资产。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 30000,
+      "customSize": 280.0
+    },
+    "prompt": "单体游戏道具：一枚机械齿轮零件。古铜色金属圆盘，外缘约十二个齿，中心有轴孔，盘面刻有细密节拍刻度线与铆钉，边缘泛青蓝色微光。纯白背景，无地面、无投影、无其他物体，单件居中，写实金属，高细节，低多边形游戏资产。"
+  },
+  {
+    "name": "puzzle_score_page",
+    "taskId": "8200981",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794885383619,
+    "params": {
+      "prompt": "单体游戏道具：一张撕裂卷边的古老乐谱残页。泛黄半透明的纸质单页，纸面印有五线谱与断续音符，撕裂边缘呈不规则毛边，谱线与音符处透出青蓝色发光，纸背有淡淡褶皱。纯白背景，无地面、无投影、无其他物体，单件居中，高细节，游戏资产。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 30000,
+      "customSize": 320.0
+    },
+    "prompt": "单体游戏道具：一张撕裂卷边的古老乐谱残页。泛黄半透明的纸质单页，纸面印有五线谱与断续音符，撕裂边缘呈不规则毛边，谱线与音符处透出青蓝色发光，纸背有淡淡褶皱。纯白背景，无地面、无投影、无其他物体，单件居中，高细节，游戏资产。"
+  },
+  {
+    "name": "puzzle_echo_crystal",
+    "taskId": "8200990",
+    "kind": "text-to-3d",
+    "createdAtMs": 1794885385766,
+    "params": {
+      "prompt": "单体游戏道具：一块菱形的回声水晶。半透明青蓝色晶体，内部有层层环状声波状发光纹路，底部嵌一截古铜色金属底座，晶体棱面清晰锐利。纯白背景，无地面、无投影、无其他物体，单件居中，写实晶体材质，高细节，低多边形游戏资产。",
+      "version": "G1",
+      "style": "cyberpunk",
+      "outputFormat": [
+        "glb"
+      ],
+      "faceCount": 35000,
+      "customSize": 300.0
+    },
+    "prompt": "单体游戏道具：一块菱形的回声水晶。半透明青蓝色晶体，内部有层层环状声波状发光纹路，底部嵌一截古铜色金属底座，晶体棱面清晰锐利。纯白背景，无地面、无投影、无其他物体，单件居中，写实晶体材质，高细节，低多边形游戏资产。"
+  },
+  {
+    "name": "_pilot_stele",
+    "taskId": "8247241",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794934183852,
+    "params": {
+      "version": "G1",
+      "faceCount": 30000,
+      "customSize": 2200.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/16/NL5PWDQKTKX72AABAAAAABA8.png"
+  },
+  {
+    "name": "d4_grand_piano",
+    "taskId": "8260343",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794959528234,
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 2400.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6ORFAKTK2RYAABAAAAAAY8.png"
+  },
+  {
+    "name": "d1_marble_ring_stage",
+    "taskId": "8260346",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794959529311,
+    "params": {
+      "version": "G1",
+      "faceCount": 50000,
+      "customSize": 9000.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6ITYQKTKX72AABAAAAAEA8.png"
+  },
+  {
+    "name": "a2_giant_metronome",
+    "taskId": "8260652",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794960931469,
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 2800.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6O4CQKTK2RYAABAAAAABQ8.png"
+  },
+  {
+    "name": "b1_wooden_stage",
+    "taskId": "8260655",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794960932746,
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 5000.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6O4CIKTKX72AABAAAAADY8.png"
+  },
+  {
+    "name": "c1_bar_counter",
+    "taskId": "8260658",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794960933917,
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 5000.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6O4CQKTK2RYAABAAAAADA8.png"
+  },
+  {
+    "name": "s1_island_tall",
+    "taskId": "8260816",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794961582582,
+    "params": {
+      "version": "G1",
+      "faceCount": 70000,
+      "customSize": 4800.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6PBKAKTK2RYAABAAAAAAA8.png"
+  },
+  {
+    "name": "d2_harp_arch",
+    "taskId": "8260868",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794961894487,
+    "params": {
+      "version": "G1",
+      "faceCount": 25000,
+      "customSize": 6000.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6PDUYKTK2RYAABAAAAAEA8.png"
+  },
+  {
+    "name": "b2_drum_kit",
+    "taskId": "8260947",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794962331890,
+    "params": {
+      "version": "G1",
+      "faceCount": 20000,
+      "customSize": 1800.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6PG3QKTKX72AABAAAAAEI8.png"
+  },
+  {
+    "name": "a1_bookshelf_corridor",
+    "taskId": "8260952",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794962353457,
+    "params": {
+      "version": "G1",
+      "faceCount": 25000,
+      "customSize": 4000.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6PDVQKTKX72AABAAAAADQ8.png"
+  },
+  {
+    "name": "c3_vinyl_wall",
+    "taskId": "8260955",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794962354556,
+    "params": {
+      "version": "G1",
+      "faceCount": 20000,
+      "customSize": 3500.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6PG5YKTKX72AABAAAAACI8.png"
+  },
+  {
+    "name": "s4_staff_path",
+    "taskId": "8262287",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794965897892,
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 1200.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6QC6QKTKX72AABAAAAADY8.png"
+  },
+  {
+    "name": "s2_island_mid",
+    "taskId": "8262290",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794965899314,
+    "params": {
+      "version": "G1",
+      "faceCount": 30000,
+      "customSize": 4200.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6QDAAKTK2RYAABAAAAABI8.png"
+  },
+  {
+    "name": "s3_island_flat",
+    "taskId": "8262295",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794965901248,
+    "params": {
+      "version": "G1",
+      "faceCount": 30000,
+      "customSize": 3600.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6QDBAKTLGAMAABAAAAACQ8.png"
+  },
+  {
+    "name": "b3_graffiti_wall",
+    "taskId": "8262321",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794965937892,
+    "params": {
+      "version": "G1",
+      "faceCount": 20000,
+      "customSize": 4500.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6QDIQKTK2RYAABAAAAAEA8.png"
+  },
+  {
+    "name": "b4_dj_console",
+    "taskId": "8262326",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794965942155,
+    "params": {
+      "version": "G1",
+      "faceCount": 20000,
+      "customSize": 1600.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6QDJYKTK2RYAABAAAAADY8.png"
+  },
+  {
+    "name": "d3_metronome_tower",
+    "taskId": "8262667",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794966378084,
+    "params": {
+      "version": "G1",
+      "faceCount": 30000,
+      "customSize": 6000.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6QGXQKTLGAMAABAAAAACY8.png"
+  },
+  {
+    "name": "c2_record_player",
+    "taskId": "8262671",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794966380925,
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 1200.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6QGYQKTLGAMAABAAAAACY8.png"
+  },
+  {
+    "name": "a3_score_sheet",
+    "taskId": "8262950",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794966808469,
+    "params": {
+      "version": "G1",
+      "faceCount": 10000,
+      "customSize": 900.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6QJUAKTKX72AABAAAAAEI8.png"
+  },
+  {
+    "name": "a4_reading_desk",
+    "taskId": "8262960",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794966840147,
+    "params": {
+      "version": "G1",
+      "faceCount": 18000,
+      "customSize": 1500.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6QJXIKTLGAMAABAAAAACY8.png"
+  },
+  {
+    "name": "c4_tavern_chair",
+    "taskId": "8262966",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794966847917,
+    "params": {
+      "version": "G1",
+      "faceCount": 15000,
+      "customSize": 1000.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6QJ3QKTLGAMAABAAAAAAQ8.png"
+  },
+  {
+    "name": "a2_giant_metronome_v2",
+    "taskId": "8263239",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794967368552,
+    "params": {
+      "version": "G1",
+      "faceCount": 25000,
+      "customSize": 4500.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6O4CQKTK2RYAABAAAAABQ8.png"
+  },
+  {
+    "name": "a3_score_sheet_v2",
+    "taskId": "8273755",
+    "kind": "image-to-3d",
+    "createdAtMs": 1794977736972,
+    "params": {
+      "version": "G1",
+      "faceCount": 20000,
+      "customSize": 900.0,
+      "outputFormat": [
+        "glb"
+      ]
+    },
+    "img": "https://holo-cos.aholo3d.cn/resource/platform/temp/2026/11/18/NL6QJUAKTKX72AABAAAAAEI8.png"
+  }
+]

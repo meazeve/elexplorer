@@ -1,0 +1,8 @@
+Patch: `modelscope-gradio-package-app-blocking-chat.patch`
+
+Evidence (2026-11-18):
+- Read current `modelscope-gradio-package/app.py`: `/llm/chat` called `ROUTER.chat(...)` directly from `async def chat`.
+- Available runtime: FastAPI 0.124.4, Starlette 0.44.0.
+- Ran a minimal asyncio + Starlette harness with two blocking `blocking_chat` calls wrapped by `run_in_threadpool`. Both calls reached the blocking section before release, then completed successfully.
+- Result: `PASS: two blocking chat calls entered the threadpool concurrently`
+- No packages installed. No remote, `.deployment-client/studio`, or ModelScope package source files were modified; only this patch and evidence file were written under `support-patches/`.
